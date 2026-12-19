@@ -1,0 +1,644 @@
+{% doc %}
+  Affiche un fil d'ariane basé sur la navigation du site.
+
+  Si aucun menu n'est défini (breadcrumbs_menu_definition vide), le chemin est
+  construit automatiquement depuis la hiérarchie de l'objet : produit → première
+  collection, article → blog parent.
+
+  Émet aussi le balisage BreadcrumbList (JSON-LD) avec les mêmes segments que
+  le fil visuel, pour les rich results Google.
+{% enddoc %}
+
+{% assign breadcrumbs_menu = linklists[block.settings.breadcrumbs_menu_definition].links %}
+{% assign max_depth = 0 %}
+{% if block.settings.prefer_shortest_path %}
+  {% assign previous_max_depth = 9 %}
+{% else %}
+  {% assign previous_max_depth = 0 %}
+{% endif %}
+{% assign current_template_type = template | split: '.' | first %}
+{% assign current_template = null %}
+{% assign current_template_parents = null %}
+{% assign link_found = false %}
+{% assign link_depth1 = null %}
+{% assign link_depth2 = null %}
+{% assign link_depth3 = null %}
+
+{% comment %}Determine page identifier based on page type{% endcomment %}
+{% case current_template_type %}
+  {% when 'product' %}
+    {% assign current_template = product %}
+    {% assign current_template_parents = product.collections %}
+  {% when 'collection' %}
+    {% assign current_template = collection %}
+  {% when 'page' %}
+    {% assign current_template = page %}
+  {% when 'blog' %}
+    {% assign current_template = blog %}
+  {% when 'article' %}
+    {% assign current_template = article %}
+    {% assign article_handle_parts = article.handle | split: '/' %}
+    {% assign blog_handle_extracted = article_handle_parts[0] %}
+    {% assign template_type_other = true %}
+  {% else %}
+    {% comment %}
+      For all Other template types:
+        - search
+        - list-collections
+      Use built-in variables request.path and page_title
+    {% endcomment %}
+    {% assign template_type_other = true %}
+{% endcase %}
+
+{% comment %}
+  Chemin automatique : quand aucun menu n'est défini, on construit le fil à partir
+  de la hiérarchie native de l'objet (produit ⊂ collection, article ⊂ blog). La
+  boucle ci-dessous ne s'exécute pas, breadcrumbs_menu étant vide.
+{% endcomment %}
+{% if block.settings.breadcrumbs_menu_definition == blank %}
+  {% case current_template_type %}
+    {% when 'product' %}
+      {% assign link_depth1 = product.collections.first %}
+    {% when 'article' %}
+      {% assign link_depth1 = blog %}
+  {% endcase %}
+{% endif %}
+
+{% for link in breadcrumbs_menu %}
+  {% assign current_depth = 1 %}
+  {% if link.object %}
+    {% if link.object.handle and current_template.handle and link.object.handle == current_template.handle %}
+      {% if link_found == false %}
+        {% assign max_depth = current_depth %}
+        {% assign previous_max_depth = max_depth %}
+        {% assign link_found = true %}
+      {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+        {% assign link_depth1 = null %}
+        {% assign link_depth2 = null %}
+        {% assign link_depth3 = null %}
+        {% assign max_depth = current_depth %}
+        {% assign previous_max_depth = max_depth %}
+      {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+        {% assign max_depth = current_depth %}
+        {% assign previous_max_depth = max_depth %}
+      {% endif %}
+    {% elsif current_template_parents %}
+      {% for parent in current_template_parents %}
+        {% if link.object.handle and parent.handle and link.object.handle == parent.handle %}
+          {% assign current_depth = current_depth | plus: 1 %}
+          {% if link_found == false %}
+            {% assign link_depth1 = link %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+            {% assign link_found = true %}
+            {% break %}
+          {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+            {% assign link_depth1 = link %}
+            {% assign link_depth2 = null %}
+            {% assign link_depth3 = null %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+            {% break %}
+          {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+            {% assign link_depth1 = link %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+            {% break %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% elsif template_type_other %}
+      {% if current_template_type == 'article' %}
+        {% if link.object.handle and blog_handle_extracted and link.object.handle == blog_handle_extracted %}
+          {% assign current_depth = current_depth | plus: 1 %}
+          {% if link_found == false %}
+            {% assign link_depth1 = link %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+            {% assign link_found = true %}
+          {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+            {% assign link_depth1 = link %}
+            {% assign link_depth2 = null %}
+            {% assign link_depth3 = null %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+          {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+            {% assign link_depth1 = link %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+          {% endif %}
+        {% endif %}
+      {% else %}
+        {% if link.object.title == page_title %}
+          {% if link_found == false %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+            {% assign link_found = true %}
+          {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+            {% assign link_depth1 = null %}
+            {% assign link_depth2 = null %}
+            {% assign link_depth3 = null %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+          {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+  {% if link.links %}
+    {% for childlink in link.links %}
+      {% assign current_depth = 2 %}
+      {% if childlink.object %}
+        {% if childlink.object.handle and current_template.handle and childlink.object.handle == current_template.handle %}
+          {% if link_found == false %}
+            {% assign link_depth1 = link %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+            {% assign link_found = true %}
+          {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+            {% assign link_depth1 = link %}
+            {% assign link_depth2 = null %}
+            {% assign link_depth3 = null %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+          {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+            {% assign link_depth1 = link %}
+            {% assign max_depth = current_depth %}
+            {% assign previous_max_depth = max_depth %}
+          {% endif %}
+        {% elsif current_template_parents %}
+          {% for parent in current_template_parents %}
+            {% if childlink.object.handle and parent.handle and childlink.object.handle == parent.handle %}
+              {% assign current_depth = current_depth | plus: 1 %}
+              {% if link_found == false %}
+                {% assign link_depth1 = link %}
+                {% assign link_depth2 = childlink %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+                {% assign link_found = true %}
+                {% break %}
+              {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+                {% assign link_depth1 = link %}
+                {% assign link_depth2 = childlink %}
+                {% assign link_depth3 = null %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+                {% break %}
+              {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+                {% assign link_depth1 = link %}
+                {% assign link_depth2 = childlink %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+                {% break %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        {% elsif template_type_other %}
+          {% if current_template_type == 'article' %}
+            {% if link.object.handle and blog_handle_extracted and link.object.handle == blog_handle_extracted %}
+              {% assign current_depth = current_depth | plus: 1 %}
+              {% if link_found == false %}
+                {% assign link_depth1 = link %}
+                {% assign link_depth2 = childlink %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+                {% assign link_found = true %}
+              {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+                {% assign link_depth1 = link %}
+                {% assign link_depth2 = childlink %}
+                {% assign link_depth3 = null %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+              {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+                {% assign link_depth1 = link %}
+                {% assign link_depth2 = childlink %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+              {% endif %}
+            {% endif %}
+          {% else %}
+            {% if link.object.title == page_title %}
+              {% if link_found == false %}
+                {% assign link_depth1 = link %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+                {% assign link_found = true %}
+              {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+                {% assign link_depth1 = link %}
+                {% assign link_depth2 = null %}
+                {% assign link_depth3 = null %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+              {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+                {% assign link_depth1 = link %}
+                {% assign max_depth = current_depth %}
+                {% assign previous_max_depth = max_depth %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+      {% if childlink.links %}
+        {% for grandchildlink in childlink.links %}
+          {% if block.settings.prefer_shortest_path and link_found %}{% break %}{% endif %}
+          {% assign current_depth = 3 %}
+          {% if grandchildlink.object.handle and current_template.handle and grandchildlink.object.handle == current_template.handle %}
+            {% if link_found == false %}
+              {% assign link_depth1 = link %}
+              {% assign link_depth2 = childlink %}
+              {% assign max_depth = current_depth %}
+              {% assign previous_max_depth = max_depth %}
+              {% assign link_found = true %}
+            {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+              {% assign link_depth1 = link %}
+              {% assign link_depth2 = childlink %}
+              {% assign link_depth3 = null %}
+              {% assign max_depth = current_depth %}
+              {% assign previous_max_depth = max_depth %}
+            {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+              {% assign link_depth1 = link %}
+              {% assign link_depth2 = childlink %}
+              {% assign max_depth = current_depth %}
+              {% assign previous_max_depth = max_depth %}
+            {% endif %}
+          {% elsif current_template_parents %}
+            {% for parent in current_template_parents %}
+              {% if grandchildlink.object.handle and parent.handle and grandchildlink.object.handle == parent.handle %}
+                {% assign current_depth = current_depth | plus: 1 %}
+                {% if link_found == false %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign link_depth3 = grandchildlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                  {% assign link_found = true %}
+                  {% break %}
+                {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign link_depth3 = grandchildlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                  {% break %}
+                {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign link_depth3 = grandchildlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% elsif template_type_other %}
+            {% if current_template_type == 'article' %}
+              {% if link.object.handle and blog_handle_extracted and link.object.handle == blog_handle_extracted %}
+                {% assign current_depth = current_depth | plus: 1 %}
+                {% if link_found == false %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign link_depth3 = grandchildlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                  {% assign link_found = true %}
+                {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign link_depth3 = grandchildlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign link_depth3 = grandchildlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                {% endif %}
+              {% endif %}
+            {% else %}
+              {% if link.object.title == page_title %}
+                {% if link_found == false %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                  {% assign link_found = true %}
+                {% elsif block.settings.prefer_shortest_path and current_depth < previous_max_depth %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign link_depth3 = null %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                {% elsif block.settings.prefer_shortest_path == false and current_depth > previous_max_depth %}
+                  {% assign link_depth1 = link %}
+                  {% assign link_depth2 = childlink %}
+                  {% assign max_depth = current_depth %}
+                  {% assign previous_max_depth = max_depth %}
+                {% endif %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+
+<div
+  class="
+    breadcrumbs-container
+    {%- if block.settings.show_on_display == 'desktop_only' %} mobile-hide{% endif -%}
+    {%- if block.settings.show_on_display == 'mobile_only' %} desktop-hide{% endif -%}
+    {%- if block.settings.additional_class != blank %} {{ block.settings.additional_class }}{% endif -%}
+  "
+  style="
+    margin-top: {{ block.settings.margin_top }}px;
+    margin-bottom: {{ block.settings.margin_bottom }}px;
+  "
+>
+  <nav class="breadcrumbs breadcrumbs--{{ block.settings.separator_shape }}">
+    <ol class="breadcrumbs__list">
+      <li class="breadcrumbs__item">
+        <a class="breadcrumbs__link link" href="{{ request.locale.root_url }}">{{ 'breadcrumbs.home' | t }}</a>
+      </li>
+
+      {% if link_depth1 %}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link link" href="{{ link_depth1.url }}">{{ link_depth1.title }}</a>
+        </li>
+      {% endif %}
+
+      {% if link_depth2 %}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link link" href="{{ link_depth2.url }}">{{ link_depth2.title }}</a>
+        </li>
+      {% endif %}
+
+      {% if link_depth3 %}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link link" href="{{ link_depth3.url }}">{{ link_depth3.title }}</a>
+        </li>
+      {% endif %}
+
+      {% if template == 'index' %}
+        {% comment %} Accueil : uniquement le lien racine, aucun segment supplémentaire. {% endcomment %}
+      {% elsif template == '404' %}
+        <li class="breadcrumbs__item">404</li>
+      {% elsif template_type_other %}
+        <li class="breadcrumbs__item">{{ page_title }}</li>
+      {% else %}
+        <li class="breadcrumbs__item">{{ current_template.title }}</li>
+      {% endif %}
+    </ol>
+  </nav>
+</div>
+
+{% comment %}
+  BreadcrumbList JSON-LD : reprend les mêmes segments que le fil visuel
+  ci-dessus (exigence Google : le balisage doit refléter le fil affiché).
+  Pas émis sur l'accueil (un seul segment, sans valeur) ni sur la 404 (non
+  indexée). Si deux blocs coexistent sur une page (un desktop, un mobile),
+  les deux listes identiques sont dédupliquées par Google — c'est valide, le
+  Rich Results Test affichera simplement deux éléments.
+{% endcomment %}
+{% unless template == 'index' or template == '404' %}
+  {%- liquid
+    assign bc_last_name = current_template.title
+    if template_type_other
+      assign bc_last_name = page_title
+    endif
+    assign bc_position = 1
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ 'breadcrumbs.home' | t | json }},
+          "item": {{ request.locale.root_url | prepend: request.origin | json }}
+        }
+        {%- if link_depth1 -%}
+          {%- liquid
+            assign bc_position = bc_position | plus: 1
+            assign bc_item_url = link_depth1.url
+            unless bc_item_url contains '://'
+              assign bc_item_url = bc_item_url | prepend: request.origin
+            endunless
+          -%},
+          {
+            "@type": "ListItem",
+            "position": {{ bc_position }},
+            "name": {{ link_depth1.title | json }},
+            "item": {{ bc_item_url | json }}
+          }
+        {%- endif -%}
+        {%- if link_depth2 -%}
+          {%- liquid
+            assign bc_position = bc_position | plus: 1
+            assign bc_item_url = link_depth2.url
+            unless bc_item_url contains '://'
+              assign bc_item_url = bc_item_url | prepend: request.origin
+            endunless
+          -%},
+          {
+            "@type": "ListItem",
+            "position": {{ bc_position }},
+            "name": {{ link_depth2.title | json }},
+            "item": {{ bc_item_url | json }}
+          }
+        {%- endif -%}
+        {%- if link_depth3 -%}
+          {%- liquid
+            assign bc_position = bc_position | plus: 1
+            assign bc_item_url = link_depth3.url
+            unless bc_item_url contains '://'
+              assign bc_item_url = bc_item_url | prepend: request.origin
+            endunless
+          -%},
+          {
+            "@type": "ListItem",
+            "position": {{ bc_position }},
+            "name": {{ link_depth3.title | json }},
+            "item": {{ bc_item_url | json }}
+          }
+        {%- endif -%}
+        {%- assign bc_position = bc_position | plus: 1 -%},
+        {
+          "@type": "ListItem",
+          "position": {{ bc_position }},
+          "name": {{ bc_last_name | json }},
+          "item": {{ canonical_url | json }}
+        }
+      ]
+    }
+  </script>
+{% endunless %}
+
+{% stylesheet %}
+  .breadcrumbs {
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom);
+  }
+
+  .breadcrumbs__list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--gap-xs);
+  }
+
+  .breadcrumbs__item {
+    display: flex;
+    font-size: var(--font-body--size);
+    flex-direction: row;
+    align-items: center;
+    gap: var(--gap-xs);
+  }
+
+  .breadcrumbs__item:not(:last-child):after {
+    content: '';
+    display: inline-block;
+    position: relative;
+    vertical-align: middle;
+  }
+
+  .breadcrumbs--triangle .breadcrumbs__item:not(:last-child):after {
+    border-style: solid;
+    border-width: 0.1em 0.1em 0 0;
+    height: 0.35em;
+    width: 0.35em;
+    transform: rotate(45deg);
+  }
+
+  .breadcrumbs--slash .breadcrumbs__item:not(:last-child):after {
+    content: '/';
+  }
+
+  .breadcrumbs__link {
+    cursor: pointer;
+    display: inline-block;
+    border: none;
+    box-shadow: none;
+    text-decoration: none;
+    text-underline-offset: 0.3rem;
+    transition: var(--animation-link-hover);
+  }
+
+  .breadcrumbs__link:hover {
+    opacity: var(--opacity-link-hover);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:breadcrumbs",
+  "settings": [
+    {
+      "type": "select",
+      "id": "show_on_display",
+      "label": "t:show_on_display",
+      "default": "desktop_and_mobile",
+      "options": [
+        { "value": "desktop_and_mobile", "label": "t:desktop_and_mobile" },
+        { "value": "desktop_only", "label": "t:desktop_only" },
+        { "value": "mobile_only", "label": "t:mobile_only" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:content"
+    },
+    {
+      "type": "link_list",
+      "id": "breadcrumbs_menu_definition",
+      "default": "main-menu",
+      "label": "t:breadcrumbs_menu_definition"
+    },
+    {
+      "type": "checkbox",
+      "id": "prefer_shortest_path",
+      "label": "t:breadcrumbs_prefer_shortest_path",
+      "default": true,
+      "visible_if": "{{ block.settings.breadcrumbs_menu_definition != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:style"
+    },
+    {
+      "type": "select",
+      "id": "separator_shape",
+      "label": "t:breadcrumbs_separator_shape",
+      "options": [
+        {
+          "value": "triangle",
+          "label": ">"
+        },
+        {
+          "value": "slash",
+          "label": "/"
+        }
+      ],
+      "default": "triangle"
+    },
+    {
+      "type": "header",
+      "content": "t:margins"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:margin_top",
+      "step": 1,
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:margin_bottom",
+      "step": 1,
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:advanced_settings"
+    },
+    {
+      "type": "text",
+      "id": "additional_class",
+      "label": "t:additional_class",
+      "info": "t:additional_class_info"
+    },
+    {
+      "type": "header",
+      "content": "t:go_further"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:go_further_description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:breadcrumbs",
+      "category": "t:navigation"
+    }
+  ]
+}
+{% endschema %}

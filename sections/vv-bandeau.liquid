@@ -1,0 +1,31 @@
+{% comment %}Vievita : bandeau défilant façon aurivita.co (custom_marquee){% endcomment %}
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    <div class="vv-bd__item" {{ block.shopify_attributes }}>
+      <svg class="vv-bd__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      <p>{{ block.settings.text }}</p>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="vv-bd" style="--vv-bd-speed: {{ section.settings.speed }}s;">
+  <div class="vv-bd__track">
+    <div class="vv-bd__group">{{ items }}</div>
+    <div class="vv-bd__group" aria-hidden="true">{{ items }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VV · Bandeau défilant",
+  "tag": "div",
+  "class": "vv-bd-section",
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Durée d'un tour (secondes)", "min": 10, "max": 60, "step": 2, "unit": "s", "default": 28 }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Texte", "settings": [{ "type": "text", "id": "text", "label": "Texte", "default": "Avantage" }] }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "VV · Bandeau défilant", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

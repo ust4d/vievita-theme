@@ -1,0 +1,233 @@
+<script src="{{ 'cart-reservation-timer.js' | asset_url }}" type="module"></script>
+
+{%- assign cart_signature = '' -%}
+{%- if cart.item_count > 0 -%}
+  {%- capture cart_signature_raw -%}
+    {%- for item in cart.items -%}{{ item.key }}:{{ item.quantity }};{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign cart_signature = cart_signature_raw | strip | md5 -%}
+{%- endif -%}
+
+{%- assign initial_minutes = block.settings.duration_minutes | prepend: '00' | slice: -2, 2 -%}
+
+<div
+  class="
+    cart-reservation-timer
+    {%- if block.settings.wrap_in_card %} card color-{{ block.settings.color_scheme }}{% endif -%}
+    {%- if block.settings.show_on_display == 'desktop_only' %} mobile-hide{% endif -%}
+    {%- if block.settings.show_on_display == 'mobile_only' %} desktop-hide{% endif -%}
+    {%- if block.settings.additional_class != blank %} {{ block.settings.additional_class }}{% endif -%}
+  "
+  style="
+    --margin-top: {{ block.settings.margin_top }}px;
+    --margin-bottom: {{ block.settings.margin_bottom }}px;
+  "
+  data-alignment="{{ block.settings.alignment }}"
+  data-cart-empty="{% if cart.item_count == 0 %}true{% else %}false{% endif %}"
+  {% if request.visual_preview_mode %}
+    data-visual-preview-mode
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <cart-reservation-timer
+    data-duration-minutes="{{ block.settings.duration_minutes }}"
+    data-cart-signature="{{ cart_signature }}"
+    data-clear-cart-on-expire="{{ block.settings.clear_cart_on_expire }}"
+  >
+    <div class="cart-reservation-timer__row" data-ref="active">
+      {%- if block.settings.text_before != blank -%}
+        <span class="cart-reservation-timer__text">{{ block.settings.text_before }}</span>
+      {%- endif -%}
+      <span class="cart-reservation-timer__time" data-ref="time">{{ initial_minutes }}:00</span>
+      {%- if block.settings.text_after != blank -%}
+        <span class="cart-reservation-timer__text">{{ block.settings.text_after }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- unless block.settings.clear_cart_on_expire -%}
+      <div class="cart-reservation-timer__row hidden" data-ref="expired">
+        <span class="cart-reservation-timer__text cart-reservation-timer__text--expired">
+          {{- block.settings.text_expired -}}
+        </span>
+      </div>
+    {%- endunless -%}
+  </cart-reservation-timer>
+</div>
+
+{% stylesheet %}
+  .cart-reservation-timer {
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom);
+  }
+
+  .cart-reservation-timer.card {
+    padding: var(--padding-md);
+  }
+
+  .cart-reservation-timer[data-cart-empty='true']:not([data-visual-preview-mode]) {
+    display: none;
+  }
+
+  cart-reservation-timer {
+    display: block;
+    width: 100%;
+  }
+
+  shopify-visual-preview-block-list .cart-reservation-timer[data-visual-preview-mode] {
+    width: 300px;
+  }
+
+  .cart-reservation-timer {
+    --cart-reservation-timer-justify: center;
+    --cart-reservation-timer-text-align: center;
+  }
+
+  .cart-reservation-timer[data-alignment='left'] {
+    --cart-reservation-timer-justify: flex-start;
+    --cart-reservation-timer-text-align: left;
+  }
+
+  .cart-reservation-timer[data-alignment='right'] {
+    --cart-reservation-timer-justify: flex-end;
+    --cart-reservation-timer-text-align: right;
+  }
+
+  .cart-reservation-timer__row {
+    display: flex;
+    align-items: center;
+    justify-content: var(--cart-reservation-timer-justify);
+    gap: var(--gap-xxs);
+    flex-wrap: wrap;
+    text-align: var(--cart-reservation-timer-text-align);
+    font-size: var(--font-body--size);
+  }
+
+  .cart-reservation-timer__time {
+    font-weight: 500;
+  }
+
+  .cart-reservation-timer__row.hidden {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:cart_reservation_timer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "show_on_display",
+      "label": "t:show_on_display",
+      "default": "desktop_and_mobile",
+      "options": [
+        { "value": "desktop_and_mobile", "label": "t:desktop_and_mobile" },
+        { "value": "desktop_only", "label": "t:desktop_only" },
+        { "value": "mobile_only", "label": "t:mobile_only" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:content"
+    },
+    {
+      "type": "range",
+      "id": "duration_minutes",
+      "label": "t:duration_minutes",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "min",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "text_before",
+      "label": "t:text_before",
+      "default": "t:presets.cart_reservation_timer.text_before_default"
+    },
+    {
+      "type": "text",
+      "id": "text_after",
+      "label": "t:text_after"
+    },
+    {
+      "type": "checkbox",
+      "id": "clear_cart_on_expire",
+      "label": "t:clear_cart_on_expire",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text_expired",
+      "label": "t:text_expired",
+      "default": "t:presets.cart_reservation_timer.text_expired_default",
+      "visible_if": "{{ block.settings.clear_cart_on_expire == false }}"
+    },
+    {
+      "type": "header",
+      "content": "t:style"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "t:alignment",
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "wrap_in_card",
+      "label": "t:wrap_in_card",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:color_scheme",
+      "default": "scheme-2",
+      "visible_if": "{{ block.settings.wrap_in_card }}"
+    },
+    {
+      "type": "header",
+      "content": "t:margins"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:margin_top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:margin_bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:advanced_settings"
+    },
+    {
+      "type": "text",
+      "id": "additional_class",
+      "label": "t:additional_class",
+      "info": "t:additional_class_info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:cart_reservation_timer",
+      "category": "t:offers"
+    }
+  ]
+}
+{% endschema %}

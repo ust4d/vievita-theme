@@ -1,0 +1,21 @@
+{%- comment -%} Vievita : un avis mis en avant juste sous la fiche (gabarit Aurivita / Rasalia). {%- endcomment -%}
+<section class="vv-af">
+  <div class="vv-af__inner">
+    <p class="vv-af__stars" aria-label="5 étoiles">★★★★★</p>
+    {%- if section.settings.title != blank -%}<p class="vv-af__title">{{ section.settings.title }}</p>{%- endif -%}
+    <blockquote class="vv-af__quote">{{ section.settings.quote }}</blockquote>
+    <p class="vv-af__author">{{ section.settings.author }}{% if section.settings.verified %} <span>· Acheteur vérifié</span>{% endif %}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "VV : avis en avant",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre de l'avis" },
+    { "type": "richtext", "id": "quote", "label": "Avis" },
+    { "type": "text", "id": "author", "label": "Nom" },
+    { "type": "checkbox", "id": "verified", "label": "Afficher « Acheteur vérifié »", "default": true }
+  ],
+  "presets": [{ "name": "VV : avis en avant" }]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+<div
+  class="cart-footer-blocks{% if block.settings.wrap_in_card %} card color-{{ block.settings.color_scheme }}{% endif %}"
+  style="--margin-top: {{ block.settings.margin_top }}px; --margin-bottom: {{ block.settings.margin_bottom }}px;"
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .cart-footer-blocks {
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:cart_footer_blocks",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "accordions"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "payment-methods"
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "type": "_cart-accelerated-checkout"
+    },
+    {
+      "type": "cross-sell"
+    },
+    {
+      "type": "cross-sells"
+    },
+    {
+      "type": "slider"
+    },
+    {
+      "type": "delivery-estimation"
+    },
+    {
+      "type": "reviews-badge"
+    },
+    {
+      "type": "information-slider"
+    },
+    {
+      "type": "icon-with-text"
+    },
+    {
+      "type": "_cart-reservation-timer"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "wrap_in_card",
+      "label": "t:wrap_in_card",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:color_scheme",
+      "default": "scheme-2",
+      "visible_if": "{{ block.settings.wrap_in_card }}"
+    },
+    {
+      "type": "header",
+      "content": "t:margins"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:margin_top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:margin_bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:cart_footer_blocks"
+    }
+  ]
+}
+{% endschema %}

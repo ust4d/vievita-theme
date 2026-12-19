@@ -1,0 +1,24 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : « N actifs, chacun son rôle » — cartes photo + texte.{% endcomment %}
+<section class="vvs-ac">
+  <h2 class="vvs-title">{{ section.settings.title }} <span class="vvs-hl">{{ section.settings.title_hl }}</span></h2>
+  <div class="vvs-ac__grid vvs-ac__grid--{{ section.blocks.size }}">
+    {%- for block in section.blocks -%}
+      <article class="vvs-ac__card" {{ block.shopify_attributes }}>
+        <div class="vvs-ac__img">
+          {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.name }}
+          {%- elsif block.settings.image_asset != blank -%}<img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.name | escape }}" loading="lazy">
+          {%- else -%}<span class="vvs-ph">[Photo : {{ block.settings.name }}]</span>{%- endif -%}
+        </div>
+        <h3>{{ block.settings.name }}</h3>
+        {%- if block.settings.dose != blank -%}<p class="vvs-ac__dose">{{ block.settings.dose }}</p>{%- endif -%}
+        <p>{{ block.settings.text }}</p>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : cartes actifs","tag":"div","class":"vvs-section","settings":[
+{"type":"text","id":"title","label":"Titre","default":"3 actifs,"},{"type":"text","id":"title_hl","label":"Titre (partie verte)","default":"chacun son rôle"}],
+"blocks":[{"type":"actif","name":"Actif","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"image_asset","label":"Ou : fichier du thème"},{"type":"text","id":"name","label":"Nom","default":"Actif"},{"type":"text","id":"dose","label":"Dose"},{"type":"textarea","id":"text","label":"Texte"}]}],
+"max_blocks":6,"presets":[{"name":"VV S : cartes actifs"}]}
+{% endschema %}

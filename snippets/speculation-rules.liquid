@@ -1,0 +1,31 @@
+{%- comment -%}
+  Speculation Rules : prerender les pages importantes au hover pour navigation instantanée.
+
+  - eagerness "moderate" : prerender quand hover ~200ms (équilibre fetch / bandwidth)
+  - Exclusions : account, checkout, cart, liens nofollow, fichiers (xml, json, etc.)
+  - Compatible analytics : GA4 / Shopify analytics gèrent prerenderingchange nativement (track au activation, pas au prerender)
+{%- endcomment -%}
+
+<script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            {
+              "or": [{ "href_matches": "/" }, { "href_matches": "/products/*" }, { "href_matches": "/collections/*" }]
+            },
+            { "not": { "href_matches": "/account/*" } },
+            { "not": { "href_matches": "/cart" } },
+            { "not": { "href_matches": "/checkout*" } },
+            { "not": { "href_matches": "/*.xml" } },
+            { "not": { "href_matches": "/*.json" } },
+            { "not": { "selector_matches": "[rel~=nofollow]" } },
+            { "not": { "selector_matches": "[data-no-prerender]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+</script>

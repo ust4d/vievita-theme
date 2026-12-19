@@ -1,0 +1,47 @@
+{%- comment -%} Vievita : « Des problèmes différents, un soutien différent » (aurivita.co) : cartes photo avec titre et texte par-dessus,
+puis un bouton et la ligne garantie. {%- endcomment -%}
+<section class="vv-ca">
+  <div class="vv-ca__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="vv-ca__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="vv-ca__title">{{ section.settings.title }}{% if section.settings.title_2 != blank %} <span>{{ section.settings.title_2 }}</span>{% endif %}</h2>
+    {%- if section.settings.subtitle != blank -%}<p class="vv-ca__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+    <div class="vv-ca__grid">
+      {%- for block in section.blocks -%}
+        <div class="vv-ca__card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}
+          {%- else -%}<span class="vv-ca__ph">[Image : {{ block.settings.image_label }}]</span>{%- endif -%}
+          <div class="vv-ca__cap">
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <a class="vv-ca__btn" href="{{ section.settings.button_link | default: '#nos-produits' }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+    {%- if section.settings.guarantee != blank -%}<p class="vv-ca__gt"><span aria-hidden="true">🛡</span> {{ section.settings.guarantee }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vievita : cartes photo",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre" },
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "text", "id": "title_2", "label": "Titre (suite, en rouge)" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre" },
+    { "type": "text", "id": "button_label", "label": "Bouton" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "text", "id": "guarantee", "label": "Ligne garantie" }
+  ],
+  "blocks": [ { "type": "carte", "name": "Carte", "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_label", "label": "Description de l'image (si vide)" },
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "text", "id": "text", "label": "Texte" } ] } ],
+  "presets": [ { "name": "Vievita : cartes photo" } ]
+}
+{% endschema %}

@@ -1,0 +1,673 @@
+{% doc %}
+  Affiche une galerie de médias pour la section produit.
+
+  @param {object} product - Produit
+{% enddoc %}
+
+<script src="{{ 'product-media-gallery.js' | asset_url }}" type="module"></script>
+{%- if block.settings.enable_zoom -%}
+  <script src="{{ 'product-zoom.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{%- assign product_models = product.media | where: 'media_type', 'model' -%}
+{%- if product_models.size > 0 -%}
+  <script src="{{ 'product-model.js' | asset_url }}" type="module"></script>
+  <link
+    id="ModelViewerStyle"
+    rel="stylesheet"
+    href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
+    media="print"
+    onload="this.media='all'"
+  >
+{%- endif -%}
+
+{%- liquid
+  assign selected_variant_media = product.selected_or_first_available_variant.featured_media
+
+  if block.settings.hide_variants
+    assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
+  endif
+
+  assign sorted_media = '' | split: ','
+  if selected_variant_media
+    assign sorted_media = sorted_media | concat: product.media | where: 'id', selected_variant_media.id
+
+    for media in product.media
+      if block.settings.hide_variants and variant_images contains media.src and sorted_media.size > 0
+        continue
+      endif
+
+      if media.id != selected_variant_media.id
+        assign found_media = product.media | where: 'id', media.id
+        assign sorted_media = sorted_media | concat: found_media
+      endif
+    endfor
+  else
+    assign sorted_media = product.media
+  endif
+
+  assign zoomable_media = sorted_media | where: 'media_type', 'image'
+-%}
+
+<product-media-gallery
+  {% if block.settings.additional_class != blank %}
+    class="{{ block.settings.additional_class }}"
+  {% endif %}
+>
+  {%- liquid
+    assign thumbnails_position = block.settings.thumbnails_position | default: 'bottom'
+    assign has_side_thumbnails = false
+    if block.settings.media_display == 'carrousel' and block.settings.show_thumbnails and thumbnails_position != 'bottom'
+      assign has_side_thumbnails = true
+    endif
+  -%}
+
+  <slider-component
+    data-per-page-mobile="1"
+    data-per-page-desktop="1"
+    data-gap="20"
+    data-show-arrows="{{ block.settings.show_arrows }}"
+    data-show-arrows-thumbnails="{{ block.settings.thumbnails_show_arrows }}"
+    data-show-pagination="{{ block.settings.show_pagination }}"
+    data-show-pagination-mobile="{{ block.settings.show_pagination }}"
+    data-rewind="false"
+    data-thumbnails-position="{{ thumbnails_position }}"
+    data-thumbnails-column-width="{{ block.settings.thumbnails_column_width }}"
+    style="
+      --margin-top: 0px;
+      --margin-bottom: 0px;
+      --grid-columns: {{ block.settings.grid_columns }};
+      --grid-gap: {{ block.settings.grid_gap }}px;
+      --thumbnails-column-width: {{ block.settings.thumbnails_column_width }}px;
+    "
+    class="
+      product-media-gallery
+      product-media-gallery--{{ block.settings.media_display }}
+      {%- if has_side_thumbnails %} product-media-gallery--thumbs-{{ thumbnails_position }}{% endif -%}
+      {%- if block.settings.show_a_bit_of_next_image_on_mobile and sorted_media.size > 1 %} slider-component--85-percent{% endif -%}
+    "
+    {{ block.shopify_attributes }}
+  >
+    <div class="product-media-gallery-main-slider splide" role="group" data-ref="main-slider">
+      {% if block.settings.show_arrows %}
+        <div class="splide__arrows">
+          <button class="splide__arrow splide__arrow--prev button button--{{ block.settings.arrows_button_style }} button--small button--icon-only">
+            {% render 'icon', icon: 'arrow_back' %}
+          </button>
+          <button class="splide__arrow splide__arrow--next button button--{{ block.settings.arrows_button_style }} button--small button--icon-only">
+            {% render 'icon', icon: 'arrow_forward' %}
+          </button>
+        </div>
+      {% endif %}
+
+      <div class="splide__track">
+        <ul class="splide__list">
+          {% for media in sorted_media %}
+            {%- liquid
+              if forloop.first
+                assign media_loading = 'eager'
+                assign media_is_main = true
+              else
+                assign media_loading = 'lazy'
+                assign media_is_main = false
+              endif
+
+              assign is_zoomable = false
+              if block.settings.enable_zoom and media.media_type == 'image'
+                assign is_zoomable = true
+              endif
+            -%}
+            <li
+              class="
+                splide__slide
+                product-media-gallery__media
+                {%- if forloop.index == 1 and block.settings.main_image_full_width %} product-media-gallery__media--full-width{% endif -%}
+                {%- if block.settings.media_rounded %} product-media-gallery__media--rounded{% endif -%}
+                {%- if is_zoomable %} product-media-gallery__media--zoomable{% endif -%}
+              "
+              {% if is_zoomable %}
+                data-zoom-trigger
+                data-zoom-media-id="{{ media.id }}"
+              {% endif %}
+            >
+              {% if block.settings.media_ratio == 'adapt' %}
+                {% assign ratio = media.aspect_ratio %}
+              {% else %}
+                {% assign ratio = block.settings.media_ratio %}
+              {% endif %}
+
+              {% render 'product-media',
+                media: media,
+                show_video: true,
+                show_model: true,
+                video_loop: block.settings.video_loop,
+                enable_video_controls: block.settings.enable_video_controls,
+                ratio: ratio,
+                sizes: '(min-width: 750px) 50vw, 100vw',
+                loading: media_loading,
+                is_main_product_media: media_is_main
+              %}
+
+              {% if media.media_type == 'model' %}
+                <button
+                  class="button button--secondary button--small product-media-gallery__xr-button"
+                  type="button"
+                  aria-label="{{ 'products.xr_button_label' | t }}"
+                  data-shopify-xr
+                  data-shopify-model3d-id="{{ media.id }}"
+                  data-shopify-title="{{ product.title | escape }}"
+                  data-shopify-xr-hidden
+                >
+                  {% render 'icon', icon: 'view_in_ar' %}
+                  {{ 'products.xr_button' | t }}
+                </button>
+              {% endif %}
+
+              {% if block.settings.media_display == 'grid' and forloop.index == 1 and block.settings.show_badges %}
+                {% render 'product-badges', product: product %}
+              {% endif %}
+            </li>
+          {% else %}
+            <img
+              src="{{ 'placeholder-product.jpg' | asset_img_url: 'x1000' }}"
+              alt="placeholder product"
+              width="750"
+              height="750"
+              class="placeholder-image"
+              loading="lazy"
+            >
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% if block.settings.media_display == 'carrousel' and block.settings.show_badges %}
+        {% render 'product-badges', product: product %}
+      {% endif %}
+    </div>
+
+    {% if block.settings.show_thumbnails %}
+      <div
+        class="
+          splide product-media-gallery__thumbnails
+          {%- if block.settings.show_thumbnails_on_display == 'desktop_only' and block.settings.media_display == 'carrousel' %} mobile-hide{% endif -%}
+          {%- if block.settings.show_thumbnails_on_display == 'mobile_only' %} desktop-hide{% endif -%}
+        "
+        role="group"
+        data-ref="thumbnail-slider"
+      >
+        {% if block.settings.thumbnails_show_arrows %}
+          <div class="splide__arrows">
+            <button class="splide__arrow splide__arrow--prev button button--{{ block.settings.thumbnails_arrows_button_style }} button--small button--icon-only">
+              {% render 'icon', icon: 'arrow_back' %}
+            </button>
+            <button class="splide__arrow splide__arrow--next button button--{{ block.settings.thumbnails_arrows_button_style }} button--small button--icon-only">
+              {% render 'icon', icon: 'arrow_forward' %}
+            </button>
+          </div>
+        {% endif %}
+        <div class="splide__track">
+          <ul class="splide__list">
+            {% for media in sorted_media %}
+              <li class="splide__slide product-media-gallery__thumbnail {% if block.settings.media_rounded %}product-media-gallery__thumbnail--rounded{% endif %}">
+                {% if block.settings.media_ratio == 'adapt' %}
+                  {% assign ratio = 'aspect-ratio: ' | append: media.aspect_ratio %}
+                {% else %}
+                  {% assign ratio = 'aspect-ratio: ' | append: block.settings.media_ratio %}
+                {% endif %}
+
+                {{
+                  media.preview_image
+                  | image_url: width: 1024
+                  | image_tag:
+                    sizes: 'auto, 110, (width >750px) 160',
+                    widths: '160, 240, 320, 480',
+                    alt: media.alt,
+                    class: 'product-media-gallery__thumbnail-image',
+                    style: ratio
+                  | escape
+                }}
+                {% if media.media_type == 'video' %}
+                  <div class="product-media-gallery__thumbnail-play-button">
+                    {% render 'icon', icon: 'play_circle' %}
+                  </div>
+                {% elsif media.media_type == 'model' %}
+                  <div class="product-media-gallery__thumbnail-play-button">
+                    {% render 'icon', icon: 'view_in_ar' %}
+                  </div>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  </slider-component>
+
+  {% if block.settings.enable_zoom and zoomable_media.size > 0 %}
+    {% render 'product-zoom', zoomable_media: zoomable_media %}
+  {% endif %}
+
+  {% if product_models.size > 0 %}
+    <script type="application/json" id="ProductJSON-{{ product.id }}">
+      {{ product_models | json }}
+    </script>
+  {% endif %}
+</product-media-gallery>
+
+{% stylesheet %}
+  @media (width > 750px) {
+    .product-media-gallery .splide__arrow,
+    .product-media-gallery .splide__arrow:disabled,
+    .product-media-gallery .splide__pagination {
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .product-media-gallery:hover .splide__arrow,
+    .product-media-gallery:hover .splide__pagination {
+      opacity: 1;
+    }
+
+    .product-media-gallery:hover .splide__arrow:disabled {
+      opacity: 0.5;
+    }
+  }
+
+  @media (width > 750px) {
+    .product-media-gallery--grid {
+      .splide__list {
+        display: grid;
+        grid-template-columns: repeat(var(--grid-columns), 1fr);
+        gap: var(--grid-gap);
+
+        .product-media-gallery__media--full-width {
+          grid-column: span var(--grid-columns);
+        }
+      }
+      .product-media-gallery__thumbnails {
+        display: none;
+      }
+    }
+  }
+
+  .product-media-gallery__media {
+    height: 100%;
+  }
+
+  .product-media-gallery__media--rounded {
+    border-radius: var(--card-border-radius);
+    overflow: hidden;
+  }
+
+  .product-media-gallery__media--zoomable {
+    cursor: zoom-in;
+  }
+
+  .product-media-gallery__media {
+    position: relative;
+  }
+
+  .product-media-gallery__xr-button {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .product-media-gallery__xr-button[data-shopify-xr-hidden] {
+    visibility: hidden;
+  }
+
+  .product-media-gallery__media--zoomable * {
+    cursor: inherit;
+  }
+
+  .product-media-gallery .splide__pagination {
+    bottom: 5px;
+  }
+
+  .product-media-gallery__thumbnails {
+    margin-top: 10px;
+  }
+
+  @media (width > 750px) {
+    .product-media-gallery--thumbs-left,
+    .product-media-gallery--thumbs-right {
+      position: relative;
+    }
+
+    .product-media-gallery--thumbs-left .product-media-gallery-main-slider,
+    .product-media-gallery--thumbs-right .product-media-gallery-main-slider {
+      overflow: hidden;
+    }
+
+    .product-media-gallery--thumbs-left .product-media-gallery-main-slider {
+      margin-left: calc(var(--thumbnails-column-width) + 10px);
+    }
+
+    .product-media-gallery--thumbs-right .product-media-gallery-main-slider {
+      margin-right: calc(var(--thumbnails-column-width) + 10px);
+    }
+
+    .product-media-gallery--thumbs-left .product-media-gallery__thumbnails,
+    .product-media-gallery--thumbs-right .product-media-gallery__thumbnails {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: var(--thumbnails-column-width);
+      margin-top: 0;
+    }
+
+    .product-media-gallery--thumbs-left .product-media-gallery__thumbnails {
+      left: 0;
+    }
+
+    .product-media-gallery--thumbs-right .product-media-gallery__thumbnails {
+      right: 0;
+    }
+
+    .product-media-gallery--thumbs-left .product-media-gallery__thumbnails .splide__track,
+    .product-media-gallery--thumbs-right .product-media-gallery__thumbnails .splide__track {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .product-media-gallery--thumbs-left .product-media-gallery__thumbnails .splide__arrow .icon,
+    .product-media-gallery--thumbs-right .product-media-gallery__thumbnails .splide__arrow .icon {
+      transform: rotate(90deg);
+    }
+  }
+
+  .product-media-gallery__thumbnail {
+    position: relative;
+    height: auto !important;
+
+    .product-media-gallery__thumbnail-play-button {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.1);
+
+      .icon--play_circle,
+      .icon--view_in_ar {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        position: absolute;
+        font-size: 36px !important;
+        color: var(--color-primary-button-text);
+      }
+    }
+  }
+
+  .product-media-gallery__thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-media-gallery__thumbnail--rounded,
+  .product-media-gallery__thumbnail--rounded .product-media-gallery__thumbnail-image,
+  .product-media-gallery__thumbnail--rounded .product-media-gallery__thumbnail-play-button {
+    border-radius: calc(var(--card-border-radius) - (var(--card-padding) * 0.5));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:product_media_gallery",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "hide_variants",
+      "label": "t:hide_variants",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "media_display",
+      "label": "t:media_display",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:grid"
+        },
+        {
+          "value": "carrousel",
+          "label": "t:carrousel"
+        }
+      ],
+      "default": "carrousel",
+      "info": "t:product_image_carrousel_info"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "t:media_ratio",
+      "options": [
+        { "value": "1 / 1", "label": "t:square" },
+        { "value": "4 / 5", "label": "t:portrait" },
+        { "value": "4 / 3", "label": "t:landscape" },
+        { "value": "adapt", "label": "t:adapt" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "media_rounded",
+      "label": "t:media_rounded",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "t:enable_zoom",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:grid_on_desktop",
+      "visible_if": "{{ block.settings.media_display == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns",
+      "label": "t:number_of_columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2",
+      "visible_if": "{{ block.settings.media_display == 'grid' }}"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "t:gap_between_images",
+      "default": 10,
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "visible_if": "{{ block.settings.media_display == 'grid' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "main_image_full_width",
+      "label": "t:main_image_full_width",
+      "default": true,
+      "visible_if": "{{ block.settings.media_display == 'grid' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:carrousel",
+      "visible_if": "{{ block.settings.media_display == 'carrousel' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:carrousel_on_mobile",
+      "visible_if": "{{ block.settings.media_display == 'grid' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_a_bit_of_next_image_on_mobile",
+      "label": "t:show_a_bit_of_next_image_on_mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "t:show_arrows",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "arrows_button_style",
+      "label": "t:arrows_button_style",
+      "options": [
+        { "value": "primary", "label": "t:primary" },
+        { "value": "secondary", "label": "t:secondary" },
+        { "value": "tertiary", "label": "t:tertiary" }
+      ],
+      "default": "tertiary",
+      "visible_if": "{{ block.settings.show_arrows }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "t:show_pagination",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "t:show_thumbnails",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "show_thumbnails_on_display",
+      "label": "t:show_thumbnails_on_display",
+      "default": "desktop_and_mobile",
+      "options": [
+        { "value": "desktop_and_mobile", "label": "t:desktop_and_mobile" },
+        { "value": "desktop_only", "label": "t:desktop_only" },
+        { "value": "mobile_only", "label": "t:mobile_only" }
+      ],
+      "visible_if": "{{ block.settings.show_thumbnails and block.settings.media_display == 'carrousel' }}"
+    },
+    {
+      "type": "select",
+      "id": "thumbnails_position",
+      "label": "t:thumbnails_position",
+      "default": "bottom",
+      "options": [
+        { "value": "bottom", "label": "t:bottom" },
+        { "value": "left", "label": "t:left" },
+        { "value": "right", "label": "t:right" }
+      ],
+      "info": "t:thumbnails_position_info",
+      "visible_if": "{{ block.settings.show_thumbnails and block.settings.media_display == 'carrousel' }}"
+    },
+    {
+      "type": "range",
+      "id": "thumbnails_column_width",
+      "label": "t:thumbnails_column_width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 70,
+      "visible_if": "{{ block.settings.show_thumbnails and block.settings.media_display == 'carrousel' and block.settings.thumbnails_position != 'bottom' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "thumbnails_show_arrows",
+      "label": "t:show_arrows_on_thumbnails",
+      "default": false,
+      "visible_if": "{{ block.settings.show_thumbnails }}"
+    },
+    {
+      "type": "select",
+      "id": "thumbnails_arrows_button_style",
+      "label": "t:arrows_button_style",
+      "options": [
+        { "value": "primary", "label": "t:primary" },
+        { "value": "secondary", "label": "t:secondary" },
+        { "value": "tertiary", "label": "t:tertiary" }
+      ],
+      "default": "tertiary",
+      "visible_if": "{{ block.settings.thumbnails_show_arrows }}"
+    },
+    {
+      "type": "header",
+      "content": "t:videos"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "t:video_loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_controls",
+      "label": "t:enable_video_controls",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:badges"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:product_card_gallery_badges_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "t:show_badges",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:advanced_settings"
+    },
+    {
+      "type": "text",
+      "id": "additional_class",
+      "label": "t:additional_class",
+      "info": "t:additional_class_info"
+    },
+    {
+      "type": "header",
+      "content": "t:go_further"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:go_further_description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:product_media_gallery",
+      "category": "t:product"
+    }
+  ]
+}
+{% endschema %}

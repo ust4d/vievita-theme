@@ -1,0 +1,58 @@
+<details class="cart-line-children">
+  <summary class="cart-line-children__toggle">
+    <span>{{ 'cart.see_children_products' | t: count: children_count }}</span>
+    {% render 'icon', icon: 'keyboard_arrow_down' %}
+  </summary>
+
+  <div class="cart-line-children__list">
+      {% if has_bundle_components %}
+        {%- for child in item.item_components -%}
+          {% render 'cart-line-child', child: child, is_nested: false %}
+        {%- endfor -%}
+      {% else %}
+        {%- for other in cart.items -%}
+          {%- if other.parent_relationship.parent.key == item.key -%}
+            {% render 'cart-line-child', child: other, is_nested: true %}
+          {%- endif -%}
+        {%- endfor -%}
+      {% endif %}
+  </div>
+</details>
+
+{% stylesheet %}
+  .cart-line-children__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    cursor: pointer;
+    font-size: var(--font-body--size-small);
+    color: rgba(var(--color-foreground), 0.8);
+    list-style: none;
+    user-select: none;
+  }
+
+  .cart-line-children__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .cart-line-children__toggle span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cart-line-children__toggle .icon {
+    transition: transform var(--animation-speed) var(--animation-easing);
+    font-size: 20px !important;
+  }
+
+  .cart-line-children[open] .cart-line-children__toggle .icon {
+    transform: rotate(180deg);
+  }
+
+  .cart-line-children__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    margin-top: var(--gap-sm);
+  }
+{% endstylesheet %}

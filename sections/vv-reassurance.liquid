@@ -1,0 +1,31 @@
+{%- comment -%} Vievita : 4 tuiles de réassurance en bas de l'accueil (aurivita.co : FDA, labo, paiement sécurisé, expédition 24 h). {%- endcomment -%}
+<section class="vv-re">
+  <div class="vv-re__grid">
+    {%- for block in section.blocks -%}
+      <div class="vv-re__tile" {{ block.shopify_attributes }}>
+        <span class="vv-re__icon" aria-hidden="true">
+          {%- case block.settings.icon -%}
+            {%- when 'usine' -%}<svg viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V7l8 4v10H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 17h2M11 17h2M15 17h2" stroke="currentColor" stroke-width="1.8"/></svg>
+            {%- when 'bouclier' -%}<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12l2.3 2.3 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {%- when 'labo' -%}<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.8"/></svg>
+            {%- when 'paiement' -%}<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8"/></svg>
+            {%- else -%}<svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          {%- endcase -%}
+        </span>
+        <p>{{ block.settings.text }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vievita : réassurance",
+  "blocks": [ { "type": "tuile", "name": "Tuile", "settings": [
+    { "type": "select", "id": "icon", "label": "Icône", "default": "camion", "options": [
+      { "value": "usine", "label": "Usine" }, { "value": "labo", "label": "Laboratoire" }, { "value": "bouclier", "label": "Garantie" },
+      { "value": "paiement", "label": "Paiement" }, { "value": "camion", "label": "Livraison" } ] },
+    { "type": "text", "id": "text", "label": "Texte" } ] } ],
+  "presets": [ { "name": "Vievita : réassurance" } ]
+}
+{% endschema %}

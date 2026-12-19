@@ -1,0 +1,108 @@
+{% doc %}
+  Affiche une icône Material Symbols depuis le CDN gstatic Google.
+  Rendu via <theme-icon> + CSS mask → l'icône hérite de `color` du parent.
+  La taille optique SVG (20, 24, 40, 48px) est choisie selon la taille d'affichage.
+
+  @param {string} icon - Nom de l'icône Material Symbols (n'importe lequel)
+  @param {string} [class] - Classes CSS supplémentaires
+  @param {string} [data] - Attributs HTML additionnels (string brute)
+  @param {string} [style] - Override settings.icon_style ('outlined', 'rounded', 'sharp')
+  @param {number} [weight] - Override settings.icon_weight (200 à 500, pas de 50 ; les valeurs x50 utilisent le grade −25 du poids supérieur)
+  @param {number} [fill] - Override settings.icon_fill (0 = outline, 1 = filled)
+  @param {number} [size] - Taille d'affichage en px (pour le rendu initial ; sinon déduite du thème)
+
+  @example
+  {% render 'icon', icon: 'search' %}
+  {% render 'icon', icon: 'star', fill: 1 %}
+  {% render 'icon', icon: 'star', style: 'sharp', fill: 1, size: 44 %}
+{% enddoc %}
+
+{%- if icon == blank or icon == 'none' -%}
+{%- else -%}
+  {%- liquid
+    assign style_value = style | default: settings.icon_style
+    assign weight_value = weight | default: settings.icon_weight | default: 400
+    if weight_value < 200
+      assign weight_value = 200
+    elsif weight_value > 500
+      assign weight_value = 500
+    endif
+    assign weight_value = weight_value | divided_by: 50.0 | round | times: 50
+
+    comment
+      Le CDN gstatic ne sert que les poids x100 : un poids intermédiaire (250, 350, 450)
+      est rendu avec le poids supérieur atténué par le grade -25 (gradN25).
+    endcomment
+    assign use_grad = false
+    assign weight_remainder = weight_value | modulo: 100
+    if weight_remainder == 50
+      assign use_grad = true
+      assign weight_value = weight_value | plus: 50
+    endif
+
+    if fill == null
+      assign fill_value = 0
+      if settings.icon_fill
+        assign fill_value = 1
+      endif
+    else
+      assign fill_value = fill
+    endif
+
+    assign variant = ''
+    unless weight_value == 400
+      assign variant = 'wght' | append: weight_value
+    endunless
+    if use_grad
+      assign variant = variant | append: 'gradN25'
+    endif
+    if fill_value == 1
+      assign variant = variant | append: 'fill1'
+    endif
+    if variant == blank
+      assign variant = 'default'
+    endif
+
+    assign display_size = size
+    if display_size == blank
+      if settings.icon_size == 'very_small'
+        assign display_size = 22
+      elsif settings.icon_size == 'small'
+        assign display_size = 23
+      elsif settings.icon_size == 'normal'
+        assign display_size = 24
+      elsif settings.icon_size == 'larger'
+        assign display_size = 25
+      elsif settings.icon_size == 'very_large'
+        assign display_size = 26
+      else
+        assign display_size = 24
+      endif
+    endif
+
+    assign display_size = display_size | plus: 0
+    assign optical_size = 24
+    if display_size <= 22
+      assign optical_size = 20
+    elsif display_size <= 32
+      assign optical_size = 24
+    elsif display_size <= 44
+      assign optical_size = 40
+    else
+      assign optical_size = 48
+    endif
+
+    assign icon_src = 'https://fonts.gstatic.com/s/i/short-term/release/materialsymbols' | append: style_value | append: '/' | append: icon | append: '/' | append: variant | append: '/' | append: optical_size | append: 'px.svg'
+  -%}
+  <theme-icon
+    class="icon icon--{{ icon }} {{ class }}"
+    style="--icon-url: url('{{ icon_src }}')"
+    data-icon-style="{{ style_value }}"
+    data-icon-name="{{ icon }}"
+    data-icon-variant="{{ variant }}"
+    aria-hidden="true"
+    {%- if data %}
+      {{ data -}}
+    {% endif -%}
+  ></theme-icon>
+{%- endif -%}

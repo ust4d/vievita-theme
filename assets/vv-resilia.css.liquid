@@ -1,0 +1,170 @@
+/* Vievita — habillage façon Resilia (aperçu 18/12). Chargé après vievita.css. */
+@font-face{font-family:"VV Satoshi";src:url("{{ 'vv-satoshi-400.woff2' | asset_url }}") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"VV Satoshi";src:url("{{ 'vv-satoshi-500.woff2' | asset_url }}") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"VV Satoshi";src:url("{{ 'vv-satoshi-700.woff2' | asset_url }}") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"VV Clash";src:url("{{ 'vv-clash-display-500.woff2' | asset_url }}") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"VV Clash";src:url("{{ 'vv-clash-display-600.woff2' | asset_url }}") format("woff2");font-weight:600 700;font-display:swap}
+:root{
+  --vvr-green:#0B5141; --vvr-deep:#0A3429; --vvr-cream:#F7F4EE; --vvr-sand:#EFEAE0; --vvr-lime:#D2FA99; --vvr-ink:#1C2620;
+  --font-heading--family:"VV Clash",sans-serif !important; --font-body--family:"VV Satoshi",sans-serif !important;
+  --vv-accent:var(--vvr-green); --vv-cta:var(--vvr-green); --vv-cta-hover:var(--vvr-deep);
+}
+body,body *:not(svg):not(path){font-family:"VV Satoshi",sans-serif}
+h1,h2,h3,.h1,.h2,.h3,[class*="__title"],.product__title{font-family:"VV Clash",sans-serif !important;font-weight:500 !important;letter-spacing:-.01em}
+body{color:var(--vvr-ink)}
+/* bandeau d'annonce */
+.announcement-bar{background:var(--vvr-deep) !important;color:#fff !important}
+/* accueil : bandeau principal crème, sachet à droite */
+.vv-hero{background:var(--vvr-cream) !important}
+.vv-hero__title,.vv-hero__sub,.vv-hero__proof{color:var(--vvr-ink) !important}
+.vv-hero__badge{background:var(--vvr-lime) !important;color:var(--vvr-deep) !important;border:0 !important}
+.vv-hero__btn,.vv-gt__btn,.vv-ca__btn{background:var(--vvr-green) !important;color:#fff !important;border-radius:999px !important}
+.vv-hero__btn:hover,.vv-gt__btn:hover,.vv-ca__btn:hover{background:var(--vvr-deep) !important}
+.vv-hero__media img{background:transparent;object-fit:contain}
+/* sections sombres rouges -> vert profond */
+body .vv-av,body .vv-cp,body.vv-accueil .vv-av,body.vv-cayenne .vv-av,body.vv-cayenne .vv-cp{background:var(--vvr-deep) !important}
+body .vv-ca,body.vv-cayenne .vv-ca{background:var(--vvr-deep) !important}
+body .vv-guarantee,body.vv-cayenne .vv-guarantee{background:var(--vvr-green) !important}
+body .vv-gt__card,body.vv-accueil .vv-gt__card,body.vv-cayenne .vv-gt__card{background:var(--vvr-green) !important}
+body.vv-cayenne .vv-ca__tab{background:#0F4436 !important}
+body.vv-cayenne .vv-ca__tab.is-active{background:var(--vvr-lime) !important;color:var(--vvr-deep) !important}
+body.vv-cayenne .vv-ca__right{background:#0F4436 !important}
+body.vv-cayenne .vv-ca__line{stroke:var(--vvr-lime) !important}
+body.vv-cayenne .vv-ca__dot{fill:var(--vvr-lime) !important}
+.vv-pb__dot{background:var(--vvr-green) !important}
+/* fonds gris -> crème */
+.color-scheme-vv-rose,.vv-so,.vv-bandeau{background-color:var(--vvr-cream) !important}
+/* boutons d'achat */
+.product-form__submit,button[name="add"],.button--primary,.shopify-payment-button__button--unbranded{background:var(--vvr-green) !important;border-color:var(--vvr-green) !important;color:#fff !important;border-radius:999px !important}
+/* épuration : moins de décor */
+.vv-guarantee img[src*="sceau"],.vv-guarantee__seal{display:none !important}
+body,body.vv-accueil,body.vv-cayenne{--vv-accent:#0B5141 !important}
+.vv-bd__icon,.vv-cp__icon,.vv-re__icon,.vv-in__eyebrow,.vv-av__author,.vv-av__arrow{color:#0B5141 !important}
+.vv-in__arrow,.vv-av__go{background:#0B5141 !important}
+/* packs Kaching (aperçu ; à régler aussi dans l'app) */
+.kaching-bundles__bar-container{border-color:#D9D3C7 !important}
+.kaching-bundles__bar-container:has(input:checked),.kaching-bundles__bar-container--selected{background:#EEF4EF !important;border-color:#0B5141 !important}
+.kaching-bundles__bar-most-popular__content{background:#0B5141 !important;color:#fff !important}
+.kaching-bundles{--kaching-primary-color:#0B5141 !important}
+.kaching-bundles .kaching-bundles__bar .kaching-bundles__bar-container{box-shadow:inset 0 0 0 1px #D9D3C7 !important;background:#fff !important}
+.kaching-bundles .kaching-bundles__bar--selected .kaching-bundles__bar-container{box-shadow:inset 0 0 0 2px #0B5141 !important;background:#EEF4EF !important}
+/* avis mis en avant */
+.vv-af{background:#F7F4EE;padding:56px 24px}
+.vv-af__inner{max-width:760px;margin:0 auto;text-align:center}
+.vv-af__stars{color:#E0A030;font-size:20px;letter-spacing:3px;margin:0 0 10px}
+.vv-af__title{font-family:"VV Clash",sans-serif;font-weight:500;font-size:22px;color:#0A3429;margin:0 0 14px}
+.vv-af__quote{margin:0;border:0;padding:0;font-size:22px;line-height:1.45;color:#1C2620}
+.vv-af__quote p{margin:0}
+.vv-af__author{margin:18px 0 0;font-weight:700;color:#0B5141}
+.vv-af__author span{font-weight:400;color:#5B665F}
+@media (max-width:749px){.vv-af{padding:40px 20px}.vv-af__quote{font-size:18px}}
+.vv-el--sombre{background:#0A3429 !important}
+.vv-el--sombre .vv-el__card{background:#0F4436 !important}
+.vv-el__card{background:#F7F4EE}
+.vv-ft{background:#0A3429 !important}
+@media (max-width:749px){.vv-hero__media img{max-width:72%;margin:0 auto;display:block}}
+
+/* ===== 19/12 : sections construites comme Resilia (vv-r-*) ===== */
+.vv-r-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--vvr-green);color:#fff !important;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:17px 44px;transition:background .2s}
+.vv-r-btn:hover{background:var(--vvr-deep)}
+.vv-r-btn--full{width:100%}
+/* bloc texte + visuel */
+.vv-rb{background:#fff;padding:88px 24px}
+.vv-rb--creme{background:var(--vvr-cream)}
+.vv-rb__inner{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1fr 1.08fr;gap:72px;align-items:center}
+.vv-rb--rev .vv-rb__text{order:2}
+.vv-rb__title{font-size:clamp(28px,3.1vw,40px);line-height:1.12;color:var(--vvr-green);margin:0 0 26px}
+.vv-rb__rte p{font-size:16px;line-height:1.6;color:#3a443e;margin:0 0 16px}
+.vv-rb__ltitle{font-weight:700;font-size:16px;color:var(--vvr-ink);margin:22px 0 12px}
+.vv-rb__list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vv-rb__list li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.55;color:#3a443e}
+.vv-rb__list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--vvr-green)}
+.vv-rb__list strong{color:var(--vvr-ink)}
+.vv-rb__rte--after{margin-top:18px}
+.vv-rb__frame{border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:var(--vvr-sand)}
+.vv-rb__frame img,.vv-rb__frame video{width:100%;height:100%;object-fit:cover;display:block}
+.vv-rb__frame--cercle{background:var(--vvr-cream);padding:34px}
+.vv-rb--creme .vv-rb__frame--cercle{background:#fff}
+.vv-rb__frame--cercle img{object-fit:contain}
+.vv-rb__card{border-radius:18px;background:linear-gradient(160deg,#0F5C49 0%,#0A3429 100%);color:#fff;text-align:center;padding:40px 32px 0;overflow:hidden;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center}
+.vv-rb__card-title{font-family:"VV Clash",sans-serif;font-weight:600;font-size:clamp(24px,2.5vw,32px);line-height:1.1;margin:0 0 8px}
+.vv-rb__card-sub{font-size:14px;opacity:.8;margin:0 0 4px;max-width:340px}
+.vv-rb__card-icons{display:flex;justify-content:center;gap:34px;margin:22px 0 10px}
+.vv-rb__card-icons span{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:500;width:90px;line-height:1.25}
+.vv-rb__card-icons svg{width:38px;height:38px;padding:8px;border:1.5px solid rgba(210,250,153,.7);border-radius:50%;color:var(--vvr-lime)}
+.vv-rb__card-pack{width:52%;margin-top:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));transform:translateY(8%)}
+/* promesse + bouton */
+.vv-rp{background:#fff;border-top:1px solid #ece8df}
+.vv-rp__inner{max-width:900px;margin:0 auto;padding:64px 24px 56px;text-align:center}
+.vv-rp__title{font-size:clamp(24px,2.4vw,30px);color:var(--vvr-green);margin:0 0 34px}
+.vv-rp__items{display:flex;justify-content:center;gap:56px}
+.vv-rp__item{width:170px}
+.vv-rp__icon{display:inline-flex;width:76px;height:76px;border-radius:50%;background:var(--vvr-cream);color:var(--vvr-green);align-items:center;justify-content:center;margin-bottom:14px}
+.vv-rp__icon svg{width:40px;height:40px}
+.vv-rp__item p{font-weight:700;font-size:16px;line-height:1.3;color:var(--vvr-ink);margin:0}
+.vv-rp__cta{border-top:1px solid #ece8df;text-align:center;padding:52px 24px 64px}
+.vv-rp__cta p{font-family:"VV Clash",sans-serif;font-weight:500;font-size:clamp(19px,1.9vw,24px);color:var(--vvr-ink);max-width:760px;margin:0 auto 26px;line-height:1.3}
+.vv-rp__cta .vv-r-btn{min-width:min(420px,100%)}
+/* offre spéciale */
+.vv-ro{background:#fff;padding:80px 24px}
+.vv-ro__inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.vv-ro__visual{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:var(--vvr-sand)}
+.vv-ro__photo{width:100%;height:100%;object-fit:cover;object-position:70% 30%;display:block}
+.vv-ro__quote{position:absolute;left:28px;top:30px;right:42%;color:#fff}
+.vv-ro__visual::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,52,41,.82) 0%,rgba(10,52,41,.45) 45%,rgba(10,52,41,0) 70%);pointer-events:none}
+.vv-ro__quote,.vv-ro__pack{z-index:1}
+.vv-ro__quote p{font-family:"VV Clash",sans-serif;font-weight:600;font-size:clamp(20px,2.1vw,28px);line-height:1.15;margin:0 0 12px}
+.vv-ro__quote span{font-size:14px;opacity:.9}
+.vv-ro__pack{position:absolute;left:22px;bottom:-6%;width:34%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.vv-ro__title{font-size:clamp(28px,3vw,38px);color:var(--vvr-green);text-align:center;margin:0 0 10px}
+.vv-ro__sub{text-align:center;font-size:16px;color:#3a443e;margin:0 0 24px}
+.vv-ro__ltitle{font-weight:700;font-size:16px;margin:0 0 10px}
+.vv-ro__list{margin:0 0 22px;padding-left:20px;display:grid;gap:8px;font-size:15.5px;color:#3a443e}
+.vv-ro__highlight{font-family:"VV Clash",sans-serif;font-weight:600;font-size:clamp(20px,2vw,25px);color:var(--vvr-green);text-align:center;margin:0 0 18px;line-height:1.2}
+.vv-ro__pay{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 10px}
+.vv-ro__payicon{height:24px;width:auto}
+.vv-ro__secure{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13.5px;color:#5b655f;margin:0}
+.vv-ro__secure svg{width:16px;height:16px;color:var(--vvr-green)}
+/* comparatif : clair, comme le tableau Resilia */
+body .vv-cp,body.vv-cayenne .vv-cp,body.vv-accueil .vv-cp{background:var(--vvr-cream) !important}
+body .vv-cp .vv-cp__title,body .vv-cp .vv-cp__label{color:var(--vvr-ink) !important}
+body .vv-cp .vv-cp__subtitle,body .vv-cp .vv-cp__eyebrow{color:#5b655f !important}
+body .vv-cp .vv-cp__card--brand{background:#fff !important;border:2px solid var(--vvr-green) !important;color:var(--vvr-ink) !important}
+body .vv-cp .vv-cp__card--other{background:#E9E5DC !important;color:#4a524d !important}
+body .vv-cp .vv-cp__card--other .vv-cp__other-title{color:var(--vvr-ink) !important}
+body .vv-cp .vv-cp__icon--check{color:var(--vvr-green) !important}
+body .vv-cp .vv-cp__icon--x{color:#9aa19c !important}
+body .vv-cp .vv-cp__row{border-color:rgba(0,0,0,.08) !important}
+/* FAQ : questions en boîtes pleine largeur, sans photo, comme Resilia */
+body .vv-fq{background:var(--vvr-cream) !important}
+body .vv-fq .vv-fq__layout{display:block !important;max-width:1020px;margin:0 auto}
+body .vv-fq .vv-fq__media,body .vv-fq .vv-fq__eyebrow{display:none !important}
+body .vv-fq .vv-fq__title{text-align:center;color:var(--vvr-green) !important;font-size:clamp(28px,3vw,38px) !important;margin-bottom:32px !important}
+body .vv-fq .vv-fq__items{display:grid;gap:10px}
+body .vv-fq .vv-fq__item{background:#fff !important;border:0 !important;border-radius:10px !important;padding:0 22px !important;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+body .vv-fq .vv-fq__toggle{padding:19px 0 !important}
+body .vv-fq .vv-fq__question{font-family:"VV Satoshi",sans-serif !important;font-weight:500 !important;font-size:15.5px !important;color:var(--vvr-ink) !important}
+body .vv-fq .vv-fq__answer{padding-bottom:18px !important}
+/* les petits titres en capitales ne sont pas dans la construction Resilia */
+.vv-cp__eyebrow{display:none !important}
+@media (max-width:899px){
+  .vv-rb{padding:56px 20px}
+  .vv-rb__inner{grid-template-columns:minmax(0,1fr);gap:30px}
+  .vv-rb--rev .vv-rb__text{order:0}
+  .vv-rb__visual{order:-1}
+  .vv-rb__card-icons{gap:14px}
+  .vv-rp__items{gap:18px}
+  .vv-rp__item{width:auto;flex:1}
+  .vv-rp__icon{width:60px;height:60px}.vv-rp__icon svg{width:32px;height:32px}
+  .vv-rp__item p{font-size:14px}
+  .vv-ro{padding:56px 20px}
+  .vv-ro__inner{grid-template-columns:minmax(0,1fr);gap:30px}
+}
+/* avis : fond clair (Resilia n'enchaîne pas deux blocs sombres) */
+body .vv-av,body.vv-accueil .vv-av,body.vv-cayenne .vv-av{background:#fff !important}
+body .vv-av .vv-av__title{color:var(--vvr-green) !important}
+body .vv-av .vv-av__desc,body .vv-av .vv-av__eyebrow{color:#5b655f !important}
+body .vv-av .vv-av__card{background:var(--vvr-cream) !important;box-shadow:none !important}
+body .vv-av .vv-av__dots span,body .vv-av .vv-av__dots button{background:rgba(11,81,65,.25)}
+.vv-rb__inner>*,.vv-ro__inner>*{min-width:0}
+@media (max-width:899px){.vv-rb__card{padding:30px 18px 0}.vv-rb__card-icons span{width:auto;flex:1}}

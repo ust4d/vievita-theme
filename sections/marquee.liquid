@@ -1,0 +1,132 @@
+<div
+  {% if section.settings.anchor_id != blank %}
+    id="{{ section.settings.anchor_id }}"
+  {% endif %}
+  class="marquee-section {{ section.settings.additional_class }}"
+  style="
+    --margin-top: {{ section.settings.margin_top }}px;
+    --margin-bottom: {{ section.settings.margin_bottom }}px;
+  "
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .section-marquee {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .marquee-section {
+    margin-top: var(--margin-top);
+    margin-bottom: var(--margin-bottom);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:marquee",
+  "class": "section-marquee",
+  "disabled_on": {
+    "groups": ["custom.cart_drawer", "custom.auto_gifts", "custom.breadcrumbs"]
+  },
+  "blocks": [
+    {
+      "type": "marquee"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:margins"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:margin_top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:margin_bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:advanced_settings"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:anchor_id",
+      "info": "t:anchor_id_info"
+    },
+    {
+      "type": "text",
+      "id": "additional_class",
+      "label": "t:additional_class",
+      "info": "t:additional_class_info"
+    },
+    {
+      "type": "header",
+      "content": "t:go_further"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:go_further_description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:marquee",
+      "category": "t:narrative",
+      "blocks": [
+        {
+          "type": "marquee",
+          "settings": {
+            "gap": 30
+          },
+          "blocks": [
+            {
+              "type": "icon-with-text",
+              "name": "t:icon_with_text",
+              "settings": {
+                "layout_direction_mobile": "row",
+                "icon": "star",
+                "text": "t:presets.marquee.icon_1_text_default"
+              }
+            },
+            {
+              "type": "icon-with-text",
+              "name": "t:icon_with_text",
+              "settings": {
+                "layout_direction_mobile": "row",
+                "icon": "verified",
+                "text": "t:presets.marquee.icon_2_text_default"
+              }
+            },
+            {
+              "type": "icon-with-text",
+              "name": "t:icon_with_text",
+              "settings": {
+                "layout_direction_mobile": "row",
+                "icon": "delivery_truck_speed",
+                "text": "t:presets.marquee.icon_3_text_default"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

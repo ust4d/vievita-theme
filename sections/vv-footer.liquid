@@ -1,0 +1,101 @@
+{%- comment -%} Vievita : pied de page copié de celui d'aurivita.co (custom_footer, mesures relevées le 13/12).
+Logo + coordonnées + réseaux / deux menus / mentions ¹ * ³ — trait — pays + langue / copyright + moyens de paiement. {%- endcomment -%}
+<footer class="vv-ft{% if section.settings.bg_image != blank %} vv-ft--image{% endif %}"{% if section.settings.bg_image != blank %} style="background-image: url('{{ section.settings.bg_image | image_url: width: 2400 }}'); background-position: {{ section.settings.bg_image.presentation.focal_point | default: 'center' }}; --vv-ft-voile: {{ section.settings.bg_overlay | divided_by: 100.0 }};"{% endif %}>
+  <div class="vv-ft__container">
+    <div class="vv-ft__top">
+      <div class="vv-ft__brand">
+        <a class="vv-ft__logo" href="{{ routes.root_url }}">
+          {%- if section.settings.logo != blank -%}
+            {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'vv-ft__logo-img' }}
+          {%- elsif settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'vv-ft__logo-img vv-ft__logo-img--blanc' }}
+          {%- else -%}<span class="vv-ft__logo-txt">{{ shop.name }}</span>{%- endif -%}
+        </a>
+        <div class="vv-ft__info">
+          {%- if section.settings.hours != blank -%}<p><strong>Horaires :</strong> {{ section.settings.hours }}</p>{%- endif -%}
+          {%- if section.settings.address != blank -%}<p><strong>Adresse :</strong> {{ section.settings.address }}</p>{%- endif -%}
+          {%- if section.settings.email != blank -%}<p><strong>E-mail :</strong> <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></p>{%- endif -%}
+          {%- if section.settings.phone != blank -%}<p><strong>Téléphone et WhatsApp :</strong> {{ section.settings.phone }}</p>{%- endif -%}
+        </div>
+        {%- if section.settings.instagram != blank or section.settings.facebook != blank -%}
+          <ul class="vv-ft__social">
+            {%- if section.settings.instagram != blank -%}<li><a href="{{ section.settings.instagram }}" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a></li>{%- endif -%}
+            {%- if section.settings.facebook != blank -%}<li><a href="{{ section.settings.facebook }}" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.3h2.7V22H14v-10.2h2.7l.4-3.3H14z" fill="currentColor"/></svg></a></li>{%- endif -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="vv-ft__menus">
+        {%- for col in (1..2) -%}
+          {%- liquid
+            if col == 1
+              assign col_title = section.settings.menu_1_title
+              assign col_type = 'lien_1'
+            else
+              assign col_title = section.settings.menu_2_title
+              assign col_type = 'lien_2'
+            endif
+          -%}
+          <div class="vv-ft__col">
+            <h2 class="vv-ft__title">{{ col_title }}</h2>
+            <ul class="vv-ft__list">
+              {%- for block in section.blocks -%}
+                {%- if block.type == col_type -%}<li {{ block.shopify_attributes }}><a href="{{ block.settings.url }}">{{ block.settings.label }}</a></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="vv-ft__legal">{{ section.settings.disclaimer }}</div>
+    </div>
+
+    <hr class="vv-ft__divider">
+
+    <div class="vv-ft__bottom">
+      <div class="vv-ft__right">
+        <p class="vv-ft__copy">&copy; {{ 'now' | date: '%Y' }}, {{ section.settings.brand | default: shop.name }}. Tous droits réservés.</p>
+        {%- liquid
+          if section.settings.pay_source == 'boutique' and shop.enabled_payment_types.size > 0
+            assign pay_types = shop.enabled_payment_types
+          else
+            assign pay_types = section.settings.pay_list | remove: ' ' | split: ','
+          endif
+        -%}
+        <ul class="vv-ft__pay" aria-label="Moyens de paiement">
+          {%- for type in pay_types -%}<li>{{ type | payment_type_svg_tag: class: 'vv-ft__pay-icon' }}</li>{%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Vievita : pied de page",
+  "tag": "div",
+  "class": "vv-ft-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (version claire). Vide : logo du site passé en blanc" },
+    { "type": "image_picker", "id": "bg_image", "label": "Image de fond", "info": "Comme Aurivita : une image qui couvre tout le pied de page. Vide : dégradé rouge." },
+    { "type": "range", "id": "bg_overlay", "label": "Voile sombre sur l'image", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0 },
+    { "type": "text", "id": "brand", "label": "Nom dans le copyright", "default": "Vievita" },
+    { "type": "text", "id": "hours", "label": "Horaires", "default": "9 h - 17 h, du lundi au vendredi" },
+    { "type": "text", "id": "address", "label": "Adresse", "default": "[Adresse de la société]" },
+    { "type": "text", "id": "email", "label": "E-mail", "default": "[support@vievita.fr]" },
+    { "type": "text", "id": "phone", "label": "Téléphone et WhatsApp", "default": "[Numéro]" },
+    { "type": "url", "id": "instagram", "label": "Lien Instagram" },
+    { "type": "url", "id": "facebook", "label": "Lien Facebook" },
+    { "type": "text", "id": "menu_1_title", "label": "Titre colonne 1", "default": "Entreprise" },
+    { "type": "text", "id": "menu_2_title", "label": "Titre colonne 2", "default": "Politiques" },
+    { "type": "richtext", "id": "disclaimer", "label": "Mentions (¹ * ³)" },
+    { "type": "select", "id": "pay_source", "label": "Badges de paiement", "options": [ { "value": "liste", "label": "Liste ci-dessous" }, { "value": "boutique", "label": "Moyens actifs de la boutique" } ], "default": "liste" },
+    { "type": "text", "id": "pay_list", "label": "Liste des badges", "default": "american_express,apple_pay,google_pay,maestro,master,paypal,shopify_pay,visa", "info": "Noms Shopify séparés par des virgules (visa, master, american_express, apple_pay, google_pay, paypal, shopify_pay, maestro, bancontact, klarna…)" }
+  ],
+  "blocks": [
+    { "type": "lien_1", "name": "Lien colonne 1", "settings": [ { "type": "text", "id": "label", "label": "Texte" }, { "type": "url", "id": "url", "label": "Lien" } ] },
+    { "type": "lien_2", "name": "Lien colonne 2", "settings": [ { "type": "text", "id": "label", "label": "Texte" }, { "type": "url", "id": "url", "label": "Lien" } ] }
+  ],
+  "presets": [ { "name": "Vievita : pied de page" } ]
+}
+{% endschema %}

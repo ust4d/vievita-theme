@@ -1,0 +1,32 @@
+{%- comment -%} Vievita : encart « Garantie 120 jours » (rouge, sceau doré, 3 points) repris d'aurivita.co/collections/ed. {%- endcomment -%}
+<section class="vv-gt vv-gt--{{ section.settings.style }}" style="--vv-gt-pt: {{ section.settings.padding_top }}px; --vv-gt-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-gt__card">
+    <div class="vv-gt__seal">{% render 'vv-badge-garantie' %}</div>
+    <h2 class="vv-gt__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.lead != blank -%}<p class="vv-gt__lead">{{ section.settings.lead }}</p>{%- endif -%}
+    <ul class="vv-gt__list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10.5l4.2 4.2 8.8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ block.settings.text }}</span></li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.button_label != blank -%}<a class="vv-gt__btn" href="{{ section.settings.button_link | default: '#nos-produits' }}">{{ section.settings.button_label }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vievita : garantie",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Garantie 120 jours" },
+    { "type": "text", "id": "lead", "label": "Sous-titre", "default": "Prenez quatre mois pour décider. C'est pour nous." },
+    { "type": "select", "id": "style", "label": "Présentation", "default": "gauche", "options": [
+      { "value": "gauche", "label": "Texte à gauche, sceau en haut à droite" }, { "value": "centre", "label": "Centré, sceau au-dessus (accueil)" } ] },
+    { "type": "text", "id": "button_label", "label": "Bouton (facultatif)" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "range", "id": "padding_top", "label": "Marge haute", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge basse", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [ { "type": "point", "name": "Point", "settings": [ { "type": "text", "id": "text", "label": "Texte" } ] } ],
+  "presets": [ { "name": "Vievita : garantie" } ]
+}
+{% endschema %}

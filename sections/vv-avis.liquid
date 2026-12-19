@@ -1,0 +1,106 @@
+{% comment %}Vievita : avis clients façon aurivita.co (section ajoutée au thème Fullstack){% endcomment %}
+{%- assign star = '<svg viewBox="0 0 17 16" aria-hidden="true"><path fill="currentColor" d="M8.5 0l2.1 5.6 5.9.3-4.6 3.8 1.6 5.8-5-3.3-5 3.3 1.6-5.8L.5 5.9l5.9-.3z"/></svg>' -%}
+<section class="vv-av" id="{{ section.settings.anchor | default: 'avis' }}" style="--vv-av-pt: {{ section.settings.padding_top }}px; --vv-av-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-av__inner">
+    <div class="vv-av__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="vv-av__eyebrow"><span class="vv-av__stars">{% for i in (1..5) %}{{ star }}{% endfor %}</span>{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="vv-av__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="vv-av__desc">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+
+    <div class="vv-av__wrap">
+      <button type="button" class="vv-av__arrow vv-av__arrow--prev" aria-label="Avis précédents" data-dir="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <div class="vv-av__track" tabindex="0">
+        {%- for block in section.blocks -%}
+          <article class="vv-av__card" {{ block.shopify_attributes }}>
+            <div class="vv-av__main">
+              <div class="vv-av__rating"><span class="vv-av__stars">{% for i in (1..5) %}{{ star }}{% endfor %}</span><p>{{ block.settings.rating }}</p></div>
+              <h3 class="vv-av__card-title">{{ block.settings.title }}</h3>
+              <div class="vv-av__review">{{ block.settings.text }}</div>
+            </div>
+            <div class="vv-av__footer">
+              <p class="vv-av__author">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>{{ block.settings.author }}
+              </p>
+              <div class="vv-av__product">
+                <span class="vv-av__product-img">
+                  {%- assign vv_prod = product | default: all_products['cayenne'] -%}
+                  {%- assign img = block.settings.image | default: vv_prod.featured_image -%}
+                  {%- if img != blank -%}{{ img | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+                </span>
+                <span>
+                  <span class="vv-av__product-title">{{ block.settings.product_name | default: product.title }}</span>
+                  {%- if block.settings.date != blank -%}<span class="vv-av__date">{{ block.settings.date }}</span>{%- endif -%}
+                </span>
+                {%- if vv_prod != blank -%}<a class="vv-av__go" href="{{ vv_prod.url }}" aria-label="Voir {{ vv_prod.title | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      <button type="button" class="vv-av__arrow vv-av__arrow--next" aria-label="Avis suivants" data-dir="1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="vv-av__dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const track = root.querySelector('.vv-av__track');
+    const dots = root.querySelector('.vv-av__dots');
+    const prev = root.querySelector('.vv-av__arrow--prev');
+    const next = root.querySelector('.vv-av__arrow--next');
+    const step = () => (track.firstElementChild ? track.firstElementChild.offsetWidth + 20 : track.clientWidth);
+    const pages = () => Math.max(1, Math.ceil((track.scrollWidth - track.clientWidth) / step()) + 1);
+    const update = () => {
+      const n = pages(), i = Math.round(track.scrollLeft / step());
+      if (dots.children.length !== n) { dots.innerHTML = '<span></span>'.repeat(n); }
+      [...dots.children].forEach((d, k) => d.classList.toggle('is-active', k === Math.min(i, n - 1)));
+      prev.disabled = track.scrollLeft < 5;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 5;
+    };
+    [prev, next].forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: step() * b.dataset.dir, behavior: 'smooth' })));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VV · Avis clients",
+  "tag": "div",
+  "class": "vv-av-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Ligne au-dessus du titre", "default": "[Nombre] clients satisfaits" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Ce que nos clients remarquent en premier" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre" },
+    { "type": "text", "id": "anchor", "label": "Ancre (lien #)", "default": "avis" },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Avis",
+      "settings": [
+        { "type": "text", "id": "rating", "label": "Note", "default": "Noté 5,0 / 5" },
+        { "type": "text", "id": "title", "label": "Titre de l'avis", "default": "[Titre de l'avis]" },
+        { "type": "richtext", "id": "text", "label": "Texte de l'avis", "default": "<p>[Collez ici un avis client réel.]</p>" },
+        { "type": "text", "id": "author", "label": "Prénom et nom", "default": "[Prénom N.]" },
+        { "type": "image_picker", "id": "image", "label": "Image (sinon : photo du produit)" },
+        { "type": "text", "id": "product_name", "label": "Produit (sinon : nom du produit)" },
+        { "type": "text", "id": "date", "label": "Date", "default": "[Date]" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "VV · Avis clients", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

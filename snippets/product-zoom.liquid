@@ -1,0 +1,229 @@
+{% doc %}
+  Affiche une vue zoom plein écran pour les images du média principal d'un produit.
+
+  @param {object} zoomable_media - Liste des médias de type 'image' à afficher dans le zoom.
+
+  @example
+  {% render 'product-zoom', zoomable_media: zoomable_media %}
+{% enddoc %}
+
+<product-zoom>
+  <dialog
+    class="product-zoom"
+    data-ref="zoom-dialog"
+    aria-label="{{ 'products.zoom.label' | t }}"
+  >
+    <div class="product-zoom__close">
+      <button
+        type="button"
+        class="button button--secondary button--small button--icon-only"
+        data-ref="zoom-close"
+        aria-label="{{ 'products.zoom.close' | t }}"
+      >
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+
+    <div class="splide product-zoom__slider" data-ref="zoom-slider">
+      {% if zoomable_media.size > 1 %}
+        <div class="splide__arrows">
+          <button
+            class="splide__arrow splide__arrow--prev button button--secondary button--small button--icon-only"
+            aria-label="{{ 'products.zoom.previous' | t }}"
+          >
+            {% render 'icon', icon: 'arrow_back' %}
+          </button>
+          <button
+            class="splide__arrow splide__arrow--next button button--secondary button--small button--icon-only"
+            aria-label="{{ 'products.zoom.next' | t }}"
+          >
+            {% render 'icon', icon: 'arrow_forward' %}
+          </button>
+        </div>
+      {% endif %}
+
+      <div class="splide__track">
+        <ul class="splide__list">
+          {% for media in zoomable_media %}
+            <li class="splide__slide product-zoom__slide" data-media-id="{{ media.id }}">
+              {{
+                media.preview_image
+                | image_url: width: 2400
+                | image_tag: widths: '600, 900, 1200, 1800, 2400, 3200', sizes: '100vw', alt: media.alt, loading: 'lazy', class: 'product-zoom__image'
+              }}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    {% if zoomable_media.size > 1 %}
+      <div class="splide product-zoom__thumbnails" data-ref="zoom-thumbnails">
+        <div class="splide__track">
+          <ul class="splide__list">
+            {% for media in zoomable_media %}
+              <li class="splide__slide product-zoom__thumbnail">
+                {{
+                  media.preview_image
+                  | image_url: width: 200
+                  | image_tag: widths: '100, 150, 200', sizes: '80px', alt: media.alt, loading: 'lazy', class: 'product-zoom__thumbnail-image'
+                }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  </dialog>
+</product-zoom>
+
+{% stylesheet %}
+  .product-zoom {
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.95);
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .product-zoom:focus-visible,
+  .product-zoom:focus {
+    outline: none;
+  }
+
+  .product-zoom::backdrop {
+    background-color: rgba(0, 0, 0, 0.85);
+  }
+
+  .product-zoom[open] {
+    display: flex;
+    flex-direction: column;
+    animation: productZoomFadeIn var(--animation-speed, 0.3s) var(--animation-easing, ease) forwards;
+  }
+
+  .product-zoom.product-zoom--closing {
+    animation: productZoomFadeOut var(--animation-speed, 0.3s) var(--animation-easing, ease) forwards;
+  }
+
+  @keyframes productZoomFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes productZoomFadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  .product-zoom__close {
+    position: absolute;
+    top: var(--padding-md);
+    right: var(--padding-md);
+    z-index: 2;
+  }
+
+  .product-zoom__slider {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .product-zoom__slider .splide__track,
+  .product-zoom__slider .splide__list {
+    height: 100%;
+  }
+
+  .product-zoom__slider .splide__arrow {
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #000;
+  }
+
+  .product-zoom__slider .splide__arrow--prev {
+    left: var(--padding-md);
+  }
+
+  .product-zoom__slider .splide__arrow--next {
+    right: var(--padding-md);
+  }
+
+  .product-zoom__slide {
+    display: flex !important; /* Splide applique inline-block, on force flex pour centrer */
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .product-zoom__image {
+    width: 100vw;
+    max-width: none;
+    height: auto;
+    user-select: none;
+    border-radius: var(--card-border-radius);
+  }
+
+  @media (width >= 750px) {
+    .product-zoom__image {
+      width: auto;
+      max-width: 100vw;
+      max-height: 100%;
+    }
+  }
+
+  .product-zoom__thumbnails {
+    flex: 0 0 auto;
+    padding: var(--padding-sm) var(--padding-md);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .product-zoom__thumbnail {
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+    border-radius: calc(var(--card-border-radius) * 0.5);
+    overflow: hidden;
+  }
+
+  .product-zoom__thumbnail.is-active,
+  .product-zoom__thumbnail:hover {
+    opacity: 1;
+  }
+
+  .product-zoom__thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (width < 750px) {
+    .product-zoom__close {
+      top: var(--padding-sm);
+      right: var(--padding-sm);
+    }
+
+    .product-zoom__slider .splide__arrow--prev {
+      left: var(--padding-sm);
+    }
+
+    .product-zoom__slider .splide__arrow--next {
+      right: var(--padding-sm);
+    }
+  }
+{% endstylesheet %}

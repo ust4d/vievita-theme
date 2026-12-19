@@ -1,0 +1,55 @@
+{%- comment -%} Vievita : cartes chiffres « À savoir avant d'attendre » (aurivita cc_worth_knowing_stats).
+Ordinateur : 3 cartes par ligne. Mobile : 3 cartes empilées par diapo, qu'on fait glisser, avec des points. {%- endcomment -%}
+<section class="vv-ch" style="--vv-ch-pt: {{ section.settings.padding_top }}px; --vv-ch-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-ch__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="vv-ch__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="vv-ch__title">{{ section.settings.title }}</h2>
+    <div class="vv-ch__track">
+      {%- for block in section.blocks -%}
+        {%- assign r = forloop.index0 | modulo: 3 -%}
+        {%- if r == 0 -%}<div class="vv-ch__slide">{%- endif -%}
+        <div class="vv-ch__card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+          {%- if block.settings.source != blank -%}<span class="vv-ch__src">{{ block.settings.source }}</span>{%- endif -%}
+          <p class="vv-ch__big">{{ block.settings.big }}</p>
+          <p class="vv-ch__txt">{{ block.settings.text }}</p>
+        </div>
+        {%- if r == 2 or forloop.last -%}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- assign pages = section.blocks.size | plus: 2 | divided_by: 3 -%}
+    {%- if pages > 1 -%}
+      <div class="vv-ch__dots" aria-hidden="true">{%- for i in (1..pages) -%}<span{% if forloop.first %} class="is-active"{% endif %}></span>{%- endfor -%}</div>
+    {%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    var track = root.querySelector('.vv-ch__track');
+    var dots = root.querySelectorAll('.vv-ch__dots span');
+    if (!track || !dots.length) return;
+    track.addEventListener('scroll', function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+    }, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Vievita : chiffres",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "LES CHIFFRES" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "À savoir avant d'attendre plus longtemps" },
+    { "type": "range", "id": "padding_top", "label": "Marge haute", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge basse", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [ { "type": "stat", "name": "Chiffre", "settings": [
+    { "type": "text", "id": "source", "label": "Source (petit texte en haut)" },
+    { "type": "text", "id": "big", "label": "Grand chiffre ou mot" },
+    { "type": "text", "id": "text", "label": "Texte" },
+    { "type": "image_picker", "id": "image", "label": "Image de fond (facultatif)" } ] } ],
+  "presets": [ { "name": "Vievita : chiffres" } ]
+}
+{% endschema %}

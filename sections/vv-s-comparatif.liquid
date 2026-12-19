@@ -1,0 +1,31 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : « Vievita contre les autres marques » — tableau à gauche, arguments + bouton à droite, fond sombre.{% endcomment %}
+<section class="vvs-cp">
+  <div class="vvs-cp__inner">
+    <div class="vvs-cp__table">
+      <div class="vvs-cp__col vvs-cp__col--us">
+        <p class="vvs-cp__head">{{ section.settings.brand }}</p>
+        {%- for block in section.blocks -%}{%- if block.type == 'ligne' -%}<div class="vvs-cp__cell" {{ block.shopify_attributes }}>{% render 'vv-s-icone', name: block.settings.icon %}<span>{{ block.settings.us }}</span></div>{%- endif -%}{%- endfor -%}
+      </div>
+      <div class="vvs-cp__col vvs-cp__col--them">
+        <p class="vvs-cp__head">{{ section.settings.others }}</p>
+        {%- for block in section.blocks -%}{%- if block.type == 'ligne' -%}<div class="vvs-cp__cell"><svg class="vvs-ico vvs-ico--x" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2"/></svg><span>{{ block.settings.them }}</span></div>{%- endif -%}{%- endfor -%}
+      </div>
+    </div>
+    <div class="vvs-cp__text">
+      <h2 class="vvs-title vvs-title--light vvs-title--left"><span class="vvs-hl vvs-hl--mint">{{ section.settings.brand }}</span> {{ section.settings.title }}</h2>
+      <ul class="vvs-cp__args">
+        {%- for block in section.blocks -%}{%- if block.type == 'argument' -%}<li {{ block.shopify_attributes }}><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+      <a class="vvs-btn vvs-btn--mint vvs-btn--full" href="#MainContent" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">{{ section.settings.button }}</a>
+      <p class="vvs-gt">{% render 'vv-s-icone-bouclier' %} {{ section.settings.guarantee }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : comparatif sombre","tag":"div","class":"vvs-section","settings":[
+{"type":"text","id":"brand","label":"Nom de la marque","default":"Vievita"},{"type":"text","id":"others","label":"Colonne autres","default":"Autres marques"},{"type":"text","id":"title","label":"Titre (après le nom)","default":"vs. les autres marques"},
+{"type":"text","id":"button","label":"Bouton","default":"Essayer sans risque"},{"type":"text","id":"guarantee","label":"Ligne garantie","default":"Satisfait ou remboursé 120 jours"}],
+"blocks":[{"type":"ligne","name":"Ligne du tableau","settings":[{"type":"select","id":"icon","label":"Icône","default":"labo","options":[{"value":"labo","label":"Labo"},{"value":"feuille","label":"Feuille"},{"value":"gelule","label":"Gélule"},{"value":"nez","label":"Sans odeur"},{"value":"coeur","label":"Cœur"},{"value":"monde","label":"Monde"}]},{"type":"text","id":"us","label":"Nous"},{"type":"text","id":"them","label":"Eux"}]},
+{"type":"argument","name":"Argument","settings":[{"type":"text","id":"title","label":"Titre"},{"type":"text","id":"text","label":"Texte"}]}],
+"presets":[{"name":"VV S : comparatif sombre"}]}
+{% endschema %}

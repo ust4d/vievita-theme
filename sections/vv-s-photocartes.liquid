@@ -1,0 +1,26 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : « De vrais bénéfices » — cartes photo + titre + sous-titre, dépliables.{% endcomment %}
+<section class="vvs-pc">
+  <h2 class="vvs-title"><span class="vvs-hl">{{ section.settings.title_hl }}</span> {{ section.settings.title }}</h2>
+  {%- if section.settings.sub != blank -%}<p class="vvs-sub">{{ section.settings.sub }}</p>{%- endif -%}
+  <div class="vvs-pc__grid">
+    {%- for block in section.blocks -%}
+      <details class="vvs-pc__card" {{ block.shopify_attributes }}>
+        <summary>
+          <span class="vvs-pc__img">
+            {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '' }}
+            {%- elsif block.settings.image_asset != blank -%}<img src="{{ block.settings.image_asset | asset_url }}" alt="" loading="lazy">{%- endif -%}
+          </span>
+          <span class="vvs-pc__txt"><strong>{{ block.settings.name }}</strong><span>{{ block.settings.tag }}</span></span>
+          <span class="vvs-pc__plus" aria-hidden="true"></span>
+        </summary>
+        <div class="vvs-pc__body">{{ block.settings.text }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : cartes bénéfices","tag":"div","class":"vvs-section","settings":[
+{"type":"text","id":"title_hl","label":"Titre (partie verte)","default":"De vrais bénéfices."},{"type":"text","id":"title","label":"Titre (suite)","default":"Expliqués simplement."},{"type":"textarea","id":"sub","label":"Sous-titre"}],
+"blocks":[{"type":"carte","name":"Carte","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"image_asset","label":"Ou : fichier du thème"},{"type":"text","id":"name","label":"Titre"},{"type":"text","id":"tag","label":"Sous-titre"},{"type":"richtext","id":"text","label":"Texte déplié"}]}],
+"max_blocks":6,"presets":[{"name":"VV S : cartes bénéfices"}]}
+{% endschema %}

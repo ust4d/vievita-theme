@@ -1,0 +1,31 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : calendrier en frise — photo + titre + bouton à gauche, semaines à droite.{% endcomment %}
+<section class="vvs-fr">
+  <div class="vvs-fr__inner">
+    <div class="vvs-fr__left">
+      <div class="vvs-fr__img">
+        {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: '' }}
+        {%- elsif section.settings.image_asset != blank -%}<img src="{{ section.settings.image_asset | asset_url }}" alt="" loading="lazy">
+        {%- else -%}<span class="vvs-ph">[Photo : {{ section.settings.image_label }}]</span>{%- endif -%}
+      </div>
+      <h2 class="vvs-title"><span class="vvs-hl">{{ section.settings.title_hl }}</span><br>{{ section.settings.title }}</h2>
+      {%- if section.settings.sub != blank -%}<p class="vvs-sub">{{ section.settings.sub }}</p>{%- endif -%}
+      <a class="vvs-btn" href="#MainContent" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">{{ section.settings.button }} →</a>
+      <p class="vvs-gt vvs-gt--dark">{% render 'vv-s-icone-bouclier' %} {{ section.settings.guarantee }}</p>
+    </div>
+    <ol class="vvs-fr__steps">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}><span class="vvs-fr__week">{{ block.settings.week }}</span>
+          <ul>{%- assign lines = block.settings.lines | newline_to_br | split: '<br />' -%}{%- for l in lines -%}{%- assign l2 = l | strip -%}{%- if l2 != blank -%}<li>{{ l2 }}</li>{%- endif -%}{%- endfor -%}</ul>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : frise semaines","tag":"div","class":"vvs-section","settings":[
+{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"image_asset","label":"Ou : fichier du thème"},{"type":"text","id":"image_label","label":"Description si pas de photo","default":"sachet sur une table"},
+{"type":"text","id":"title_hl","label":"Titre (partie verte)","default":"Votre parcours"},{"type":"text","id":"title","label":"Titre (suite)","default":"avec Vievita"},
+{"type":"textarea","id":"sub","label":"Texte"},{"type":"text","id":"button","label":"Bouton","default":"Je commence"},{"type":"text","id":"guarantee","label":"Ligne garantie","default":"Satisfait ou remboursé 120 jours"}],
+"blocks":[{"type":"semaine","name":"Étape","settings":[{"type":"text","id":"week","label":"Étiquette","default":"Semaine 1"},{"type":"textarea","id":"lines","label":"Lignes (une par ligne)"}]}],
+"max_blocks":6,"presets":[{"name":"VV S : frise semaines"}]}
+{% endschema %}

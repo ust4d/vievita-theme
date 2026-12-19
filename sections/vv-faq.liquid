@@ -1,0 +1,62 @@
+{% comment %}Vievita : FAQ façon aurivita.co (custom_faqs) — photo fixe à gauche, questions dépliables à droite{% endcomment %}
+{%- assign img = section.settings.image | default: product.featured_image -%}
+<section class="vv-fq" id="faq" style="--vv-fq-pt: {{ section.settings.padding_top }}px; --vv-fq-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-fq__layout">
+    <div class="vv-fq__media">
+      <div class="vv-fq__image-wrap">
+        {%- if img != blank -%}
+          {{ img | image_url: width: 1100 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 548px, 100vw', widths: '550, 800, 1100', alt: section.settings.title }}
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="vv-fq__content">
+      <div class="vv-fq__header">
+        {%- if section.settings.eyebrow != blank -%}<p class="vv-fq__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="vv-fq__title">{{ section.settings.title }}</h2>
+      </div>
+      <div class="vv-fq__items">
+        {%- for block in section.blocks -%}
+          <details class="vv-fq__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="vv-fq__toggle">
+              <span class="vv-fq__question">{{ block.settings.question }}</span>
+              <span class="vv-fq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="vv-fq__answer">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}<a class="vv-ca__btn vv-fq__btn" href="{{ section.settings.button_link | default: '#nos-produits' }}">{{ section.settings.button_label }}</a>{%- endif -%}
+      {%- if section.settings.guarantee != blank -%}<p class="vv-ca__gt"><span aria-hidden="true">🛡</span> {{ section.settings.guarantee }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VV · FAQ",
+  "tag": "div",
+  "class": "vv-fq-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (sinon : photo du produit)" },
+    { "type": "text", "id": "eyebrow", "label": "Petit titre", "default": "FAQ" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Encore des questions ?" },
+    { "type": "text", "id": "button_label", "label": "Bouton sous les questions (facultatif)" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "text", "id": "guarantee", "label": "Ligne garantie sous le bouton (facultatif)" },
+    { "type": "checkbox", "id": "open_first", "label": "Première question ouverte", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question ?" },
+        { "type": "richtext", "id": "answer", "label": "Réponse", "default": "<p>Réponse.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "VV · FAQ", "blocks": [{ "type": "question" }, { "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

@@ -1,0 +1,475 @@
+{% liquid
+  assign gift_products = block.settings.products
+  assign quantity_per_product = block.settings.quantity_per_product | default: 1
+  assign threshold = block.settings.threshold | default: 0
+  assign trigger_type = block.settings.trigger_type | default: 'cart_value'
+  assign collection_filter = block.settings.collection
+
+  assign products_count = 0
+  assign needs_variant_choice = false
+
+  for gift_product in gift_products
+    if gift_product.available
+      assign products_count = products_count | plus: 1
+      assign available_variants_count = 0
+
+      for variant in gift_product.variants
+        if variant.available
+          assign available_variants_count = available_variants_count | plus: 1
+        endif
+      endfor
+
+      if available_variants_count > 1
+        assign needs_variant_choice = true
+      endif
+    endif
+  endfor
+
+  assign initial_gift_in_cart = false
+  for item in cart.items
+    if item.properties._is_gift == 'true' and item.properties._gift_block_id == block.id
+      assign initial_gift_in_cart = true
+      break
+    endif
+  endfor
+
+  assign initial_eligible_cart_value = 0
+  assign initial_eligible_cart_quantity = 0
+  for item in cart.items
+    if item.properties._is_gift == 'true'
+      continue
+    endif
+
+    assign item_in_filtered_collection = true
+    if collection_filter != blank
+      assign item_in_filtered_collection = false
+      for item_collection in item.product.collections
+        if item_collection.handle == collection_filter.handle
+          assign item_in_filtered_collection = true
+          break
+        endif
+      endfor
+    endif
+
+    if item_in_filtered_collection
+      assign initial_eligible_cart_value = initial_eligible_cart_value | plus: item.final_line_price
+      assign initial_eligible_cart_quantity = initial_eligible_cart_quantity | plus: item.quantity
+    endif
+  endfor
+
+  assign threshold_in_cents = threshold | times: 100 | round
+  assign initial_above_threshold = false
+  if trigger_type == 'cart_value'
+    if initial_eligible_cart_value >= threshold_in_cents
+      assign initial_above_threshold = true
+    endif
+  else
+    if initial_eligible_cart_quantity >= threshold
+      assign initial_above_threshold = true
+    endif
+  endif
+%}
+
+{% if products_count > 0 %}
+  <script src="{{ 'auto-gift.js' | asset_url }}" type="module"></script>
+
+  {% if block.settings.restrict_direct_purchase %}
+    <script type="module">
+      window.__giftOnlyProducts = window.__giftOnlyProducts || {};
+      {%- for gift_product in gift_products -%}
+        {%- if gift_product.available -%}
+          window.__giftOnlyProducts[{{ gift_product.id | json }}] = {
+            message: {{ block.settings.restrict_message | default: '' | json }}
+          };
+        {%- endif -%}
+      {%- endfor -%}
+    </script>
+  {% endif %}
+
+  <auto-gift
+    class="auto-gift"
+    data-block-id="{{ block.id }}"
+    data-trigger-type="{{ trigger_type }}"
+    data-threshold="{{ threshold }}"
+    data-quantity-per-product="{{ quantity_per_product }}"
+    data-collection-handle="{{ collection_filter.handle }}"
+    data-needs-variant-choice="{{ needs_variant_choice }}"
+    data-initial-above-threshold="{{ initial_above_threshold }}"
+    data-initial-gift-in-cart="{{ initial_gift_in_cart }}"
+    {{ block.shopify_attributes }}
+  >
+    <script type="application/json" data-ref="gift-config">
+      {
+        "blockId": {{ block.id | json }},
+        "giftBadge": {{ block.settings.gift_badge | json }},
+        "quantityPerProduct": {{ quantity_per_product | json }},
+        "products": [
+          {%- assign first_available_product = true -%}
+          {%- for gift_product in gift_products -%}
+            {%- if gift_product.available -%}
+              {%- unless first_available_product -%},{%- endunless -%}
+              {%- assign first_available_product = false -%}
+              {%- assign default_variant_id = gift_product.selected_or_first_available_variant.id -%}
+              {
+                "id": {{ gift_product.id | json }},
+                "handle": {{ gift_product.handle | json }},
+                "title": {{ gift_product.title | json }},
+                "defaultVariantId": {{ default_variant_id | json }},
+                "variants": [
+                  {%- assign first_available_variant = true -%}
+                  {%- for variant in gift_product.variants -%}
+                    {%- if variant.available -%}
+                      {%- unless first_available_variant -%},{%- endunless -%}
+                      {%- assign first_available_variant = false -%}
+                      {
+                        "id": {{ variant.id | json }},
+                        "title": {{ variant.title | json }},
+                        "price": {{ variant.price | json }},
+                        "image": {%- if variant.featured_image -%}{{ variant.featured_image | image_url: width: 200 | json }}{%- else -%}{{ gift_product.featured_image | image_url: width: 200 | json }}{%- endif -%}
+                      }
+                    {%- endif -%}
+                  {%- endfor -%}
+                ]
+              }
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+
+    {% if needs_variant_choice %}
+      <dialog-component class="auto-gift__dialog">
+        <dialog
+          class="dialog-modal card {% if settings.popup_style_mobile == 'bottom' %} dialog-modal--bottom{% endif %}"
+          data-ref="popup-modal"
+        >
+          <div class="dialog-modal__content auto-gift__content">
+            <div class="auto-gift__header">
+              {% if block.settings.popup_title != blank %}
+                <p class="h6 auto-gift__title">{{ block.settings.popup_title }}</p>
+              {% endif %}
+
+              {% if block.settings.popup_description != blank %}
+                <div class="auto-gift__description">{{ block.settings.popup_description }}</div>
+              {% endif %}
+            </div>
+
+            <div class="auto-gift__products" data-ref="gift-products">
+              {%- for gift_product in gift_products -%}
+                {%- if gift_product.available -%}
+                  {%- for i in (1..quantity_per_product) -%}
+                    <div
+                      class="auto-gift__product"
+                      data-ref="gift-product"
+                      data-product-id="{{ gift_product.id }}"
+                    >
+                      <div class="auto-gift__product-container">
+                        <div class="auto-gift__product-image" data-ref="gift-product-image-wrapper">
+                          <img
+                            src="{{ gift_product.featured_image | image_url: width: 110 }}"
+                            alt="{{ gift_product.featured_image.alt | default: gift_product.title | escape }}"
+                            width="55"
+                            height="55"
+                            loading="lazy"
+                            data-ref="gift-product-image"
+                          >
+                        </div>
+
+                        <div class="auto-gift__product-info">
+                          <div class="auto-gift__product-header">
+                            <span class="auto-gift__product-title">{{ gift_product.title | escape }}</span>
+                          </div>
+
+                          {%- assign available_variants_count = 0 -%}
+                          {%- for variant in gift_product.variants -%}
+                            {%- if variant.available -%}
+                              {%- assign available_variants_count = available_variants_count | plus: 1 -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+
+                          {%- if available_variants_count > 1 -%}
+                            <div class="select-wrapper">
+                              <select
+                                class="select select--small"
+                                data-ref="gift-variant-select"
+                                aria-label="{{ gift_product.title | escape }}"
+                              >
+                                {%- for variant in gift_product.variants -%}
+                                  {%- if variant.available -%}
+                                    <option
+                                      value="{{ variant.id }}"
+                                      {% if variant.featured_image %}
+                                        data-image="{{ variant.featured_image | image_url: width: 110 }}"
+                                      {% endif %}
+                                    >
+                                      {{ variant.title }}
+                                    </option>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              </select>
+
+                              <div class="select-wrapper__icon">
+                                {% render 'icon', icon: 'keyboard_arrow_down' %}
+                              </div>
+                            </div>
+                          {%- endif -%}
+                        </div>
+                      </div>
+
+                      {%- assign checkbox_name = gift_product.handle | append: '-gift-checkbox-' | append: i -%}
+                      {%- assign checkbox_data = 'data-ref="gift-product-checkbox"' -%}
+                      {%- assign checkbox_aria = gift_product.title | append: ' gift ' | append: i -%}
+                      {% render 'checkbox', checked: true, name: checkbox_name, data: checkbox_data, aria_label: checkbox_aria %}
+                    </div>
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+
+            <div class="auto-gift__actions">
+              <button
+                type="button"
+                class="button button--full-width"
+                data-ref="gift-confirm"
+              >
+                {%- if block.settings.popup_confirm_label != blank -%}
+                  <span>{{ block.settings.popup_confirm_label }}</span>
+                {%- else -%}
+                  <span>{{ 'cart.gift_popup_confirm' | t }}</span>
+                {%- endif -%}
+                {% render 'loading-spinner' %}
+              </button>
+            </div>
+          </div>
+
+          <div class="dialog-modal__close">
+            {% render 'button', icon: 'close', button_style: 'tertiary', button_shape: 'small', data: 'data-ref="popup-close" aria-label="Close"' %}
+          </div>
+        </dialog>
+      </dialog-component>
+    {% endif %}
+  </auto-gift>
+{% endif %}
+
+{% stylesheet %}
+  auto-gift {
+    display: contents;
+  }
+
+  .auto-gift__content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: inherit;
+  }
+
+  .auto-gift__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xs);
+    margin-bottom: var(--margin-md);
+    padding-right: calc(var(--padding-lg) + var(--margin-sm));
+  }
+
+  .auto-gift__title {
+    margin: 0;
+  }
+
+  .auto-gift__description p {
+    margin: 0;
+    font-size: var(--font-body--size-small);
+    line-height: 1.4;
+    color: rgba(var(--color-foreground), 0.8);
+  }
+
+  .auto-gift__products {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .auto-gift__product {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-md);
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: var(--card-border-radius);
+    padding: var(--padding-xs);
+    color: var(--color-input-text);
+    background-color: var(--color-input-background);
+    border: var(--inputs-border-width) solid var(--color-input-border);
+  }
+
+  .auto-gift__product:has(input[type='checkbox']:checked) {
+    border-color: var(--color-selected-input-border);
+  }
+
+  .auto-gift__product-container {
+    display: flex;
+    flex-direction: row;
+    cursor: auto;
+    gap: var(--gap-sm);
+  }
+
+  .auto-gift__product-image img {
+    display: block;
+    min-width: 55px;
+    width: 55px;
+    border-radius: calc(var(--card-border-radius) - var(--margin-sm));
+  }
+
+  .auto-gift__product-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--gap-sm);
+  }
+
+  .auto-gift__product-header {
+    display: flex;
+    gap: var(--gap-xs);
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+
+  .auto-gift__product-title {
+    margin: 0;
+    font-size: var(--font-body--size);
+    font-weight: 500;
+  }
+
+  .auto-gift__product .checkbox {
+    margin-right: var(--margin-sm);
+  }
+
+  .auto-gift__actions {
+    margin: 0;
+    padding-top: var(--margin-md);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:auto_gift",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:auto_gift_info"
+    },
+    {
+      "type": "header",
+      "content": "t:auto_gift_trigger"
+    },
+    {
+      "type": "select",
+      "id": "trigger_type",
+      "label": "t:auto_gift_trigger_type",
+      "default": "cart_value",
+      "options": [
+        { "value": "cart_value", "label": "t:cart_value" },
+        { "value": "quantity", "label": "t:cart_quantity" }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "threshold",
+      "label": "t:auto_gift_threshold",
+      "info": "t:auto_gift_threshold_info",
+      "default": 50
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:filter_by_collection",
+      "info": "t:auto_gift_collection_info"
+    },
+    {
+      "type": "header",
+      "content": "t:auto_gift_products_header"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "t:products",
+      "info": "t:auto_gift_products_info"
+    },
+    {
+      "type": "range",
+      "id": "quantity_per_product",
+      "label": "t:auto_gift_quantity_per_product",
+      "default": 1,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "id": "gift_badge",
+      "label": "t:auto_gift_gift_badge",
+      "info": "t:auto_gift_gift_badge_info",
+      "default": "t:presets.auto_gift.gift_badge_default"
+    },
+    {
+      "type": "header",
+      "content": "t:auto_gift_restrict_direct_purchase_header"
+    },
+    {
+      "type": "checkbox",
+      "id": "restrict_direct_purchase",
+      "label": "t:auto_gift_restrict_direct_purchase",
+      "info": "t:auto_gift_restrict_direct_purchase_info",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "restrict_message",
+      "label": "t:auto_gift_restrict_message",
+      "default": "t:presets.auto_gift.restrict_message_default",
+      "visible_if": "{{ block.settings.restrict_direct_purchase }}"
+    },
+    {
+      "type": "header",
+      "content": "t:auto_gift_popup_header",
+      "info": "t:auto_gift_popup_header_info"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "popup_title",
+      "label": "t:auto_gift_popup_title",
+      "default": "t:presets.auto_gift.popup_title_default"
+    },
+    {
+      "type": "richtext",
+      "id": "popup_description",
+      "label": "t:auto_gift_popup_description",
+      "default": "t:presets.auto_gift.popup_description_default"
+    },
+    {
+      "type": "text",
+      "id": "popup_confirm_label",
+      "label": "t:auto_gift_popup_confirm_label",
+      "default": "t:presets.auto_gift.popup_confirm_default"
+    },
+    {
+      "type": "header",
+      "content": "t:go_further"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:go_further_description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:auto_gift",
+      "category": "t:components"
+    }
+  ]
+}
+{% endschema %}

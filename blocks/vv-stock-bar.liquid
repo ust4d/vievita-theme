@@ -1,0 +1,51 @@
+{%- comment -%}
+  Barre « X % vendu » au-dessus des packs. Pas de lien avec le stock Shopify :
+  Murat tape la taille du lot et le nombre de sachets vendus, le pourcentage se calcule.
+  Nombre vendu à 0 ou sous le seuil d'affichage : rien ne s'affiche sur le site.
+{%- endcomment -%}
+{%- liquid
+  assign lot = block.settings.lot | default: 0
+  assign sold = block.settings.sold | default: 0
+  assign pct = 0
+  if lot > 0 and sold > 0
+    assign pct = sold | times: 100 | divided_by: lot | at_most: 100
+  endif
+  assign show = false
+  if pct > 0 and pct >= block.settings.min_pct
+    assign show = true
+  endif
+-%}
+{%- if show or request.design_mode -%}
+  <div class="vv-stockbar" style="--vv-sb-pct: {{ pct }}%; margin-top: {{ block.settings.margin_top }}px; margin-bottom: {{ block.settings.margin_bottom }}px;" {{ block.shopify_attributes }}>
+    <div class="vv-stockbar__track" aria-hidden="true"><span class="vv-stockbar__fill"></span></div>
+    <span class="vv-stockbar__label">{{ pct }}&nbsp;% {{ block.settings.label | escape }}</span>
+    {%- if show == false -%}
+      <small class="vv-stockbar__hint">Visible seulement ici. Sur le site, la barre apparaît à partir de {{ block.settings.min_pct }} % vendus : remplis le nombre de sachets vendus dans les réglages du bloc.</small>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .vv-stockbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--vv-accent) 14%, #fff); border-radius: 6px; background: #fff; }
+  .vv-stockbar__track { flex: 1 1 0; height: 10px; border-radius: 5px; background: #E7E7E7; overflow: hidden; }
+  .vv-stockbar__fill { display: block; width: var(--vv-sb-pct); height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--vv-accent) 68%, #fff); box-shadow: 0 0 6px color-mix(in srgb, var(--vv-accent) 35%, transparent); }
+  .vv-stockbar__label { font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: var(--vv-accent); }
+  .vv-stockbar__hint { flex: 1 0 100%; font-size: 12px; color: #666; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Barre de stock vendu",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Pas de lien avec le stock Shopify : tape tes chiffres ici, le pourcentage se calcule tout seul." },
+    { "type": "number", "id": "lot", "label": "Taille du lot (sachets)", "default": 500 },
+    { "type": "number", "id": "sold", "label": "Sachets vendus", "default": 0 },
+    { "type": "range", "id": "min_pct", "label": "Afficher à partir de", "min": 0, "max": 95, "step": 5, "unit": "%", "default": 50 },
+    { "type": "text", "id": "label", "label": "Texte après le pourcentage", "default": "vendu" },
+    { "type": "range", "id": "margin_top", "label": "Marge haute", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 4 },
+    { "type": "range", "id": "margin_bottom", "label": "Marge basse", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 4 }
+  ],
+  "presets": [{ "name": "Barre de stock vendu" }]
+}
+{% endschema %}

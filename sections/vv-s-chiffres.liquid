@@ -1,0 +1,24 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : bande sombre — 4 chiffres à gauche, titre + bouton à droite. Uniquement des chiffres vrais.{% endcomment %}
+<section class="vvs-ch">
+  <div class="vvs-ch__inner">
+    <div class="vvs-ch__nums">
+      {%- for block in section.blocks -%}<div class="vvs-ch__num" {{ block.shopify_attributes }}><strong>{{ block.settings.value }}</strong><span>{{ block.settings.label }}</span></div>{%- endfor -%}
+    </div>
+    <div class="vvs-ch__text">
+      <h2 class="vvs-ch__title"><span class="vvs-hl">{{ section.settings.title_hl }}</span><br>{{ section.settings.title }}</h2>
+      {%- if section.settings.sub != blank -%}<p class="vvs-ch__sub">{{ section.settings.sub }}</p>{%- endif -%}
+      <a class="vvs-btn vvs-btn--light" href="#MainContent" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">{{ section.settings.button }}</a>
+      <p class="vvs-gt">{% render 'vv-s-icone-bouclier' %} {{ section.settings.guarantee }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : bande chiffres","tag":"div","class":"vvs-section","settings":[
+{"type":"text","id":"title_hl","label":"Titre (partie claire)","default":"Formule complète."},
+{"type":"text","id":"title","label":"Titre (suite)","default":"Titre"},
+{"type":"textarea","id":"sub","label":"Sous-titre"},
+{"type":"text","id":"button","label":"Bouton","default":"Essayer sans risque"},
+{"type":"text","id":"guarantee","label":"Ligne garantie","default":"Satisfait ou remboursé 120 jours"}],
+"blocks":[{"type":"num","name":"Chiffre","settings":[{"type":"text","id":"value","label":"Chiffre"},{"type":"text","id":"label","label":"Légende"}]}],
+"max_blocks":4,"presets":[{"name":"VV S : bande chiffres"}]}
+{% endschema %}

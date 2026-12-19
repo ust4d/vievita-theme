@@ -1,0 +1,23 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : garantie — badge + texte à gauche, photo à droite.{% endcomment %}
+<section class="vvs-ga">
+  <div class="vvs-ga__inner">
+    <div class="vvs-ga__text">
+      <span class="vvs-ga__badge"><strong>{{ section.settings.days }}</strong><small>JOURS</small></span>
+      <p class="vvs-ga__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="vvs-title">{{ section.settings.title }}</h2>
+      <p class="vvs-sub">{{ section.settings.text }}</p>
+    </div>
+    <div class="vvs-ga__img">
+      {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}
+      {%- elsif section.settings.image_asset != blank -%}<img src="{{ section.settings.image_asset | asset_url }}" alt="" loading="lazy">
+      {%- else -%}<span class="vvs-ph">[Photo : {{ section.settings.image_label }}]</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : garantie photo","tag":"div","class":"vvs-section","settings":[
+{"type":"text","id":"days","label":"Nombre de jours","default":"120"},{"type":"text","id":"eyebrow","label":"Petit titre","default":"ESSAYEZ SANS RISQUE"},
+{"type":"text","id":"title","label":"Titre","default":"Garantie 120 jours"},{"type":"textarea","id":"text","label":"Texte"},
+{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"image_asset","label":"Ou : fichier du thème"},{"type":"text","id":"image_label","label":"Description si pas de photo","default":"personne qui tient le sachet"}],
+"presets":[{"name":"VV S : garantie photo"}]}
+{% endschema %}

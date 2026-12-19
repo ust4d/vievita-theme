@@ -1,0 +1,144 @@
+/* Vievita — gabarit Seedroot (aperçu 19/12). Sections vv-s-*. */
+:root{--vvs-green:#0B5141;--vvs-deep:#0A3429;--vvs-mint:#1F8F63;--vvs-sage:#ECEEE8;--vvs-ink:#1C2620;--vvs-muted:#5b655f;--vvs-lime:#D2FA99}
+.vvs-hl{color:var(--vvs-mint)}.vvs-hl--lime{color:var(--vvs-lime)}.vvs-hl--mint{color:#3FCB8E}
+.vvs-title{font-family:"VV Clash",sans-serif !important;font-weight:500 !important;font-size:clamp(26px,2.8vw,36px);line-height:1.15;color:var(--vvs-ink);text-align:center;margin:0 0 10px}
+.vvs-title--light{color:#fff}.vvs-title--left{text-align:left}
+.vvs-sub{font-size:15.5px;line-height:1.55;color:var(--vvs-muted);text-align:center;max-width:640px;margin:0 auto 34px}.vvs-sub--light{color:rgba(255,255,255,.75)}
+.vvs-ico{width:22px;height:22px;flex:none}
+.vvs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--vvs-green);color:#fff !important;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:16px 40px;transition:background .2s}
+.vvs-btn:hover{background:var(--vvs-deep)}.vvs-btn--light{background:#DDEDC9;color:var(--vvs-deep) !important}.vvs-btn--light:hover{background:#fff}
+.vvs-btn--mint{background:var(--vvs-mint)}.vvs-btn--full{width:100%}.vvs-btn--wide{min-width:min(380px,100%)}
+.vvs-gt{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:rgba(255,255,255,.8);margin:12px 0 0}.vvs-gt .vvs-ico{width:16px;height:16px}.vvs-gt--dark{color:var(--vvs-muted)}
+.vvs-center{text-align:center;margin-top:26px}
+.vvs-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:160px;background:repeating-linear-gradient(45deg,#E7EAE2,#E7EAE2 10px,#EEF0EA 10px,#EEF0EA 20px);color:var(--vvs-muted);font-size:13px;text-align:center;padding:12px}
+.vvs-ph--dark{background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);border:1px dashed rgba(255,255,255,.3);border-radius:16px;min-height:300px}
+.vvs-pill{display:table;margin:0 auto 10px;background:var(--vvs-green);color:#fff;border-radius:8px;padding:6px 16px;font-weight:500;font-size:18px}
+/* chiffres */
+.vvs-ch{background:linear-gradient(135deg,#0F4A3B,#0A3429);color:#fff;padding:72px 24px}
+.vvs-ch__inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.vvs-ch__nums{display:grid;grid-template-columns:1fr 1fr}
+.vvs-ch__num{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)}.vvs-ch__num:nth-last-child(-n+2){border-bottom:0}
+.vvs-ch__num strong{display:block;font-family:"VV Clash",sans-serif;font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.1}
+.vvs-ch__num span{font-size:14px;color:rgba(255,255,255,.75)}
+.vvs-ch__text{text-align:center}.vvs-ch__title{font-family:"VV Clash",sans-serif !important;font-weight:500 !important;font-size:clamp(24px,2.4vw,32px);line-height:1.2;color:#fff;margin:0 0 12px}
+.vvs-ch__title .vvs-hl{color:#B9E6A0}.vvs-ch__sub{color:rgba(255,255,255,.75);font-size:14.5px;margin:0 0 24px}.vvs-ch .vvs-btn{width:100%}
+/* actifs */
+.vvs-ac{background:#fff;padding:80px 24px}
+.vvs-ac__grid{max-width:1040px;margin:30px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.vvs-ac__grid--3{grid-template-columns:repeat(3,1fr);max-width:900px}
+.vvs-ac__card{border:1px solid #ECEBE6;border-radius:14px;padding:12px 12px 22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.vvs-ac__img{aspect-ratio:1/1;border-radius:10px;overflow:hidden;margin-bottom:16px}.vvs-ac__img img{width:100%;height:100%;object-fit:cover;display:block}
+.vvs-ac__card h3{font-family:"VV Satoshi",sans-serif !important;font-weight:700 !important;font-size:17px;margin:0 0 4px;color:var(--vvs-ink)}
+.vvs-ac__dose{color:var(--vvs-mint);font-weight:700;font-size:13.5px;margin:0 0 8px}
+.vvs-ac__card p{font-size:13.5px;line-height:1.55;color:var(--vvs-muted);margin:0 6px}
+/* bénéfices */
+.vvs-be{background:linear-gradient(160deg,#0D4A3B,#0A3429);padding:72px 24px 0;overflow:hidden}
+.vvs-be__inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.vvs-be__items{display:grid;grid-template-columns:1fr 1fr;gap:44px 24px;padding-bottom:60px}
+.vvs-be__item{text-align:center;color:#fff}.vvs-be__item .vvs-ico{width:42px;height:42px;color:#B9E6A0}.vvs-be__item p{margin:10px 0 0;font-size:16px}
+.vvs-be__pack{align-self:end}.vvs-be__pack img{width:86%;display:block;margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4));transform:translateY(8%) rotate(-6deg)}
+/* cartes bénéfices */
+.vvs-pc{background:var(--vvs-sage);padding:72px 24px}
+.vvs-pc__grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.vvs-pc__card{background:#fff;border-radius:12px;overflow:hidden}
+.vvs-pc__card summary{list-style:none;display:flex;align-items:center;gap:18px;padding:10px;cursor:pointer}.vvs-pc__card summary::-webkit-details-marker{display:none}
+.vvs-pc__img{width:120px;height:120px;border-radius:8px;overflow:hidden;flex:none;background:var(--vvs-sage)}.vvs-pc__img img{width:100%;height:100%;object-fit:cover;display:block}
+.vvs-pc__txt{flex:1;display:flex;flex-direction:column;gap:4px}.vvs-pc__txt strong{font-size:18px;font-weight:500;color:var(--vvs-ink)}.vvs-pc__txt span{font-size:13.5px;color:var(--vvs-muted)}
+.vvs-pc__plus{width:28px;height:28px;border:1.5px solid var(--vvs-ink);border-radius:50%;position:relative;margin-right:10px;flex:none}
+.vvs-pc__plus::before,.vvs-pc__plus::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--vvs-ink);transform:translate(-50%,-50%)}.vvs-pc__plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.vvs-pc__card[open] .vvs-pc__plus::after{transform:translate(-50%,-50%) rotate(0)}
+.vvs-pc__body{padding:4px 24px 20px 148px;font-size:14.5px;line-height:1.6;color:var(--vvs-muted)}.vvs-pc__body p{margin:0}
+/* frise */
+.vvs-fr{background:#fff;padding:80px 24px}
+.vvs-fr__inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.vvs-fr__left{text-align:center}.vvs-fr__img{border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:26px;background:var(--vvs-sage)}.vvs-fr__img img{width:100%;height:100%;object-fit:cover;display:block}
+.vvs-fr__left .vvs-sub{margin-bottom:22px}.vvs-fr__left .vvs-btn{width:100%}
+.vvs-fr__steps{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.vvs-fr__steps::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--vvs-green)}
+.vvs-fr__steps>li{position:relative;margin-bottom:26px}.vvs-fr__steps>li::before{content:"";position:absolute;left:-28px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--vvs-green)}
+.vvs-fr__week{display:inline-block;background:var(--vvs-green);color:#fff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:4px;margin-bottom:10px}
+.vvs-fr__steps ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vvs-fr__steps ul li{position:relative;padding-left:22px;font-size:14.5px;color:var(--vvs-ink)}.vvs-fr__steps ul li::before{content:"✓";position:absolute;left:0;color:var(--vvs-green);font-weight:700}
+/* raisons */
+.vvs-ra{background:var(--vvs-sage);padding:72px 24px}
+.vvs-ra__track{max-width:1060px;margin:30px auto 0;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.vvs-ra__track::-webkit-scrollbar{display:none}
+.vvs-ra__card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden}
+.vvs-ra__img{aspect-ratio:16/9;background:#E3E6DE}.vvs-ra__img img{width:100%;height:100%;object-fit:cover;display:block}
+.vvs-ra__body{padding:20px 22px 26px}.vvs-ra__n{display:inline-block;background:var(--vvs-green);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:4px}
+.vvs-ra__body h3{font-family:"VV Satoshi",sans-serif !important;font-weight:700 !important;font-size:19px;line-height:1.25;margin:12px 0 8px;color:var(--vvs-ink)}.vvs-ra__body p{font-size:14.5px;line-height:1.55;color:var(--vvs-muted);margin:0}
+.vvs-ra__nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px}
+.vvs-ra__nav button{width:30px;height:30px;border-radius:50%;border:1px solid #cfd3cb;background:#fff;font-size:18px;line-height:1;cursor:pointer}
+.vvs-ra__dots{display:flex;gap:6px}.vvs-ra__dots i{width:7px;height:7px;border-radius:50%;background:#c3c8bf}.vvs-ra__dots i.is-on{background:var(--vvs-green)}
+/* comparatif sombre */
+.vvs-cp{background:linear-gradient(135deg,#0D4A3B,#0A3429);padding:80px 24px}
+.vvs-cp__inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.vvs-cp__table{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vvs-cp__col{border-radius:10px;overflow:hidden}.vvs-cp__col--us{background:var(--vvs-mint);color:#fff}.vvs-cp__col--them{background:#fff;color:var(--vvs-ink)}
+.vvs-cp__head{text-align:center;font-weight:700;font-size:17px;margin:0;padding:22px 10px;font-family:"VV Clash",sans-serif}
+.vvs-cp__cell{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;padding:16px 12px;border-top:1px solid rgba(0,0,0,.09);min-height:92px;justify-content:center}
+.vvs-cp__col--us .vvs-cp__cell{border-color:rgba(255,255,255,.2)}.vvs-ico--x{color:var(--vvs-ink)}
+.vvs-cp__args{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:14px}
+.vvs-cp__args li{position:relative;padding-left:30px;color:#fff}.vvs-cp__args li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--vvs-mint);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.vvs-cp__args strong{display:block;font-size:16px}.vvs-cp__args span{font-size:13.5px;color:rgba(255,255,255,.72)}
+/* garantie */
+.vvs-ga{background:var(--vvs-sage);padding:0 24px}
+.vvs-ga__inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.vvs-ga__text{text-align:center;align-self:center;padding:60px 0}
+.vvs-ga__badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;background:var(--vvs-green);color:#fff;clip-path:polygon(50% 0,61% 9%,75% 6%,80% 20%,94% 25%,91% 39%,100% 50%,91% 61%,94% 75%,80% 80%,75% 94%,61% 91%,50% 100%,39% 91%,25% 94%,20% 80%,6% 75%,9% 61%,0 50%,9% 39%,6% 25%,20% 20%,25% 6%,39% 9%);margin-bottom:12px}
+.vvs-ga__badge strong{font-family:"VV Clash",sans-serif;font-size:30px;line-height:1}.vvs-ga__badge small{font-size:10px;letter-spacing:.08em}
+.vvs-ga__eyebrow{color:var(--vvs-mint);font-weight:700;font-size:12.5px;letter-spacing:.06em;margin:0 0 6px}
+.vvs-ga__img{height:440px;display:flex;align-items:flex-end;justify-content:center}.vvs-ga__img img{max-height:100%;width:auto;display:block}.vvs-ga__img .vvs-ph{border-radius:14px 14px 0 0;height:100%}
+/* avis */
+.vvs-av{background:#fff;padding:72px 24px;text-align:center}.vvs-av--sauge{background:var(--vvs-sage)}
+.vvs-av__stars{color:var(--vvs-green);letter-spacing:2px;margin:0 0 6px;font-size:15px}.vvs-av__stars span{color:var(--vvs-muted);letter-spacing:0;font-size:13.5px}
+.vvs-av__list{max-width:1060px;margin:26px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left}
+.vvs-av--liste .vvs-av__list{grid-template-columns:1fr;max-width:980px}
+.vvs-av__card{background:#fff;border:1px solid #E6E8E2;border-radius:10px;padding:20px 22px}
+.vvs-av__s{color:var(--vvs-green);font-size:14px;letter-spacing:1px;margin:0 0 6px}.vvs-av__s span{color:var(--vvs-muted);letter-spacing:0;font-size:12.5px}
+.vvs-av__card h3{font-family:"VV Satoshi",sans-serif !important;font-weight:700 !important;font-size:16px;margin:0 0 8px;color:var(--vvs-ink)}
+.vvs-av__txt{font-size:14px;line-height:1.55;color:var(--vvs-muted);margin:0 0 14px}
+.vvs-av__foot{display:flex;justify-content:space-between;align-items:center;font-size:13px}.vvs-av__au{font-weight:700}.vvs-av__ok{display:flex;align-items:center;gap:4px;color:var(--vvs-mint);font-size:11.5px;font-weight:700;text-transform:uppercase}.vvs-av__ok .vvs-ico{width:14px;height:14px}
+.vvs-av__tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.vvs-av__tags span{background:#E4F1EA;color:var(--vvs-green);border:1px solid #B7D9C6;border-radius:999px;padding:4px 12px;font-size:12px}
+/* bloc d'achat : 6 bénéfices + carte confiance */
+.vvs-grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;padding:12px 0;border-top:1px solid #ECEBE6;border-bottom:1px solid #ECEBE6;margin:4px 0}
+.vvs-grid6 span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--vvs-ink)}.vvs-grid6 .vvs-ico{width:15px;height:15px;color:var(--vvs-green)}
+.vvs-trust{background:linear-gradient(160deg,#0F5C49,#0A3429);border-radius:12px;color:#fff;padding:26px 22px;text-align:center;margin-top:8px}
+.vvs-trust__t{font-family:"VV Clash",sans-serif;font-weight:500;font-size:24px;margin:0 0 18px}
+.vvs-trust__badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.vvs-trust__badges span{border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:12px 4px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.3}
+.vvs-trust__badges .vvs-ico{width:26px;height:26px;color:#B9E6A0}
+.vvs-trust__checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;text-align:left}.vvs-trust__checks span{display:flex;align-items:center;gap:8px;font-size:13.5px}.vvs-trust__checks .vvs-ico{width:18px;height:18px;color:#B9E6A0}
+@media (max-width:899px){
+  .vvs-ch__inner,.vvs-be__inner,.vvs-fr__inner,.vvs-cp__inner,.vvs-ga__inner{grid-template-columns:minmax(0,1fr);gap:32px}
+  .vvs-ch,.vvs-ac,.vvs-pc,.vvs-fr,.vvs-ra,.vvs-cp,.vvs-av{padding:56px 18px}
+  .vvs-ac__grid,.vvs-ac__grid--3{grid-template-columns:1fr 1fr;gap:12px}
+  .vvs-be__items{gap:28px 14px;padding-bottom:0}
+  .vvs-pc__grid{grid-template-columns:minmax(0,1fr)}.vvs-pc__img{width:84px;height:84px}.vvs-pc__body{padding:4px 18px 18px}
+  .vvs-ra__card{flex-basis:85%}
+  .vvs-av__list{grid-template-columns:minmax(0,1fr)}
+  .vvs-cp__text{order:-1}
+  .vvs-ga__text{padding:56px 0 0}.vvs-ga__img{height:340px}
+  .vvs-grid6{grid-template-columns:1fr 1fr}
+}
+.vvs-be__item .vvs-ico,.vvs-cp__cell .vvs-ico{display:block;margin:0 auto}.vvs-ac__grid>*,.vvs-pc__grid>*,.vvs-av__list>*,.vvs-ch__inner>*,.vvs-fr__inner>*,.vvs-cp__inner>*{min-width:0}
+/* 19/12 : « Se sentir bien » — espacements revus (retour Murat) */
+.vvs-be{padding:84px 40px 0}
+.vvs-be .vvs-sub{margin-bottom:52px}
+.vvs-be__inner{max-width:940px;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}
+.vvs-be__items{align-self:center;grid-template-columns:1fr 1fr;gap:52px 28px;padding:0 0 84px}
+.vvs-be__item p{font-size:16.5px;line-height:1.3}
+.vvs-be__pack{align-self:end;display:flex;justify-content:center;align-items:flex-end}
+.vvs-be__pack img{width:100%;max-width:360px;transform:translateY(6%) rotate(-6deg)}
+.vvs-be__pack .vvs-ph--dark{width:100%;max-width:330px;aspect-ratio:3/4;min-height:0;border-radius:18px 18px 0 0;border-bottom:0}
+@media (max-width:899px){
+  .vvs-be{padding:56px 20px 0}.vvs-be .vvs-sub{margin-bottom:36px}
+  .vvs-be__items{padding:0;gap:32px 16px}
+  .vvs-be__pack .vvs-ph--dark{max-width:260px}
+}
+@media (max-width:899px){.vvs-be__inner{grid-template-columns:minmax(0,1fr);gap:36px}.vvs-be__pack .vvs-ph--dark{aspect-ratio:4/3;max-width:300px}}
+/* 19/12 : passe d'optimisation — même rythme pour toutes les sections */
+@media (min-width:900px){.vvs-ch,.vvs-ac,.vvs-pc,.vvs-fr,.vvs-ra,.vvs-cp,.vvs-av{padding:84px 40px}.vvs-ga{padding:0 40px}}
+.vvs-title+.vvs-sub{margin-top:0}
+.vvs-ac__card p{text-align:center}
+.vvs-pc__card summary:hover .vvs-pc__plus{background:var(--vvs-sage)}
+.vvs-ra__card{display:flex;flex-direction:column}.vvs-ra__body{flex:1}
+.vvs-ac__grid--6{grid-template-columns:repeat(3,1fr);max-width:960px}@media (max-width:899px){.vvs-ac__grid--6{grid-template-columns:1fr 1fr}}

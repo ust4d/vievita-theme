@@ -1,0 +1,72 @@
+{% comment %}(c) 2026 Theme FullStack Ltd. All rights reserved. Unauthorised copying, redistribution or reverse engineering is strictly prohibited.{% endcomment %}
+
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% render 'meta-tags' %}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {% render 'fonts' %}
+
+    {% # Charger et précharger le CSS critique %}
+    {{ 'reset.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'slider.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'vievita.css' | asset_url | stylesheet_tag }}
+    {{ 'vv-resilia.css' | asset_url | stylesheet_tag }}
+    {{ 'vv-seedroot.css' | asset_url | stylesheet_tag }}
+
+    {% render 'scripts' %}
+    {% render 'css-variables' %}
+    {% render 'color-schemes' %}
+
+    {{ content_for_header }}
+  </head>
+
+  {%- comment -%} Pages par angle (modèles produit « cayenne-xxx », ex. cayenne-erection) : page tunnel sans menu, comme aurivita.co/collections/ed {%- endcomment -%}
+  {%- liquid
+    assign vv_tunnel = false
+    if template.name == 'product' and template.suffix contains 'cayenne-'
+      assign vv_tunnel = true
+    endif
+  -%}
+  <body class="{% if vv_tunnel %}vv-tunnel {% endif %}{% if template.name == 'index' %}vv-accueil{% endif %}{% if template.suffix == 'ail' %} vv-ail{% endif %} vv-cayenne">
+    {% render 'toast-notification' %}
+
+    {% if settings.activate_wishlist %}
+      {% section 'wishlist-drawer' %}
+    {% endif %}
+
+    {% sections 'auto-gifts-group' %}
+
+    {% sections 'header-group' %}
+
+    {% if settings.cart_type == 'drawer' %}
+      {% sections 'cart-drawer-group' %}
+    {% endif %}
+
+    {{ content_for_layout }}
+
+    {% sections 'footer-group' %}
+
+    {% render 'speculation-rules' %}
+    <script>
+      /* Vievita : « En stock – Livraison prévue le [aujourd'hui + 7 jours] » */
+      (function () {
+        function vvLivraison() {
+          var d = new Date(); d.setDate(d.getDate() + 7);
+          var date = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+          document.querySelectorAll('.vv-stock p').forEach(function (p) {
+            if (p.dataset.vvLiv) return; p.dataset.vvLiv = '1';
+            p.innerHTML = '<strong>En stock</strong> – Livraison prévue le <u>' + date + '</u>';
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vvLivraison); else vvLivraison();
+      })();
+    </script>
+  <script>/* APERCU Resilia : nouveau sachet blanc. À la mise en ligne, téléverser le fichier sous le nom vv-sachet-detoure.png et supprimer ce script */document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img[src*="vv-sachet-detoure"],img[srcset*="vv-sachet-detoure"]').forEach(function(i){i.removeAttribute('srcset');i.src='{{ 'vv-sachet-blanc.png' | asset_url }}';});});</script>
+</body>
+</html>

@@ -1,0 +1,1486 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vv_note": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<a href=\"#avis\" class=\"vv-rating\"><span class=\"vv-rating__stars\" aria-hidden=\"true\">★★★★★</span><span><strong>[Note] / 5,0</strong> | ([Nombre] avis)</span></a>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "text_zLqMQw": {
+          "type": "text",
+          "name": "Titre",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<h1>Vievita Ail Vieilli Sans Odeur</h1>",
+            "text_style": "h3",
+            "paragraph_font_size": "normal",
+            "font_weight": 500,
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "show_read_more": false,
+            "read_more_length": 200,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 6,
+            "additional_class": "vv-title"
+          },
+          "blocks": {}
+        },
+        "text_yQdqF8": {
+          "type": "text",
+          "name": "Texte",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<p>La gélule d'ail vieilli sans odeur, avec CoQ10 et vitamine K2, pour soutenir le cœur, une bonne circulation et l'énergie de vos cellules.</p>",
+            "text_style": "paragraph",
+            "paragraph_font_size": "large",
+            "font_weight": 400,
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "show_read_more": false,
+            "read_more_length": 80,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 4,
+            "additional_class": "vv-sub"
+          },
+          "blocks": {}
+        },
+        "group_QH4Wig": {
+          "type": "group",
+          "name": "Encadré rose",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": true,
+            "card_link": "",
+            "color_scheme": "scheme-vv-rose",
+            "show_card_border": false,
+            "layout_type": "flex",
+            "width_desktop": 100,
+            "layout_direction_desktop": "column",
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 10,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "flex-start",
+            "layout_align_items_desktop": "flex-start",
+            "same_as_desktop": true,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 1,
+            "layout_gap_mobile": 10,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": false,
+            "padding_horizontal": 18,
+            "padding_vertical": 16,
+            "padding_horizontal_mobile": 16,
+            "padding_vertical_mobile": 14,
+            "margin_top": 6,
+            "margin_bottom": 6,
+            "additional_class": "vv-checks"
+          },
+          "blocks": {
+            "icon_with_text_pmdG6L": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Soutient la santé cardiovasculaire</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_VcUzPL": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Soutient la production d'oxyde nitrique</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_ellelui": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Pour les femmes et les hommes</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_Bq7mMB": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>1 gélule, deux fois par jour, au repas</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_vv4": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "disabled": true,
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Testé par un laboratoire indépendant [à confirmer]</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "vv_labo": {
+              "type": "custom-code",
+              "disabled": true,
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "custom_liquid": "<div class=\"vv-lab\"><span class=\"vv-lab__left\"><span class=\"vv-lab__icon\">✓</span><span><strong>Analysé par [Nom du labo]</strong> <em>[Mois année]</em><br><small>[Nombre] substances recherchées</small></span></span><span class=\"vv-lab__link\">Voir le rapport →</span></div>",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "vv_science": {
+              "type": "custom-code",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "custom_liquid": "{% render 'vv-science' %}",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "icon_with_text_pmdG6L",
+            "icon_with_text_VcUzPL",
+            "icon_with_text_ellelui",
+            "icon_with_text_Bq7mMB",
+            "icon_with_text_vv4",
+            "vv_labo",
+            "vv_science"
+          ],
+          "disabled": true
+        },
+        "product_form_grYQk6": {
+          "type": "_product-form",
+          "name": "Formulaire de produit",
+          "settings": {},
+          "blocks": {
+            "product_variant_picker_xWC3wF": {
+              "type": "_product-variant-picker",
+              "name": "Sélecteur de variantes",
+              "settings": {
+                "show_option_name": true,
+                "show_selected_value": true,
+                "variant_picker_type": "buttons",
+                "show_swatches": true,
+                "swatches_size": "normal",
+                "swatches_rounded": true,
+                "margin_top": 0,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {
+                "product-variant-popup": {
+                  "type": "_product-variant-popup",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "show_on_option_name": "Taille",
+                    "popup_opener_type": "button",
+                    "button_style": "tertiary",
+                    "button_label": "Guide des tailles",
+                    "icon": "straighten",
+                    "icon_custom": "",
+                    "icon_position": "end",
+                    "color_scheme": "scheme-1",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_LfyX9A": {
+                      "type": "text",
+                      "name": "Titre",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<h1>Guide des tailles</h1>",
+                        "text_style": "h3",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 200,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 10,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    },
+                    "text_99rHbT": {
+                      "type": "text",
+                      "name": "Texte",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 200,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_LfyX9A",
+                    "text_99rHbT"
+                  ]
+                }
+              },
+              "block_order": []
+            },
+            "vv_stock": {
+              "type": "text",
+              "name": "En stock",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p><strong>En stock</strong> – Prêt pour une <u>expédition le jour même</u></p>",
+                "text_style": "paragraph",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "center",
+                "alignment_mobile": "center",
+                "show_read_more": false,
+                "read_more_length": 80,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 4,
+                "margin_bottom": 8,
+                "additional_class": "vv-stock"
+              },
+              "blocks": {}
+            },
+            "product-add-to-cart-button": {
+              "type": "_product-add-to-cart-button",
+              "static": true,
+              "settings": {
+                "enable_sticky_add_to_cart": true,
+                "button_style": "primary",
+                "show_price": true,
+                "icon": "none",
+                "icon_custom": "",
+                "icon_position": "end",
+                "enable_preorder": false,
+                "enable_preorder_on_empty_stock_only": true,
+                "preorder_cart_message": "Livraison à partir du JJ/MM",
+                "additional_class": "vv-atc"
+              },
+              "blocks": {
+                "product-quantity-selector": {
+                  "type": "_product-quantity-selector",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "add-to-wishlist-button": {
+                  "type": "_add-to-wishlist-button",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "accelerated-checkout": {
+              "type": "_accelerated-checkout",
+              "disabled": true,
+              "static": true,
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "full_width": true,
+                "button_style": "primary",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_variant_picker_xWC3wF",
+            "vv_stock"
+          ]
+        },
+        "vv_garantie_ligne": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<p class=\"vv-guarantee-line\"><span aria-hidden=\"true\">🛡</span> Satisfait ou remboursé 120 jours</p>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "payment_methods_khjTAV": {
+          "type": "payment-methods",
+          "name": "Icônes de paiement",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "alignment_desktop": "center",
+            "alignment_mobile": "center",
+            "icon_size": 30,
+            "margin_top": 0,
+            "margin_bottom": 6,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "accordions_KKUaHK": {
+          "type": "accordions",
+          "name": "Accordéons",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "icon": "add",
+            "accordion_padding": "medium",
+            "dividers": true,
+            "additional_class": "vv-acc"
+          },
+          "blocks": {
+            "a0": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Ce que c'est",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": true,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Une gélule d'ail vieilli sans odeur, à prendre chaque jour, associée à la CoQ10 et à la vitamine K2 pour soutenir le cœur, une bonne circulation et des artères souples.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "t"
+              ]
+            },
+            "a1": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Pourquoi l'ail vieilli ?",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>L'ail est utilisé pour le cœur depuis plus de 5 000 ans. Vieilli puis désodorisé, il garde ses composés intéressants sans l'haleine ni les remontées de l'ail cru.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "t"
+              ]
+            },
+            "a2": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Ce qu'il y a dedans",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p><strong>Pour 2 gélules :</strong></p><p>Extrait d'ail vieilli désodorisé : 600 mg<br>Coenzyme Q10 (ubiquinol) : 50 mg<br>Vitamine K2 (MK-7) : 180 µg</p><p>30 portions par sachet.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "t"
+              ]
+            },
+            "a3": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Comment le prendre",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>2 gélules par jour, avec un verre d'eau, de préférence au cours d'un repas. Pour de meilleurs résultats, prenez-les chaque jour.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "t"
+              ]
+            },
+            "a4": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "C'est pour qui ?",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "t": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Pour les femmes et les hommes qui veulent prendre soin de leur cœur, de leur circulation et de leur énergie, surtout à partir de 40 ans. Si vous prenez un traitement, demandez d'abord l'avis de votre médecin.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "t"
+              ]
+            }
+          },
+          "block_order": [
+            "a0",
+            "a1",
+            "a2",
+            "a3",
+            "a4"
+          ]
+        },
+        "vv_garantie_bloc": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<div class=\"vv-guarantee\"><p class=\"vv-guarantee__title\">Garantie 120 jours</p><p class=\"vv-guarantee__lead\">Prenez quatre mois pour décider. C'est pour nous.</p><p>Soutenir sa circulation demande un peu de temps, alors on vous en laisse largement. Prenez Vievita pendant 120 jours : si vous n'êtes pas satisfait(e), on vous rembourse.</p><div class=\"vv-guarantee__seal\">{% render 'vv-badge-garantie' %}</div></div>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {},
+          "disabled": true
+        },
+        "rating_stars_Krck47": {
+          "type": "rating-stars",
+          "name": "Étoiles d'avis",
+          "disabled": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "product": "{{ closest.product }}",
+            "hide_rating_when_no_reviews": true,
+            "rating": 4.5,
+            "display_mode": "default",
+            "show_note": true,
+            "show_review_count": true,
+            "review_count": 123,
+            "link": "#reviews",
+            "margin_top": 10,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "price_yEeMeb": {
+          "type": "product-price",
+          "name": "Prix",
+          "disabled": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "product": "{{ closest.product }}",
+            "sales_badge": "percentage",
+            "show_sales_badge_text": false,
+            "show_unit_price": false,
+            "text_style": "paragraph",
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "cross_sells_aTCLUA": {
+          "type": "cross-sells",
+          "name": "t:cross_sells",
+          "disabled": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "products": "{{ closest.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value }}",
+            "max_products": 3,
+            "layout_type": "stacked",
+            "per_page_desktop": 1,
+            "per_page_mobile": "1",
+            "gap": 15,
+            "show_arrows": false,
+            "arrows_button_style": "secondary",
+            "show_pagination": true,
+            "rewind": true,
+            "autoplay": false,
+            "autoplay_speed": 4,
+            "display_mode": "row",
+            "color_scheme": "",
+            "show_card_border": true,
+            "show_image": true,
+            "image_width": 75,
+            "image_ratio": "adapt",
+            "show_product_label": false,
+            "show_options_label": false,
+            "price_position": "next_to_title",
+            "button_position": "next_to_variant_select",
+            "button_content_type": "text",
+            "button_content_icon": "add",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "product_media_gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "hide_variants": false,
+            "media_display": "carrousel",
+            "media_ratio": "1 / 1",
+            "media_rounded": true,
+            "enable_zoom": true,
+            "grid_columns": "2",
+            "grid_gap": 10,
+            "main_image_full_width": true,
+            "show_a_bit_of_next_image_on_mobile": false,
+            "show_arrows": true,
+            "arrows_button_style": "secondary",
+            "show_pagination": true,
+            "show_thumbnails": true,
+            "show_thumbnails_on_display": "desktop_only",
+            "thumbnails_position": "left",
+            "thumbnails_column_width": 80,
+            "thumbnails_show_arrows": true,
+            "thumbnails_arrows_button_style": "tertiary",
+            "video_loop": true,
+            "enable_video_controls": false,
+            "show_badges": true,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "vv_stockbar": {
+          "type": "vv-stock-bar",
+          "name": "Barre de stock vendu",
+          "settings": {
+            "lot": 500,
+            "min_pct": 50,
+            "label": "vendu",
+            "margin_top": 4,
+            "margin_bottom": 4
+          }
+        },
+        "vv_grid6": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<div class=\"vvs-grid6\"><span>{% render 'vv-s-icone', name: 'coeur' %}Santé du cœur</span><span>{% render 'vv-s-icone', name: 'pouls' %}Bonne circulation</span><span>{% render 'vv-s-icone', name: 'arteres' %}Artères souples</span><span>{% render 'vv-s-icone', name: 'energie' %}Énergie des cellules</span><span>{% render 'vv-s-icone', name: 'os' %}Calcium bien dirigé</span><span>{% render 'vv-s-icone', name: 'nez' %}Sans odeur</span></div>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "vv_trust": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<div class=\"vvs-trust\"><p class=\"vvs-trust__t\">Pourquoi faire confiance à Vievita</p><div class=\"vvs-trust__badges\"><span>{% render 'vv-s-icone', name: 'labo' %}Ingrédients étudiés</span><span>{% render 'vv-s-icone', name: 'feuille' %}Formule propre</span><span>{% render 'vv-s-icone', name: 'nez' %}Sans odeur</span><span>{% render 'vv-s-icone', name: 'bouclier' %}120 jours remboursé</span></div><div class=\"vvs-trust__checks\"><span>{% render 'vv-s-icone', name: 'bouclier' %}Sans additifs artificiels</span><span>{% render 'vv-s-icone', name: 'bouclier' %}Sans gluten</span><span>{% render 'vv-s-icone', name: 'bouclier' %}Sans OGM</span><span>{% render 'vv-s-icone', name: 'bouclier' %}Sans arrière-goût d'ail</span><span>{% render 'vv-s-icone', name: 'bouclier' %}Gélules faciles à avaler</span><span>{% render 'vv-s-icone', name: 'bouclier' %}Livraison 4 à 7 jours</span></div></div>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "vv_note",
+        "text_zLqMQw",
+        "text_yQdqF8",
+        "group_QH4Wig",
+        "vv_grid6",
+        "vv_stockbar",
+        "product_form_grYQk6",
+        "vv_garantie_ligne",
+        "payment_methods_khjTAV",
+        "accordions_KKUaHK",
+        "vv_trust",
+        "vv_garantie_bloc",
+        "rating_stars_Krck47",
+        "price_yEeMeb",
+        "cross_sells_aTCLUA"
+      ],
+      "settings": {
+        "color_scheme": "scheme-vv-cayenne",
+        "show_product_info_card": false,
+        "color_scheme_product_info": "",
+        "image_position": "row",
+        "product_info_width": 50,
+        "gap": 50,
+        "carrousel_sticky": true,
+        "product_info_sticky": true,
+        "carrousel_full_width": true,
+        "padding_top": 30,
+        "padding_bottom": 50,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "anchor_id": ""
+      }
+    },
+    "vv_bandeau": {
+      "type": "vv-bandeau",
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "text": "Santé du cœur"
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "text": "Bonne circulation"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "text": "Ail vieilli sans odeur"
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "text": "CoQ10 + vitamine K2"
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "text": "Satisfait ou remboursé 120 jours"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ],
+      "settings": {
+        "speed": 28
+      }
+    },
+    "vv_s_chiffres": {
+      "type": "vv-s-chiffres",
+      "blocks": {
+        "num0": {
+          "type": "num",
+          "settings": {
+            "value": "600 mg",
+            "label": "d'ail vieilli par portion"
+          }
+        },
+        "num1": {
+          "type": "num",
+          "settings": {
+            "value": "50 mg",
+            "label": "de CoQ10 (ubiquinol)"
+          }
+        },
+        "num2": {
+          "type": "num",
+          "settings": {
+            "value": "180 µg",
+            "label": "de vitamine K2 (MK-7)"
+          }
+        },
+        "num3": {
+          "type": "num",
+          "settings": {
+            "value": "120 jours",
+            "label": "pour essayer, satisfait ou remboursé"
+          }
+        }
+      },
+      "block_order": [
+        "num0",
+        "num1",
+        "num2",
+        "num3"
+      ],
+      "settings": {
+        "title_hl": "Trois actifs.",
+        "title": "Une seule routine pour le cœur.",
+        "sub": "L'ail utilisé depuis des millénaires, associé à la CoQ10 et à la K2, en deux gélules par jour.",
+        "button": "Essayer sans risque",
+        "guarantee": "Satisfait ou remboursé 120 jours"
+      }
+    },
+    "vv_s_actifs": {
+      "type": "vv-s-actifs",
+      "blocks": {
+        "actif0": {
+          "type": "actif",
+          "settings": {
+            "name": "Ail vieilli",
+            "dose": "600 mg",
+            "text": "Utilisé pour le cœur depuis plus de 5 000 ans, de l'Égypte ancienne à la Méditerranée. Vieilli et désodorisé : tous ses bienfaits, sans l'haleine."
+          }
+        },
+        "actif1": {
+          "type": "actif",
+          "settings": {
+            "name": "CoQ10 (ubiquinol)",
+            "dose": "50 mg",
+            "text": "La forme de CoQ10 que votre corps utilise directement. Elle soutient l'énergie des cellules, dont celles du cœur. Son niveau baisse avec l'âge."
+          }
+        },
+        "actif2": {
+          "type": "actif",
+          "settings": {
+            "name": "Vitamine K2 (MK-7)",
+            "dose": "180 µg",
+            "image_asset": "vv-ing-k2.jpg",
+            "text": "Elle aide à diriger le calcium vers les os plutôt que vers la paroi des artères, pour des artères qui restent souples."
+          }
+        }
+      },
+      "block_order": [
+        "actif0",
+        "actif1",
+        "actif2"
+      ],
+      "settings": {
+        "title": "3 actifs,",
+        "title_hl": "chacun son rôle"
+      }
+    },
+    "vv_s_avis_cartes": {
+      "type": "vv-s-avis",
+      "blocks": {
+        "avis0": {
+          "type": "avis",
+          "settings": {
+            "note": "5,0",
+            "title": "[Titre de l'avis]",
+            "text": "[Avis client à remplir]",
+            "author": "[Prénom N.]",
+            "tags": "[Étiquette], [Étiquette]"
+          }
+        },
+        "avis1": {
+          "type": "avis",
+          "settings": {
+            "note": "5,0",
+            "title": "[Titre de l'avis]",
+            "text": "[Avis client à remplir]",
+            "author": "[Prénom N.]",
+            "tags": "[Étiquette], [Étiquette]"
+          }
+        },
+        "avis2": {
+          "type": "avis",
+          "settings": {
+            "note": "5,0",
+            "title": "[Titre de l'avis]",
+            "text": "[Avis client à remplir]",
+            "author": "[Prénom N.]",
+            "tags": "[Étiquette], [Étiquette]"
+          }
+        }
+      },
+      "block_order": [
+        "avis0",
+        "avis1",
+        "avis2"
+      ],
+      "settings": {
+        "layout": "cartes",
+        "bg": "sauge",
+        "rating": "",
+        "title": "De vrais clients,",
+        "title_hl": "de vrais résultats",
+        "sub": "Ce que nos clients disent de Vievita Ail."
+      }
+    },
+    "vv_s_benefices": {
+      "type": "vv-s-benefices",
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "icon": "coeur",
+            "label": "Santé du cœur"
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "icon": "pouls",
+            "label": "Bonne circulation"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "icon": "arteres",
+            "label": "Artères souples"
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "icon": "energie",
+            "label": "Énergie des cellules"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3"
+      ],
+      "settings": {
+        "title_hl": "Se sentir bien.",
+        "title": "Chaque jour.",
+        "sub": "Du cœur à l'énergie, ce que Vievita Ail soutient chaque matin.",
+        "image_asset": "vv-sachet-ail.png",
+        "pack_label": "Sachet Vievita Ail (image à créer)"
+      }
+    },
+    "vv_s_photocartes": {
+      "type": "vv-s-photocartes",
+      "blocks": {
+        "carte0": {
+          "type": "carte",
+          "settings": {
+            "image_asset": "vv-probleme-tasse.jpg",
+            "name": "Cœur",
+            "tag": "Un soutien, chaque jour.",
+            "text": "<p>L'ail vieilli et la CoQ10 soutiennent le bon fonctionnement du cœur. La CoQ10 nourrit l'énergie de ses cellules, qui travaillent sans pause.</p>"
+          }
+        },
+        "carte1": {
+          "type": "carte",
+          "settings": {
+            "image_asset": "vv-probleme-tension-v2.jpg",
+            "name": "Tension",
+            "tag": "Une tension déjà normale, maintenue.",
+            "text": "<p>L'ail vieilli aide à maintenir une tension artérielle déjà dans la norme, en soutenant des vaisseaux qui se détendent bien.</p>"
+          }
+        },
+        "carte2": {
+          "type": "carte",
+          "settings": {
+            "image_asset": "vv-moment.jpg",
+            "name": "Artères",
+            "tag": "Des artères qui restent souples.",
+            "text": "<p>La vitamine K2 aide à envoyer le calcium vers les os, plutôt que dans la paroi des artères, où il les rigidifie avec l'âge.</p>"
+          }
+        },
+        "carte3": {
+          "type": "carte",
+          "settings": {
+            "image_asset": "vv-lui.jpg",
+            "name": "Énergie",
+            "tag": "Moins de coups de barre.",
+            "text": "<p>La CoQ10 participe à la production d'énergie de chaque cellule. Son niveau baisse avec l'âge : Vievita Ail vous en apporte 50 mg par jour.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "carte0",
+        "carte1",
+        "carte2",
+        "carte3"
+      ],
+      "settings": {
+        "title_hl": "De vrais bénéfices.",
+        "title": "Expliqués simplement.",
+        "sub": "Trois actifs, deux gélules par jour, et des millénaires d'usage de l'ail derrière chaque portion."
+      }
+    },
+    "vv_s_frise": {
+      "type": "vv-s-frise",
+      "blocks": {
+        "semaine0": {
+          "type": "semaine",
+          "settings": {
+            "week": "Semaines 1 et 2 : une routine facile",
+            "lines": "Deux gélules, aucune odeur\nNi haleine ni remontées d'ail\nVous prenez soin de votre cœur chaque jour"
+          }
+        },
+        "semaine1": {
+          "type": "semaine",
+          "settings": {
+            "week": "Semaines 3 et 4 : les premiers changements",
+            "lines": "Une énergie plus stable l'après-midi\nDes mains et des pieds moins froids\nVous vous sentez plus léger"
+          }
+        },
+        "semaine2": {
+          "type": "semaine",
+          "settings": {
+            "week": "Mois 2 : la CoQ10 s'installe",
+            "lines": "Une énergie plus régulière au quotidien\nLa routine devient automatique"
+          }
+        },
+        "semaine3": {
+          "type": "semaine",
+          "settings": {
+            "week": "Mois 3 et plus : sur la durée",
+            "lines": "Un soutien continu pour le cœur et les artères\nVievita fait partie de votre matin\nChacun est différent : les résultats varient"
+          }
+        }
+      },
+      "block_order": [
+        "semaine0",
+        "semaine1",
+        "semaine2",
+        "semaine3"
+      ],
+      "settings": {
+        "image_asset": "",
+        "image_label": "sachet Vievita Ail sur une table",
+        "title_hl": "Votre parcours",
+        "title": "avec Vievita Ail",
+        "sub": "Vievita est fait pour être pris chaque jour, pas pour un effet d'un soir. Voici ce que beaucoup remarquent au fil des semaines.",
+        "button": "Je commence",
+        "guarantee": "Satisfait ou remboursé 120 jours"
+      }
+    },
+    "vv_s_raisons": {
+      "type": "vv-s-raisons",
+      "blocks": {
+        "raison0": {
+          "type": "raison",
+          "settings": {
+            "image_asset": "vv-lui.jpg",
+            "title": "Sans odeur, sans arrière-goût",
+            "text": "L'ail est vieilli puis désodorisé : ni haleine, ni remontées. Vous avez les bienfaits de l'ail, pas ses inconvénients."
+          }
+        },
+        "raison1": {
+          "type": "raison",
+          "settings": {
+            "image_asset": "vv-elle.jpg",
+            "title": "3 actifs dans une seule gélule",
+            "text": "Ail, CoQ10 et vitamine K2 : pas besoin d'aligner trois flacons sur l'étagère."
+          }
+        },
+        "raison2": {
+          "type": "raison",
+          "settings": {
+            "image_asset": "vv-probleme-tasse.jpg",
+            "title": "La CoQ10 sous sa forme active",
+            "text": "L'ubiquinol est la forme que votre corps utilise directement, sans avoir à la transformer."
+          }
+        },
+        "raison3": {
+          "type": "raison",
+          "settings": {
+            "title": "Des doses affichées clairement",
+            "text": "600 mg d'ail vieilli, 50 mg de CoQ10, 180 µg de K2. Pas de mélange « secret »."
+          }
+        },
+        "raison4": {
+          "type": "raison",
+          "settings": {
+            "title": "120 jours pour décider",
+            "text": "Prenez-le quatre mois. Si vous n'êtes pas satisfait(e), on vous rembourse."
+          }
+        }
+      },
+      "block_order": [
+        "raison0",
+        "raison1",
+        "raison2",
+        "raison3",
+        "raison4"
+      ],
+      "settings": {
+        "pill": "5 raisons",
+        "title": "Pourquoi Vievita Ail n'est pas un ail comme les autres",
+        "button": "Essayer sans risque",
+        "guarantee": "Satisfait ou remboursé 120 jours"
+      }
+    },
+    "vv_s_comparatif": {
+      "type": "vv-s-comparatif",
+      "blocks": {
+        "l0": {
+          "type": "ligne",
+          "settings": {
+            "icon": "labo",
+            "us": "Ail vieilli désodorisé",
+            "them": "Ail cru ou en poudre"
+          }
+        },
+        "l1": {
+          "type": "ligne",
+          "settings": {
+            "icon": "gelule",
+            "us": "CoQ10 en ubiquinol",
+            "them": "Sans CoQ10"
+          }
+        },
+        "l2": {
+          "type": "ligne",
+          "settings": {
+            "icon": "coeur",
+            "us": "Vitamine K2 incluse",
+            "them": "Pas de K2"
+          }
+        },
+        "l3": {
+          "type": "ligne",
+          "settings": {
+            "icon": "feuille",
+            "us": "Doses affichées",
+            "them": "Mélanges « secrets »"
+          }
+        },
+        "l4": {
+          "type": "ligne",
+          "settings": {
+            "icon": "nez",
+            "us": "Sans odeur",
+            "them": "Haleine d'ail"
+          }
+        },
+        "g0": {
+          "type": "argument",
+          "settings": {
+            "title": "3 actifs en une gélule",
+            "text": "Ail, CoQ10 et K2 : pas besoin de trois flacons"
+          }
+        },
+        "g1": {
+          "type": "argument",
+          "settings": {
+            "title": "Une routine qui dure",
+            "text": "Pensé pour tous les jours, pas pour une cure express"
+          }
+        },
+        "g2": {
+          "type": "argument",
+          "settings": {
+            "title": "Sans odeur",
+            "text": "Ni haleine ni remontées d'ail"
+          }
+        },
+        "g3": {
+          "type": "argument",
+          "settings": {
+            "title": "120 jours pour essayer",
+            "text": "Satisfait ou remboursé, sans discussion"
+          }
+        }
+      },
+      "block_order": [
+        "l0",
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "g0",
+        "g1",
+        "g2",
+        "g3"
+      ],
+      "settings": {
+        "brand": "Vievita",
+        "others": "Autres marques",
+        "title": "vs. les autres marques",
+        "button": "Essayer sans risque",
+        "guarantee": "Satisfait ou remboursé 120 jours"
+      }
+    },
+    "vv_s_garantie": {
+      "type": "vv-s-garantie",
+      "settings": {
+        "days": "120",
+        "eyebrow": "ESSAYEZ SANS RISQUE",
+        "title": "Garantie 120 jours",
+        "text": "Prenez Vievita Ail pendant 120 jours. Si vous n'êtes pas satisfait(e), on vous rembourse.",
+        "image_asset": "",
+        "image_label": "personne qui tient le sachet Vievita Ail"
+      }
+    },
+    "vv_s_avis_liste": {
+      "type": "vv-s-avis",
+      "blocks": {
+        "avis0": {
+          "type": "avis",
+          "settings": {
+            "note": "5,0",
+            "title": "[Titre de l'avis]",
+            "text": "[Avis client à remplir]",
+            "author": "[Prénom N.]",
+            "tags": "[Étiquette], [Étiquette]"
+          }
+        },
+        "avis1": {
+          "type": "avis",
+          "settings": {
+            "note": "5,0",
+            "title": "[Titre de l'avis]",
+            "text": "[Avis client à remplir]",
+            "author": "[Prénom N.]",
+            "tags": "[Étiquette], [Étiquette]"
+          }
+        },
+        "avis2": {
+          "type": "avis",
+          "settings": {
+            "note": "5,0",
+            "title": "[Titre de l'avis]",
+            "text": "[Avis client à remplir]",
+            "author": "[Prénom N.]",
+            "tags": "[Étiquette], [Étiquette]"
+          }
+        },
+        "avis3": {
+          "type": "avis",
+          "settings": {
+            "note": "5,0",
+            "title": "[Titre de l'avis]",
+            "text": "[Avis client à remplir]",
+            "author": "[Prénom N.]",
+            "tags": "[Étiquette], [Étiquette]"
+          }
+        }
+      },
+      "block_order": [
+        "avis0",
+        "avis1",
+        "avis2",
+        "avis3"
+      ],
+      "settings": {
+        "layout": "liste",
+        "bg": "blanc",
+        "rating": "[Note] / 5",
+        "title": "Ils ont senti la différence.",
+        "title_hl": "",
+        "sub": ""
+      }
+    },
+    "vv_faq": {
+      "type": "vv-faq",
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "Est-ce que ça sent l'ail ?",
+            "answer": "<p>Non. L'ail est vieilli puis désodorisé, et la gélule est conçue pour éviter l'haleine et les remontées d'ail.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Quand vais-je voir des résultats ?",
+            "answer": "<p>Chacun est différent. Comme pour tout complément, la régularité compte : nous recommandons de le prendre chaque jour pendant au moins 2 à 3 mois.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Comment le prendre ?",
+            "answer": "<p>2 gélules par jour, avec un verre d'eau, de préférence au cours d'un repas.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Je prends un traitement, est-ce compatible ?",
+            "answer": "<p>L'ail et la vitamine K2 peuvent interagir avec certains traitements, notamment les anticoagulants. Si vous suivez un traitement, si vous êtes enceinte ou allaitez, demandez d'abord l'avis de votre médecin.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "C'est pour les hommes ou pour les femmes ?",
+            "answer": "<p>Pour les deux. Le cœur, la circulation et l'énergie concernent tout le monde, surtout à partir de 40 ans.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Quels sont les délais de livraison ?",
+            "answer": "<p>Les commandes sont expédiées sous 24 h, avec suivi. La livraison en France prend 4 à 7 jours.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/vv-faq-sachet.jpg",
+        "eyebrow": "FAQ",
+        "title": "Questions fréquentes",
+        "button_label": "",
+        "button_link": "",
+        "guarantee": "",
+        "open_first": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "main",
+    "vv_bandeau",
+    "vv_s_chiffres",
+    "vv_s_actifs",
+    "vv_s_avis_cartes",
+    "vv_s_benefices",
+    "vv_s_photocartes",
+    "vv_s_frise",
+    "vv_s_raisons",
+    "vv_s_comparatif",
+    "vv_s_garantie",
+    "vv_s_avis_liste",
+    "vv_faq"
+  ]
+}

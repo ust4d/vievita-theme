@@ -1,0 +1,337 @@
+{% doc %}
+  Affiche une carte cross-sell.
+
+  Deux modes d'utilisation:
+  - Mode bundle (multi-produits): passer `bundle_products` (array) → un seul ajout au panier ajoute tous les produits ensemble.
+  - Mode single (un seul produit): passer `single_product` (objet product) → ajout du produit seul.
+
+  Le snippet lit la majorité de ses options dans `block.settings` (color_scheme, show_image, etc.).
+
+  @param {object} [bundle_products] - Liste des produits (mode bundle)
+  @param {object} [single_product] - Produit unique (mode single, alternative à bundle_products)
+  @param {object} block - Bloc parent (settings + shopify_attributes)
+
+  @example
+  {% render 'cross-sell', bundle_products: block.settings.products, block: block %}
+  {% render 'cross-sell', single_product: product, block: block %}
+{% enddoc %}
+
+<script src="{{ "cross-sell.js" | asset_url }}" type="module"></script>
+
+{% liquid
+  if single_product
+    assign first_product = single_product
+    assign bundle_size = 1
+    assign price = single_product.selected_or_first_available_variant.price
+    if single_product.selected_or_first_available_variant.compare_at_price > 0
+      assign compare_at_price = single_product.selected_or_first_available_variant.compare_at_price
+    else
+      assign compare_at_price = price
+    endif
+    assign all_available = true
+    if single_product.selected_or_first_available_variant.available == false
+      assign all_available = false
+    endif
+  else
+    assign price = 0
+    assign compare_at_price = 0
+    assign bundle_size = 0
+    assign all_available = true
+
+    for bundle_product in bundle_products
+      if bundle_product.selected_or_first_available_variant.available == false
+        assign all_available = false
+      endif
+
+      if forloop.index == 1
+        assign first_product = bundle_product
+      endif
+
+      assign bundle_size = bundle_size | plus: 1
+      assign price = price | plus: bundle_product.selected_or_first_available_variant.price
+
+      if bundle_product.selected_or_first_available_variant.compare_at_price > 0
+        assign compare_at_price = compare_at_price | plus: bundle_product.selected_or_first_available_variant.compare_at_price
+      else
+        assign compare_at_price = compare_at_price | plus: bundle_product.selected_or_first_available_variant.price
+      endif
+    endfor
+  endif
+
+  assign show_dynamic_variant_image = true
+
+  if block.settings.image != blank
+    assign show_dynamic_variant_image = false
+  endif
+
+  if bundle_size > 1
+    assign show_dynamic_variant_image = false
+  endif
+%}
+
+{% if bundle_size > 0 %}
+  <cross-sell-component
+    data-dynamic-variant-image="{{ show_dynamic_variant_image }}"
+    data-product-handle="{{ first_product.handle }}"
+    style="--image-width: {{ block.settings.image_width | default: 75 }}px; --cross-sell-image-ratio: {{ block.settings.image_ratio | default: 'adapt' }};"
+    class="cross-sell--{{ block.settings.display_mode | default: 'row' }}"
+    {% if request.visual_preview_mode %}
+      data-visual-preview-mode
+    {% endif %}
+  >
+    <div
+      class="cross-sell card{% if block.settings.show_card_border %} card--with-border{% endif %} color-{{ block.settings.color_scheme }}{% if block.settings.show_image == false %} cross-sell--no-image{% endif %}"
+    >
+      {% if block.settings.show_image %}
+        {% assign image_src = '' %}
+        {% assign image_alt = '' %}
+
+        {%- if block.settings.image != blank -%}
+          {% assign image_src = block.settings.image %}
+          {% assign image_alt = block.settings.image.alt %}
+        {%- else -%}
+          {%- if first_product.selected_or_first_available_variant.featured_image != blank -%}
+            {% assign image_src = first_product.selected_or_first_available_variant.featured_image %}
+            {% assign image_alt = first_product.selected_or_first_available_variant.featured_image.alt %}
+          {%- else -%}
+            {% assign image_src = first_product.featured_image %}
+            {% assign image_alt = first_product.featured_image.alt %}
+          {%- endif -%}
+        {%- endif -%}
+
+        <img
+          class="cross-sell__image"
+          src="{{ image_src | image_url: width: 300 }}"
+          width="100"
+          height="auto"
+          loading="lazy"
+          alt="{{ image_alt }}"
+          data-ref="cross-sell-image"
+        >
+      {% endif %}
+
+      <div class="cross-sell__content">
+        <div class="cross-sell__heading">
+          <div class="cross-sell__title-and-description">
+            <p class="cross-sell__title">
+              {% if block.settings.title != blank %}
+                {{ block.settings.title }}
+              {% else %}
+                {{ first_product.title }}
+              {% endif %}
+            </p>
+
+            {% if block.settings.price_position == 'below_title' %}
+              {% render 'price', price: price, compare_price: compare_at_price, sales_badge: 'none' %}
+            {% endif %}
+
+            {% if block.settings.description != blank %}
+              <div class="cross-sell__description">
+                {{ block.settings.description }}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if block.settings.price_position == 'next_to_title' %}
+            {% render 'price', price: price, compare_price: compare_at_price, sales_badge: 'none' %}
+          {% endif %}
+        </div>
+
+        <div class="cross-sell__actions cross-sell__actions--{{ block.settings.button_position }}">
+          <div class="cross-sell__selects">
+            {% if single_product %}
+              {% render 'cross-sell-variant-select', product: single_product, block: block %}
+            {% else %}
+              {% for bundle_product in bundle_products %}
+                {% render 'cross-sell-variant-select', product: bundle_product, block: block %}
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          <div class="cross-sell__form" data-ref="add-to-cart-form">
+            <button
+              data-ref="add-to-cart-button"
+              class="button button--small{% if block.settings.button_content_type == 'icon' and block.settings.price_position != 'inside_cart_add_button' %} button--icon-only{% endif %}"
+              {% if all_available == false %}
+                disabled
+              {% endif %}
+            >
+              <span class="button__content">
+                {%- if all_available == false -%}
+                  {% if block.settings.button_content_type == 'icon' %}
+                    {% render 'icon', icon: 'block' %}
+                  {% else %}
+                    {{ 'products.add_to_cart_unavailable' | t }}
+                  {% endif %}
+                {%- else -%}
+                  {% if block.settings.button_content_type == 'icon' %}
+                    {% render 'icon', icon: block.settings.button_content_icon %}
+                  {% else %}
+                    {{ 'products.add' | t }}
+                  {% endif %}
+
+                  {% if block.settings.price_position == 'inside_cart_add_button' %}
+                    <span class="button__separator">|</span>
+
+                    {% render 'price', price: price, compare_price: compare_at_price, sales_badge: 'none' %}
+                  {% endif %}
+                {%- endif -%}
+              </span>
+
+              {% render 'loading-spinner' %}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </cross-sell-component>
+{% endif %}
+
+{% stylesheet %}
+  cross-sell-component {
+    display: block;
+    container-type: inline-size;
+    width: 100%;
+    --cross-sell-padding: 0.65rem;
+  }
+
+  shopify-visual-preview-block-list cross-sell-component.cross-sell--row[data-visual-preview-mode] {
+    width: 400px;
+  }
+
+  shopify-visual-preview-block-list cross-sell-component.cross-sell--column[data-visual-preview-mode] {
+    width: 200px;
+  }
+
+  .cross-sell {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: var(--padding-sm);
+    grid-template-areas: 'image content content';
+    padding: var(--cross-sell-padding);
+  }
+
+  .cart__footer .cross-sell {
+    border-radius: calc(var(--card-border-radius) - (var(--card-padding) * 0.5));
+  }
+
+  .cross-sell--column .cross-sell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .cross-sell__content,
+    .cross-sell__actions,
+    .cross-sell__heading {
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .cross-sell__content,
+    .cross-sell__actions,
+    .cross-sell__form,
+    .cross-sell__form .button {
+      min-width: 100%;
+    }
+  }
+
+  .cross-sell--no-image {
+    grid-template-areas: 'content content content';
+  }
+
+  .cross-sell__image {
+    width: 100%;
+    grid-area: image;
+    max-width: var(--image-width);
+    aspect-ratio: var(--cross-sell-image-ratio, 1 / 1);
+    object-fit: cover;
+    border-radius: calc(var(--card-border-radius) - var(--cross-sell-padding));
+  }
+
+  .cross-sell__content {
+    grid-area: content;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: var(--padding-xs);
+  }
+
+  .cross-sell__heading {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--padding-xs);
+  }
+
+  .cross-sell__heading .prices {
+    font-size: var(--font-body--size-small);
+    justify-content: flex-end;
+  }
+
+  .cross-sell__title-and-description {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xxs);
+  }
+
+  .cross-sell__title {
+    line-height: normal;
+    font-weight: 600;
+    font-size: var(--font-body--size);
+    margin: 0;
+  }
+
+  .cross-sell__description p {
+    margin: 0;
+    font-size: var(--font-body--size-small);
+  }
+
+  .cross-sell__actions {
+    display: flex;
+    gap: var(--padding-xs);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .cross-sell__actions--below_variant_select {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .cross-sell__form {
+      width: 100%;
+    }
+
+    .cross-sell__form .button {
+      min-width: 100%;
+    }
+  }
+
+  .cross-sell__selects {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    flex: 1;
+    gap: var(--gap-xs);
+  }
+
+  @container (width < 350px) {
+    .cross-sell--row .cross-sell {
+      gap: var(--gap-sm);
+    }
+
+    .cross-sell__actions .button:not(.button--icon-only) {
+      min-width: 60px;
+      padding: calc(var(--button-padding-vertical) / 2) calc(var(--button-padding-horizontal) * var(--small-multiplier) / 2);
+    }
+
+    .cross-sell--row .cross-sell__image {
+      max-width: 65px;
+    }
+  }
+{% endstylesheet %}

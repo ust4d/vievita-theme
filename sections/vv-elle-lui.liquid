@@ -1,0 +1,90 @@
+{%- comment -%} Vievita : « Pour elle / Pour lui », deux cartes photo (page générale hommes et femmes). {%- endcomment -%}
+<section class="vv-el{% if section.settings.sombre %} vv-el--sombre{% endif %}{% if section.blocks.size == 3 %} vv-el--3{% endif %}" style="--vv-el-pt: {{ section.settings.padding_top }}px; --vv-el-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-el__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="vv-el__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="vv-el__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.text != blank -%}<div class="vv-el__lead">{{ section.settings.text }}</div>{%- endif -%}
+    <div class="vv-el__grid">
+      {%- for block in section.blocks -%}
+        <article class="vv-el__card" {{ block.shopify_attributes }}>
+          <div class="vv-el__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: block.settings.label }}
+            {%- elsif block.settings.image_asset != blank -%}
+              <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.label | escape }}" width="900" height="1125" loading="lazy">
+            {%- endif -%}
+            <span class="vv-el__tag">{{ block.settings.label }}</span>
+          </div>
+          <div class="vv-el__body">
+            <h3>{{ block.settings.title }}</h3>
+            {{ block.settings.text }}
+            {%- if block.settings.items != blank -%}<ul>
+              {%- assign items = block.settings.items | newline_to_br | split: '<br />' -%}
+              {%- for item in items -%}{%- assign t = item | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+            </ul>{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.footer != blank -%}<div class="vv-el__foot">{{ section.settings.footer }}</div>{%- endif -%}
+    {%- if section.settings.source != blank -%}<p class="vv-el__src">{{ section.settings.source }}</p>{%- endif -%}
+  </div>
+</section>
+{% stylesheet %}
+.vv-el { background: #fff; padding: var(--vv-el-pt) 16px var(--vv-el-pb); font-family: var(--font-body--family); color: #121212; }
+.vv-el__inner { max-width: 1100px; margin: 0 auto; }
+.vv-el__eyebrow { font-size: 16px; text-transform: uppercase; color: rgba(18,18,18,.5); margin: 0 0 16px; }
+.vv-el__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -.03em; color: #121212; margin: 0 0 16px; max-width: 800px; }
+.vv-el__lead { font-size: 18px; line-height: 1.4; max-width: 720px; margin: 0 0 32px; }
+.vv-el__lead p, .vv-el__body p, .vv-el__foot p { margin: 0; }
+.vv-el__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.vv-el__card { background: #FBF1EF; border-radius: 12px; overflow: hidden; }
+.vv-el__media { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+.vv-el__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.vv-el__tag { position: absolute; left: 16px; bottom: 16px; background: var(--vv-accent); color: #fff; font-size: 15px; font-weight: 600; line-height: 1; padding: 10px 14px; border-radius: 99px; }
+.vv-el__body { padding: 24px; font-size: 17px; line-height: 1.4; }
+.vv-el__body h3 { font-family: var(--font-heading--family); font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; color: #121212; margin: 0 0 10px; }
+.vv-el__body ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.vv-el__body li { position: relative; padding-left: 22px; font-weight: 500; }
+.vv-el__body li::before { content: ''; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; border-radius: 50%; background: var(--vv-accent); }
+.vv-el__foot { margin-top: 24px; font-size: 18px; line-height: 1.4; font-weight: 500; }
+.vv-el__src { margin: 12px 0 0; font-size: 12px; line-height: 1.4; color: rgba(18,18,18,.6); }
+.vv-el--3 .vv-el__grid { grid-template-columns: repeat(3, 1fr); }
+.vv-el--sombre { background: #2A0705; color: #fff; }
+.vv-el--sombre .vv-el__title, .vv-el--sombre .vv-el__body h3 { color: #fff; }
+.vv-el--sombre .vv-el__eyebrow, .vv-el--sombre .vv-el__src { color: rgba(255,255,255,.65); }
+.vv-el--sombre .vv-el__card { background: #4A0E0A; }
+.vv-el--sombre .vv-el__body li::before { background: #F2B8B0; }
+@media (max-width: 749px) {
+  .vv-el--3 .vv-el__grid { grid-template-columns: 1fr; }
+  .vv-el__title { font-size: 30px; }
+  .vv-el__lead, .vv-el__foot { font-size: 16px; }
+  .vv-el__lead { margin-bottom: 24px; }
+  .vv-el__grid { grid-template-columns: 1fr; gap: 16px; }
+  .vv-el__body { padding: 20px; font-size: 16px; }
+  .vv-el__body h3 { font-size: 23px; }
+}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Vievita : elle et lui",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre" },
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "richtext", "id": "footer", "label": "Phrase sous les cartes" },
+    { "type": "text", "id": "source", "label": "Source" },
+    { "type": "checkbox", "id": "sombre", "label": "Fond sombre", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Espace en haut", "min": 0, "max": 120, "step": 4, "default": 80, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "Espace en bas", "min": 0, "max": 120, "step": 4, "default": 80, "unit": "px" }
+  ],
+  "blocks": [ { "type": "carte", "name": "Carte", "settings": [
+    { "type": "text", "id": "label", "label": "Étiquette" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Image du thème (si aucune image choisie)" },
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "textarea", "id": "items", "label": "Points (un par ligne)" } ] } ],
+  "presets": [ { "name": "Vievita : elle et lui" } ]
+}
+{% endschema %}

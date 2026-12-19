@@ -1,0 +1,61 @@
+{% comment %}Vievita : « Comment le prendre » façon aurivita.co — 2 cartes étape (photo + texte){% endcomment %}
+<section class="vv-et" style="--vv-et-pt: {{ section.settings.padding_top }}px; --vv-et-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-et__layout">
+    <div class="vv-et__header">
+      {%- if section.settings.eyebrow != blank -%}<p class="vv-et__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="vv-et__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="vv-et__desc">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+    <div class="vv-et__cards">
+      {%- for block in section.blocks -%}
+        <article class="vv-et__card" {{ block.shopify_attributes }}>
+          <div class="vv-et__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', sizes: '180px', widths: '200, 360, 500', alt: block.settings.title }}
+            {%- else -%}
+              <span class="vv-et__placeholder">[Photo]</span>
+            {%- endif -%}
+          </div>
+          <div class="vv-et__content">
+            <span class="vv-et__step">{{ block.settings.step }}</span>
+            <div class="vv-et__text-group">
+              <h3 class="vv-et__card-title">{{ block.settings.title }}</h3>
+              <div class="vv-et__card-text">{{ block.settings.text }}</div>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.footer != blank -%}<div class="vv-et__footer">{{ section.settings.footer }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VV · Comment le prendre",
+  "tag": "div",
+  "class": "vv-et-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Petit titre", "default": "COMMENT LE PRENDRE" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Difficile de faire plus simple" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre", "default": "Une gélule, deux fois par jour" },
+    { "type": "richtext", "id": "footer", "label": "Texte sous les cartes" },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Étape",
+      "settings": [
+        { "type": "text", "id": "step", "label": "Étiquette", "default": "ÉTAPE 1" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Titre de l'étape" },
+        { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Texte de l'étape.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "VV · Comment le prendre", "blocks": [{ "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

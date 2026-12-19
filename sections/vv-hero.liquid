@@ -1,0 +1,49 @@
+{%- comment -%} Vievita : grand bandeau d'accueil (aurivita.co, section hk_richtext « Buy 3, Get 2 FREE »). {%- endcomment -%}
+{%- liquid
+  assign vv_wide = section.settings.image_wide
+  assign vv_mob = section.settings.image_mobile | default: vv_wide
+-%}
+<section class="vv-hero{% if vv_wide != blank %} vv-hero--large{% endif %}">
+  {%- if vv_wide != blank -%}
+    <picture class="vv-hero__bg">
+      <source media="(min-width: 990px)" srcset="{{ vv_wide | image_url: width: 1600 }} 1600w, {{ vv_wide | image_url: width: 2400 }} 2400w" sizes="100vw">
+      <img src="{{ vv_mob | image_url: width: 1200 }}" width="{{ vv_mob.width }}" height="{{ vv_mob.height }}" alt="{{ vv_wide.alt | default: 'Sachets Vievita Cayenne Complexe dans un décor de Noël' | escape }}" loading="eager" fetchpriority="high">
+    </picture>
+  {%- endif -%}
+  <div class="vv-hero__inner">
+    <div class="vv-hero__text">
+      {%- if section.settings.proof != blank -%}<p class="vv-hero__proof"><span aria-hidden="true">★★★★★</span> {{ section.settings.proof }}</p>{%- endif -%}
+      {%- if section.settings.badge != blank -%}<p class="vv-hero__badge">{{ section.settings.badge }}</p>{%- endif -%}
+      <h1 class="vv-hero__title">{{ section.settings.title }}</h1>
+      {%- if section.settings.text != blank -%}<p class="vv-hero__sub">{{ section.settings.text }}</p>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}<a class="vv-hero__btn" href="{{ section.settings.button_link | default: '/collections/all' }}">{{ section.settings.button_label }}</a>{%- endif -%}
+    </div>
+    {%- if vv_wide == blank -%}
+    <div class="vv-hero__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw' }}
+      {%- else -%}
+        <span class="vv-hero__ph">[Image : le sachet Vievita Cayenne dans un décor d'hiver]</span>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vievita : bandeau accueil",
+  "settings": [
+    { "type": "text", "id": "proof", "label": "Preuve sociale (à côté des étoiles)" },
+    { "type": "text", "id": "badge", "label": "Badge" },
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "text", "id": "text", "label": "Sous-titre" },
+    { "type": "text", "id": "button_label", "label": "Bouton" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "image_picker", "id": "image_wide", "label": "Image pleine largeur (ordinateur)", "info": "Format très large, sachets à droite. Le texte se pose à gauche, sur l'image." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (téléphone)", "info": "Placée sous le bouton. Si vide : l'image ordinateur." },
+    { "type": "image_picker", "id": "image", "label": "Image dans un cadre", "info": "Utilisée seulement si l'image pleine largeur est vide." }
+  ],
+  "presets": [ { "name": "Vievita : bandeau accueil" } ]
+}
+{% endschema %}

@@ -1,0 +1,1040 @@
+/* Site noir et blanc (façon Swisscare) : la couleur vient du produit.
+   --vv-accent = couleur du produit (Cayenne : rouge piment). Pour un autre produit, la redéfinir sur sa page. */
+:root { --vv-accent: #245334; --vv-cta: #1F8A4C; --vv-cta-hover: #186F3D; } /* accueil : accent vert Vievita ; boutons d'achat verts partout */
+/* Vievita : réglages fins façon aurivita.co (fichier ajouté au thème Fullstack) */
+
+/* ---------- Bloc infos produit */
+.vv-rating { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #121212; text-decoration: none; }
+.vv-rating:hover { text-decoration: none; opacity: .85; }
+.vv-rating__stars { color: #E0A030; letter-spacing: 1px; font-size: 16px; }
+
+.vv-title h1, .vv-title .h3 { font-size: 34px; line-height: 1.15; font-weight: 500; color: #121212; margin: 0; }
+.vv-sub p { font-size: 18px; line-height: 1.4; color: #121212; margin: 0; }
+
+.vv-checks { border-radius: 6px !important; }
+.vv-checks .icon-with-text, .vv-checks p { color: #121212; font-size: 15px; }
+.vv-checks svg, .vv-checks .icon { color: var(--vv-accent); }
+.vv-lab { margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: #F8F8F8; border: 1px solid rgba(37, 37, 37, .35); border-radius: 6px; padding: 10px 12px; font-size: 13px; color: #121212; line-height: 1.35; }
+.vv-lab__left { display: flex; gap: 10px; align-items: center; }
+.vv-lab__icon { flex: none; width: 22px; height: 22px; border-radius: 999px; background: var(--vv-accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+.vv-lab em { font-style: normal; background: #fff; border: 1px solid #E1E1E1; border-radius: 3px; padding: 0 5px; margin-left: 4px; font-size: 11px; }
+.vv-lab small { opacity: .75; font-size: 11px; }
+.vv-lab__link { white-space: nowrap; font-size: 12px; }
+
+.vv-stock p { font-size: 14px; color: #121212; margin: 0; }
+.vv-stock strong::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: #1E9E4A; margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(30,158,74,.6); animation: vv-stock-pulse 1.6s ease-out infinite; }
+@keyframes vv-stock-pulse { 0% { box-shadow: 0 0 0 0 rgba(30,158,74,.6); opacity: 1; } 50% { opacity: .55; } 70% { box-shadow: 0 0 0 7px rgba(30,158,74,0); } 100% { box-shadow: 0 0 0 0 rgba(30,158,74,0); opacity: 1; } }
+.vv-stock strong { color: #1E9E4A; font-weight: 600; }
+
+.vv-atc button, .vv-atc .button, button.vv-atc { min-height: 54px; font-size: 18px; font-weight: 600; border-radius: 6px; }
+
+.vv-guarantee-line { background: #F6F6F6; border-radius: 4px; text-align: center; font-size: 13px; padding: 8px; color: #121212; margin: 0; }
+
+.vv-acc { color: #121212; }
+.vv-acc summary, .vv-acc .accordion__heading { font-weight: 600; font-size: 16px; }
+.vv-acc svg { color: var(--vv-accent); }
+
+.vv-guarantee { position: relative; margin-top: 22px; border-radius: 8px; padding: 22px 140px 22px 18px; color: #fff;
+  background: linear-gradient(180deg, #292929 0%, #252525 55%, #151515 100%); }
+.vv-guarantee p { margin: 0; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .9); }
+.vv-guarantee p.vv-guarantee__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 26px; line-height: 1.2; color: #fff; margin-bottom: 4px; }
+.vv-guarantee p.vv-guarantee__lead { font-size: 17px; color: #fff; margin-bottom: 2px; }
+.vv-guarantee__seal { position: absolute; right: 12px; top: -26px; width: 118px; height: 118px; filter: drop-shadow(0 6px 10px rgba(11, 11, 11, .45)); transform: rotate(-8deg); }
+.vv-guarantee__seal .vv-seal { display: block; width: 100%; height: 100%; }
+
+@media (max-width: 749px) {
+  .vv-title h1, .vv-title .h3 { font-size: 27px; }
+  .vv-sub p { font-size: 16px; }
+  .vv-lab { flex-direction: column; align-items: flex-start; }
+  .vv-guarantee { padding-right: 104px; }
+  .vv-guarantee__seal { width: 92px; height: 92px; right: 8px; top: -20px; }
+}
+.vv-acc .accordion__heading-title { font-weight: 600; font-size: 16px; color: #121212; }
+@media (max-width: 749px) {
+  .vv-guarantee p.vv-guarantee__title { font-size: 22px; }
+  .vv-guarantee p.vv-guarantee__lead { font-size: 15px; }
+}
+
+/* ---------- Avis clients (section vv-avis, mesures relevées sur aurivita.co) */
+.vv-av { background: linear-gradient(180deg, #131313 0%, #303030 100%); padding: var(--vv-av-pt) 0 var(--vv-av-pb); font-family: var(--font-body--family); }
+.vv-av__inner { max-width: 1273px; margin: 0 auto; }
+.vv-av__head { padding: 0 50px; margin-bottom: 22px; }
+.vv-av__eyebrow { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 18px; margin: 0 0 14px; }
+.vv-av__stars { display: inline-flex; gap: 2px; color: #F5B83D; }
+.vv-av__stars svg { width: 15px; height: 15px; }
+.vv-av__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.05; color: #fff; margin: 0; }
+.vv-av__desc { color: #C2C2C2; font-size: 20px; margin: 14px 0 0; }
+.vv-av__wrap { position: relative; padding: 0 50px; }
+.vv-av__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 0; }
+.vv-av__track::-webkit-scrollbar { display: none; }
+.vv-av__card { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; background: #F6F6F6; border-radius: 8px; padding: 22px 22px 24px;
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 400px; box-sizing: border-box; }
+.vv-av__rating { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.vv-av__rating p { margin: 0; font-size: 18px; color: #121212; }
+.vv-av__card-title { font-family: var(--font-heading--family); font-weight: 500; font-size: 22px; line-height: 1.2; color: #121212; margin: 0 0 14px; }
+.vv-av__review, .vv-av__review p { font-size: 20px; line-height: 1.25; color: #121212; margin: 0; }
+.vv-av__footer { padding-top: 16px; }
+.vv-av__author { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 500; color: var(--vv-accent); margin: 0 0 16px; }
+.vv-av__author svg { width: 18px; height: 18px; flex: none; }
+.vv-av__product { display: flex; align-items: center; gap: 14px; }
+.vv-av__product-img { width: 50px; height: 50px; flex: none; background: #fff; border-radius: 5px; overflow: hidden; display: block; }
+.vv-av__product-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vv-av__product-title { display: block; font-size: 18px; color: #121212; }
+.vv-av__date { display: block; font-size: 15px; font-weight: 300; color: #85968B; margin-top: 4px; }
+.vv-av__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; border: 0;
+  background: #CECECE; color: var(--vv-accent); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; padding: 0; }
+.vv-av__arrow svg { width: 18px; height: 18px; }
+.vv-av__arrow:disabled { opacity: .5; cursor: default; }
+.vv-av__arrow--prev { left: 8px; }
+.vv-av__arrow--next { right: 8px; }
+.vv-av__dots { display: flex; gap: 6px; padding: 22px 50px 0; }
+.vv-av__dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .45); transition: width .2s; }
+.vv-av__dots span.is-active { width: 36px; background: #E6E6E6; }
+@media (max-width: 989px) { .vv-av__card { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 749px) {
+  .vv-av__head, .vv-av__dots { padding-left: 20px; padding-right: 20px; }
+  .vv-av__wrap { padding: 0 20px; }
+  .vv-av__title { font-size: 30px; line-height: 1.15; }
+  .vv-av__eyebrow { font-size: 15px; }
+  .vv-av__desc { font-size: 17px; }
+  .vv-av__card { flex-basis: 86%; min-height: 360px; }
+  .vv-av__review, .vv-av__review p, .vv-av__author { font-size: 17px; }
+  .vv-av__arrow { display: none; }
+}
+
+/* ---------- Le problème (section vv-probleme, mesures aurivita.co) */
+.vv-pb { background: #fff; padding: var(--vv-pb-pt) 30px var(--vv-pb-pb); font-family: var(--font-body--family); }
+.vv-pb__layout { max-width: 1213px; margin: 0 auto; display: grid; grid-template-columns: 557fr 616fr; gap: 40px; align-items: start; }
+.vv-pb__eyebrow { font-size: 16px; text-transform: uppercase; color: #85968B; margin: 0 0 12px; letter-spacing: .01em; }
+.vv-pb__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 32px; line-height: 1.06; letter-spacing: -.02em; color: #121212; margin: 0 0 16px; }
+.vv-pb__desc, .vv-pb__desc p { font-size: 16px; line-height: 1.25; color: #2D2D2D; margin: 0; }
+.vv-pb__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.vv-pb__desc--after { margin-top: 24px; }
+.vv-pb__tab { font: 500 16px/1.25 var(--font-body--family); padding: 12px 10px; border: 0; border-radius: 4px; background: #F2F2F2; color: #121212; cursor: pointer; transition: background .2s, color .2s; }
+.vv-pb__tab:hover { background: #E8E8E8; }
+.vv-pb__tab.is-active { background: var(--vv-accent); color: #fff; }
+.vv-pb__card { display: none; grid-template-columns: 1fr 1fr; border-radius: 12px; overflow: hidden; min-height: 320px; }
+.vv-pb__card.is-active { display: grid; animation: vv-fade .3s ease; }
+@keyframes vv-fade { from { opacity: 0; } to { opacity: 1; } }
+.vv-pb__media { background: #EEEEEE; position: relative; min-height: 320px; }
+.vv-pb__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vv-pb__placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #85968B; font-size: 14px; }
+.vv-pb__panel { background: #F6F6F6; padding: 18px 18px 20px; }
+.vv-pb__head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.vv-pb__num { width: 28px; height: 28px; flex: none; border-radius: 20px; background: var(--vv-accent); color: #fff; font-size: 18px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+.vv-pb__head h3 { font: 500 18px/1.2 var(--font-body--family); color: var(--vv-accent); margin: 0; letter-spacing: .01em; }
+.vv-pb__text, .vv-pb__text p { font-size: 16px; line-height: 1.4; color: #121212; margin: 0 0 10px; }
+.vv-pb__source { font-size: 14px; font-weight: 300; font-style: italic; color: #121212; margin: 14px 0 0; }
+@media (max-width: 989px) { .vv-pb__layout { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 749px) {
+  .vv-pb { padding-left: 20px; padding-right: 20px; }
+  .vv-pb__title { font-size: 27px; }
+  .vv-pb__tabs { gap: 10px; margin-top: 22px; }
+  .vv-pb__tab { font-size: 14px; padding: 11px 8px; }
+  .vv-pb__card.is-active { grid-template-columns: 1fr; }
+  .vv-pb__media { min-height: 220px; }
+}
+
+/* ---------- Comment ça marche (section vv-solution, mesures aurivita.co) */
+.vv-so { background: #fff; padding: var(--vv-so-pt) 30px var(--vv-so-pb); font-family: var(--font-body--family); }
+.vv-so__layout { max-width: 1213px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+.vv-so__media { position: relative; border-radius: 8px; overflow: hidden; background: #ECECEC; min-height: 446px; }
+.vv-so__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vv-so__placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #85968B; font-size: 14px; padding: 20px; text-align: center; }
+.vv-so__content { display: flex; flex-direction: column; gap: 28px; justify-content: center; }
+.vv-so__header { display: flex; flex-direction: column; gap: 14px; }
+.vv-so__eyebrow { font-size: 16px; text-transform: uppercase; color: #85968B; margin: 0; }
+.vv-so__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 36px; line-height: 1.05; color: #121212; margin: 0; }
+.vv-so__desc p { font-size: 18px; line-height: 1.3; color: #2D2D2D; margin: 0 0 14px; }
+.vv-so__desc p:last-child { margin-bottom: 0; }
+.vv-so__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vv-so__item { display: flex; align-items: center; gap: 12px; background: #F6F6F6; border-radius: 6px; padding: 18px; }
+.vv-so__icon { width: 48px; height: 48px; flex: none; border-radius: 999px; background: #fff; color: var(--vv-accent); display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; }
+.vv-so__icon svg, .vv-so__icon img { width: 27px; height: 27px; object-fit: contain; }
+.vv-so__item-text { font-size: 16px; font-weight: 500; line-height: 1.25; color: #121212; margin: 0; }
+@media (max-width: 989px) { .vv-so__layout { grid-template-columns: 1fr; gap: 28px; } .vv-so__media { min-height: 300px; } }
+@media (max-width: 749px) {
+  .vv-so { padding-left: 20px; padding-right: 20px; }
+  .vv-so__title { font-size: 28px; }
+  .vv-so__desc p { font-size: 16px; }
+  .vv-so__media { min-height: 240px; }
+  .vv-so__grid { gap: 10px; }
+  .vv-so__item { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
+  .vv-so__item-text { font-size: 14px; }
+}
+
+/* ---------- Comment le prendre (section vv-etapes, mesures aurivita.co) */
+.vv-et { background: #fff; padding: var(--vv-et-pt) 30px var(--vv-et-pb); font-family: var(--font-body--family); }
+.vv-et__layout { max-width: 1213px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.vv-et__header { display: flex; flex-direction: column; gap: 16px; }
+.vv-et__eyebrow { font-size: 16px; text-transform: uppercase; color: #85968B; margin: 0; }
+.vv-et__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.05; color: #121212; margin: 0; }
+.vv-et__desc { font-size: 20px; color: #2D2D2D; margin: 0; }
+.vv-et__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.vv-et__card { display: grid; grid-template-columns: 180px 1fr; border-radius: 8px; overflow: hidden; min-height: 258px; }
+.vv-et__media { position: relative; background: #EEEEEE; }
+.vv-et__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vv-et__placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #85968B; font-size: 14px; }
+.vv-et__content { background: #F6F6F6; padding: 24px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.vv-et__step { font-size: 16px; font-weight: 600; text-transform: uppercase; color: var(--vv-accent); background: #fff; border-radius: 4px; padding: 8px 14px; line-height: 1.2; }
+.vv-et__text-group { display: flex; flex-direction: column; gap: 14px; }
+.vv-et__card-title { font: 500 22px/1.2 var(--font-body--family); color: #121212; margin: 0; }
+.vv-et__card-text p { font-size: 20px; line-height: 1.2; color: #2D2D2D; margin: 0; }
+.vv-et__footer { max-width: 900px; }
+.vv-et__footer p { font-size: 20px; line-height: 1.3; color: #2D2D2D; margin: 0; }
+@media (max-width: 989px) { .vv-et__cards { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 749px) {
+  .vv-et { padding-left: 20px; padding-right: 20px; }
+  .vv-et__layout { gap: 28px; }
+  .vv-et__title { font-size: 30px; }
+  .vv-et__desc { font-size: 17px; }
+  .vv-et__card { grid-template-columns: 120px 1fr; min-height: 210px; }
+  .vv-et__content { padding: 18px 16px; gap: 12px; }
+  .vv-et__step { font-size: 13px; padding: 6px 10px; }
+  .vv-et__card-title { font-size: 18px; }
+  .vv-et__card-text p, .vv-et__footer p { font-size: 16px; }
+}
+
+/* ---------- Calendrier (section vv-calendrier, mesures aurivita.co) */
+.vv-ca { background: #131313; padding: var(--vv-ca-pt) 30px var(--vv-ca-pb); font-family: var(--font-body--family); }
+.vv-ca__layout { max-width: 1213px; margin: 0 auto; display: grid; grid-template-columns: 548fr 565fr; gap: 100px; align-items: start; }
+.vv-ca__left { display: flex; flex-direction: column; gap: 40px; }
+.vv-ca__header { display: flex; flex-direction: column; gap: 16px; }
+.vv-ca__eyebrow { font-size: 16px; text-transform: uppercase; color: #738579; margin: 0; }
+.vv-ca__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.05; color: #fff; margin: 0; }
+.vv-ca__desc { font-size: 20px; line-height: 1.2; color: #C9C9C9; margin: 0; }
+.vv-ca__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vv-ca__tab { font: 500 18px/1.2 var(--font-body--family); padding: 14px 10px; border: 0; border-radius: 4px; background: #252525; color: rgba(255,255,255,.7); cursor: pointer; transition: background .2s, color .2s; }
+.vv-ca__tab:hover { color: #fff; }
+.vv-ca__tab.is-active { background: #666666; color: #fff; }
+.vv-ca__detail { display: none; flex-direction: column; gap: 18px; }
+.vv-ca__detail.is-active { display: flex; animation: vv-fade .3s ease; }
+.vv-ca__detail-title { font: 500 22px/1.2 var(--font-body--family); color: #fff; margin: 0; }
+.vv-ca__detail-text p { font-size: 20px; line-height: 1.2; color: #C9C9C9; margin: 0; }
+.vv-ca__right { background: #252525; border-radius: 8px; overflow: hidden; }
+.vv-ca__chart { display: block; width: 100%; height: auto; font-family: var(--font-body--family); }
+.vv-ca__grid { stroke: rgba(255,255,255,.12); stroke-width: 1; }
+.vv-ca__axis { stroke: rgba(255,255,255,.35); stroke-width: 1; }
+.vv-ca__ylabel { fill: rgba(255,255,255,.65); font-size: 11px; text-anchor: middle; }
+.vv-ca__xlabel { fill: rgba(255,255,255,.65); font-size: 11px; text-anchor: middle; }
+.vv-ca__line { fill: none; stroke: #A8A8A8; stroke-width: 2; }
+.vv-ca__dot { fill: #A8A8A8; stroke: #E0E0E0; stroke-width: 2; }
+.vv-ca__badge { opacity: 0; transition: opacity .3s; pointer-events: none; }
+.vv-ca__badge.is-active { opacity: 1; }
+.vv-ca__badge-bg { fill: #F2F2F2; }
+.vv-ca__badge-ring { fill: none; stroke: #999999; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.vv-ca__badge-title { fill: var(--vv-accent); font-size: 15px; font-weight: 600; text-anchor: middle; font-family: var(--font-heading--family); }
+.vv-ca__badge-sub { fill: #738579; font-size: 10px; text-anchor: middle; }
+@media (max-width: 989px) { .vv-ca__layout { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 749px) {
+  .vv-ca { padding-left: 20px; padding-right: 20px; }
+  .vv-ca__left { gap: 28px; }
+  .vv-ca__title { font-size: 30px; }
+  .vv-ca__desc, .vv-ca__detail-text p { font-size: 16px; }
+  .vv-ca__tabs { gap: 10px; }
+  .vv-ca__tab { font-size: 15px; padding: 12px 8px; }
+  .vv-ca__detail-title { font-size: 19px; }
+}
+
+/* ---------- Ingrédients (section vv-ingredients, CSS d'aurivita.co reprise à l'identique) */
+.vv-in { position: relative; overflow: hidden; color: #131313; font-family: var(--font-body--family);
+  background: radial-gradient(ellipse 70% 60% at 50% 55%, #fff 0%, rgba(255,255,255,0) 72%), #fff; padding: var(--vv-in-pt) 0 var(--vv-in-pb); }
+.vv-in *, .vv-in *::before, .vv-in *::after { box-sizing: border-box; }
+.vv-in__head, .vv-in__stage { max-width: 1420px; margin: 0 auto; padding: 0 30px; }
+.vv-in__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.vv-in__head-text { display: flex; align-items: center; gap: 28px; min-width: 0; }
+.vv-in__head-copy { min-width: 0; }
+.vv-in__eyebrow { margin: 0 0 16px; color: var(--vv-accent); font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.vv-in__heading { margin: 0; color: #131313; font-family: var(--font-heading--family); font-size: 48px; line-height: 1.1; font-weight: 500; letter-spacing: -.03em; }
+.vv-in__art { flex: 0 0 auto; width: 160px; }
+.vv-in__art img { display: block; width: 100%; height: auto; object-fit: contain; }
+.vv-in__arrows { display: flex; gap: 12px; flex: 0 0 auto; }
+.vv-in__arrow { appearance: none; width: 48px; height: 48px; border-radius: 999px; border: 0; background: var(--vv-accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background .2s ease, opacity .2s ease; }
+.vv-in__arrow:hover:not(:disabled) { opacity: .85; }
+.vv-in__arrow:disabled { background: #CECECE; opacity: .7; cursor: default; }
+.vv-in__arrow svg { width: 8px; height: 14px; display: block; }
+.vv-in__track { display: flex; align-items: center; gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 16px 0 -70px; padding: 40px 0 90px; }
+.vv-in__track::-webkit-scrollbar { display: none; }
+.vv-in__card { position: relative; flex: 0 0 400px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 600px; border-radius: 8px; overflow: hidden;
+  background: #131313; scroll-snap-align: start; transform: scale(.92); opacity: .5; cursor: pointer;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s ease, box-shadow .6s ease; }
+@media (min-width: 990px) { .vv-in__card { flex-basis: calc((100% - 64px) / 3); } }
+.vv-in__card.is-active { transform: scale(1); opacity: 1; cursor: default; box-shadow: 0 30px 60px rgba(19, 19, 19,.28); }
+.vv-in__media { position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(60% 50% at 30% 25%, rgba(210,126,11,.4), transparent 70%), radial-gradient(60% 50% at 75% 30%, rgba(44, 44, 44,.6), transparent 70%), #131313; }
+.vv-in__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vv-in__placeholder { position: absolute; top: 18%; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.75); font-size: 14px; padding: 0 20px; }
+.vv-in__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(19, 19, 19,0) 0%, rgba(19, 19, 19,0) 25%, rgba(19, 19, 19,.15) 40%, rgba(19, 19, 19,.55) 56%, rgba(19, 19, 19,.8) 78%, rgba(19, 19, 19,.8) 100%); }
+.vv-in__shade::before { content: ""; position: absolute; inset: 0; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 50%, #000 80%); mask-image: linear-gradient(180deg, transparent 50%, #000 80%); }
+.vv-in__shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.3) 75%, rgba(0,0,0,.3) 100%); }
+.vv-in__content { position: relative; z-index: 2; padding: 28px 30px 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; text-align: center; }
+.vv-in__title { margin: 0; color: #fff; font-family: var(--font-heading--family); font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+.vv-in__body p { margin: 0; color: rgba(255,255,255,.86); font-size: 17px; line-height: 1.5; text-shadow: 0 1px 10px rgba(0,0,0,.55); }
+.vv-in__foot { align-self: stretch; display: flex; justify-content: center; margin-top: 6px; padding-top: 18px; border-top: 1px solid #fff; color: #fff; font-size: 14px; letter-spacing: .04em; }
+.vv-in__nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; padding: 0 30px; }
+.vv-in__nav .vv-in__arrow { display: none; }
+.vv-in__dots { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 8px; }
+.vv-in__dots span { display: block; width: 8px; height: 8px; border-radius: 999px; background: #A2A2A2; cursor: pointer; transition: width .35s ease, background .35s ease; }
+.vv-in__dots span.is-active { width: 36px; background: var(--vv-accent); }
+@media (max-width: 989px) { .vv-in__heading { font-size: 38px; } .vv-in__card { flex-basis: 360px; min-height: 560px; } }
+@media (max-width: 915px) {
+  .vv-in__head, .vv-in__stage { padding: 0 15px; }
+  .vv-in__arrows { display: none; }
+  .vv-in__head-text { gap: 16px; }
+  .vv-in__art { width: 90px; }
+  .vv-in__eyebrow { margin-bottom: 10px; font-size: 12px; line-height: 16px; }
+  .vv-in__heading { font-size: 28px; }
+  .vv-in__track { margin: 4px 0 -56px; padding: 28px 0 70px; }
+  .vv-in__card { flex-basis: 78vw; max-width: 340px; min-height: 500px; transform: scale(.94); }
+  .vv-in__card.is-active { transform: scale(1); }
+  .vv-in__content { padding: 22px 20px; gap: 12px; }
+  .vv-in__title { font-size: 24px; }
+  .vv-in__body p { font-size: 15px; }
+  .vv-in__foot { font-size: 12px; }
+  .vv-in__nav { margin-top: 18px; padding: 0 16px; gap: 14px; }
+  .vv-in__nav .vv-in__arrow { display: inline-flex; flex: 0 0 40px; width: 40px; height: 40px; }
+  .vv-in__dots { gap: 6px; }
+  .vv-in__dots span { width: 7px; height: 7px; }
+  .vv-in__dots span.is-active { width: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .vv-in__card, .vv-in__dots span { transition: none; } }
+
+/* ---------- Comparatif (section vv-comparatif, mesures aurivita.co) */
+.vv-cp { background: linear-gradient(180deg, #131313 0%, #303030 100%); font-family: var(--font-body--family); }
+.vv-cp__inner { max-width: 1273px; margin: 0 auto; padding: var(--vv-cp-pt) 16px var(--vv-cp-pb); box-sizing: border-box; }
+.vv-cp__header { text-align: center; margin-bottom: 44px; }
+.vv-cp__eyebrow { font-size: 16px; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0 0 14px; }
+.vv-cp__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.05; color: #fff; margin: 0 0 14px; }
+.vv-cp__subtitle { font-size: 20px; color: rgba(255,255,255,.8); margin: 0; }
+.vv-cp__grid { display: grid; grid-template-columns: 160px 1fr; }
+.vv-cp__labels { padding: 86px 0 0 30px; display: grid; grid-auto-rows: 54px; }
+.vv-cp__label { font-size: 20px; font-weight: 500; color: #fff; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,.1); }
+.vv-cp__label:last-child { border-bottom: 0; }
+.vv-cp__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.vv-cp__card { border-radius: 8px; position: relative; }
+.vv-cp__card--brand { background: #F6F6F6; color: #121212; }
+.vv-cp__card--other { background: #626262; color: #fff; }
+.vv-cp__head { position: relative; height: 86px; padding: 44px 30px 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.vv-cp__logo { height: 22px; width: auto; display: block; }
+.vv-cp__brand-name { font-family: var(--font-heading--family); font-size: 22px; font-weight: 500; }
+.vv-cp__pack { position: absolute; top: -18px; right: 28px; width: 82px; transform: rotate(4deg); filter: drop-shadow(0 8px 14px rgba(0,0,0,.25)); }
+.vv-cp__pack img { width: 100%; height: auto; display: block; border-radius: 4px; }
+.vv-cp__other-title { font-size: 20px; font-weight: 500; }
+.vv-cp__rows { padding: 0 30px 32px; display: grid; grid-auto-rows: minmax(54px, auto); }
+.vv-cp__row { display: flex; align-items: center; gap: 14px; font-size: 18px; line-height: 1.22; border-bottom: 1px solid rgba(18, 18, 18,.1); }
+.vv-cp__card--other .vv-cp__row { border-bottom-color: rgba(255,255,255,.12); }
+.vv-cp__row:last-child { border-bottom: 0; }
+.vv-cp__icon { width: 20px; height: 20px; flex: none; display: flex; }
+.vv-cp__icon svg { width: 20px; height: 20px; }
+.vv-cp__icon--check { color: var(--vv-accent); }
+.vv-cp__icon--x { color: #8C8C8C; }
+.vv-cp__mlabel { display: none; }
+@media (max-width: 989px) {
+  .vv-cp__grid { grid-template-columns: 1fr; }
+  .vv-cp__labels { display: none; }
+  .vv-cp__mlabel { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .6; margin-bottom: 2px; }
+  .vv-cp__row { padding: 12px 0; align-items: flex-start; }
+  .vv-cp__icon { margin-top: 16px; }
+}
+@media (max-width: 749px) {
+  /* mobile façon aurivita (avs__mobile) : colonne de libellés fixe + cartes qui défilent */
+  .vv-cp__inner { padding: 44px 16px; }
+  .vv-cp__header { text-align: left; margin-bottom: 0; }
+  .vv-cp__eyebrow { font-size: 14px; margin-bottom: 10px; }
+  .vv-cp__title { font-size: 32px; line-height: 1.06; margin-bottom: 10px; }
+  .vv-cp__subtitle { font-size: 16px; }
+  .vv-cp__grid { grid-template-columns: 86px minmax(0, 1fr); gap: 16px; }
+  .vv-cp__labels { display: grid; padding: 128px 0 0; grid-auto-rows: 58px; }
+  .vv-cp__label { font-size: 15px; line-height: 1.15; padding-left: 0; }
+  .vv-cp__cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 56px 14px 0 0; margin-right: -16px; scrollbar-width: none; }
+  .vv-cp__cards::-webkit-scrollbar { display: none; }
+  .vv-cp__card { flex: 0 0 210px; padding: 0 10px; box-sizing: border-box; scroll-snap-align: start; }
+  .vv-cp__head { height: 72px; padding: 22px 0 10px; justify-content: flex-start; }
+  .vv-cp__logo { height: 16px; }
+  .vv-cp__pack { width: 60px; right: 4px; top: -8px; } /* ne couvre ni le logo ni le sous-titre */
+  .vv-cp__other-title { font-size: 16px; }
+  .vv-cp__rows { padding: 0; grid-auto-rows: 58px; }
+  .vv-cp__row { padding: 0; height: 58px; align-items: center; font-size: 13px; line-height: 1.2; gap: 8px; }
+  .vv-cp__mlabel { display: none; }
+  .vv-cp__icon { margin-top: 0; }
+  .vv-cp__icon, .vv-cp__icon svg { width: 18px; height: 18px; }
+}
+
+/* ---------- Bandeau défilant (section vv-bandeau, mesures aurivita.co) */
+.vv-bd { background: #F6F6F6; padding: 20px 0; overflow: hidden; font-family: var(--font-body--family); }
+.vv-bd__track { display: flex; width: max-content; animation: vv-bd-scroll var(--vv-bd-speed, 28s) linear infinite; }
+.vv-bd:hover .vv-bd__track { animation-play-state: paused; }
+.vv-bd__group { display: flex; flex: none; }
+.vv-bd__item { display: flex; align-items: center; gap: 8px; padding-right: 40px; white-space: nowrap; }
+.vv-bd__icon { width: 20px; height: 20px; color: var(--vv-accent); flex: none; }
+.vv-bd__item p { font-size: 20px; color: #121212; margin: 0; }
+@keyframes vv-bd-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .vv-bd__track { animation: none; } }
+@media (max-width: 749px) { .vv-bd { padding: 14px 0; } .vv-bd__item p { font-size: 16px; } .vv-bd__item { padding-right: 28px; } }
+
+/* ---------- FAQ (section vv-faq, mesures aurivita.co) */
+.vv-fq { background: #fff; padding: var(--vv-fq-pt) 30px var(--vv-fq-pb); font-family: var(--font-body--family); }
+.vv-fq__layout { max-width: 1213px; margin: 0 auto; display: grid; grid-template-columns: 548fr 585fr; gap: 80px; align-items: start; }
+.vv-fq__media { position: sticky; top: 100px; }
+.vv-fq__image-wrap { position: relative; aspect-ratio: 548 / 500; border-radius: 12px; overflow: hidden; background: #DEDEDE; }
+.vv-fq__image-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vv-fq__header { margin-bottom: 16px; }
+.vv-fq__eyebrow { font-size: 16px; text-transform: uppercase; color: #85968B; margin: 0 0 16px; }
+.vv-fq__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.05; color: #121212; margin: 0; }
+.vv-fq__item { border-bottom: 1px solid #CCCCCC; }
+.vv-fq__item:first-child { border-top: 1px solid #CCCCCC; }
+.vv-fq__toggle { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0 16px; cursor: pointer; }
+.vv-fq__toggle::-webkit-details-marker { display: none; }
+.vv-fq__question { font-size: 20px; font-weight: 500; line-height: 1.2; color: #121212; }
+.vv-fq__icon { position: relative; width: 26px; height: 26px; flex: none; }
+.vv-fq__icon::before, .vv-fq__icon::after { content: ""; position: absolute; left: 7px; right: 7px; top: 12px; height: 2px; background: var(--vv-accent); transition: transform .2s; }
+.vv-fq__icon::after { transform: rotate(90deg); }
+.vv-fq__item[open] .vv-fq__icon::after { transform: rotate(0); }
+.vv-fq__answer { padding: 0 0 20px; }
+.vv-fq__answer p { font-size: 18px; line-height: 1.3; color: #708376; margin: 0 0 14px; }
+.vv-fq__answer p:last-child { margin-bottom: 0; }
+@media (max-width: 989px) { .vv-fq__layout { grid-template-columns: 1fr; gap: 32px; } .vv-fq__media { position: static; } }
+@media (max-width: 749px) {
+  .vv-fq { padding-left: 20px; padding-right: 20px; }
+  .vv-fq__title { font-size: 30px; }
+  .vv-fq__question { font-size: 17px; }
+  .vv-fq__answer p { font-size: 16px; }
+}
+
+/* ---------- Pop-up « Ingrédients étudiés » (snippet vv-science, mesures aurivita.co) */
+.vv-sci { margin-top: 4px; width: 100%; }
+.vv-sci__trigger { appearance: none; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border: 1px solid #DEDEDE; border-radius: 6px; background: #fff; color: #121212; font: 500 15px/1.2 var(--font-body--family); cursor: pointer; transition: border-color .2s, background .2s; }
+.vv-sci__trigger:hover { border-color: var(--vv-accent); background: #F6F6F6; }
+.vv-sci__trigger span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(18, 18, 18,.35); }
+.vv-sci__laurel { width: 12px; height: 21px; flex: 0 0 auto; color: var(--vv-accent); }
+.vv-sci__laurel--r { transform: scaleX(-1); }
+.vv-sci__dialog { border: 0; padding: 80px 24px 24px; margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; background: transparent; overflow: auto; }
+.vv-sci__dialog[open] { display: flex; justify-content: center; align-items: flex-start; }
+.vv-sci__dialog::backdrop { background: rgba(7, 7, 7, .55); }
+.vv-sci__wrap { position: relative; width: 100%; max-width: 420px; }
+.vv-sci__close { position: absolute; top: -14px; right: -14px; z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--vv-accent); background: #fff; color: var(--vv-accent); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.vv-sci__close svg { width: 14px; height: 14px; }
+.vv-sci__modal { background: #fff; border: 1px solid var(--vv-accent); border-radius: 8px; padding: 30px 16px; display: flex; flex-direction: column; gap: 24px; color: #121212; font-family: var(--font-body--family); }
+.vv-sci__title { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 19.5px; font-weight: 500; color: #121212; text-align: center; }
+.vv-sci__title .vv-sci__laurel { color: #121212; }
+.vv-sci__item { border-bottom: 1px solid #DEDEDE; }
+.vv-sci__item:first-child { border-top: 1px solid #DEDEDE; }
+.vv-sci__item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; cursor: pointer; font: 500 16px/1.25 var(--font-heading--family); color: #121212; }
+.vv-sci__item summary::-webkit-details-marker { display: none; }
+.vv-sci__plus { position: relative; flex: 0 0 12px; width: 12px; height: 12px; }
+.vv-sci__plus::before, .vv-sci__plus::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--vv-accent); transition: transform .2s; }
+.vv-sci__plus::after { transform: rotate(90deg); }
+.vv-sci__item[open] .vv-sci__plus::after { transform: rotate(0); }
+.vv-sci__panel { padding: 0 0 18px; font-size: 15px; line-height: 1.45; color: #646464; }
+.vv-sci__panel p { margin: 0 0 10px; }
+.vv-sci__panel p:last-child { margin-bottom: 0; }
+.vv-sci__studies { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+.vv-sci__study { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.vv-sci__study span { font-size: 13.3px; font-weight: 500; color: var(--vv-accent); }
+.vv-sci__study a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 20px; background: #F6F6F6; color: #121212; font-size: 13px; font-weight: 500; text-decoration: none; }
+.vv-sci__study a svg { width: 12px; height: 12px; }
+@media (max-width: 749px) { .vv-sci__dialog { padding: 64px 18px 18px; } .vv-sci__trigger { font-size: 14px; padding: 11px 10px; } .vv-sci__trigger span { white-space: nowrap; } }
+
+/* bloc texte (vv-texte) : « signal d'alerte », « arrêtez de courir après le moment » */
+.vv-tx { padding: var(--vv-tx-pt) 30px var(--vv-tx-pb); font-family: var(--font-body--family); background: #fff; }
+.vv-tx--rose { background: #F4F4F4; }
+.vv-tx__inner { max-width: 820px; margin: 0 auto; }
+.vv-tx--center .vv-tx__title { text-align: center; }
+.vv-tx__eyebrow { font-size: 16px; text-transform: uppercase; color: rgba(18, 18, 18,.5); margin: 0 0 12px; }
+.vv-tx__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.06; letter-spacing: -.02em; color: #121212; margin: 0 0 20px; }
+.vv-tx__text p { font-size: 18px; line-height: 1.45; color: #2D2D2D; margin: 0 0 18px; }
+.vv-tx__text p:last-child { margin-bottom: 0; }
+.vv-tx__text strong { color: #121212; font-weight: 600; }
+.vv-tx__img { margin: 28px 0 0; border-radius: 12px; overflow: hidden; background: #EBEBEB; }
+.vv-tx__img--top { margin: 0 0 0; border-radius: 12px 12px 0 0; }
+.vv-tx__img img { display: block; width: 100%; height: auto; }
+.vv-tx__ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; color: #888888; font-size: 14px; }
+.vv-tx__card { background: #F4F4F4; padding: 24px; border-radius: 0 0 12px 12px; }
+.vv-tx__card .vv-tx__text p { color: #121212; }
+.vv-tx__sign { margin: 20px 0 0; font: 600 15px/1.3 var(--font-body--family); color: #121212; }
+@media (max-width: 749px) {
+  .vv-tx { padding-left: 16px; padding-right: 16px; }
+  .vv-tx__title { font-size: 32px; }
+  .vv-tx__text p { font-size: 16px; }
+  .vv-tx__card { padding: 20px 16px; }
+  .vv-tx__card .vv-tx__text p { font-size: 18px; }
+}
+
+/* vv-texte « grande image en haut » (fiche ail, façon image_with_text d'Aurivita) */
+.vv-tx--pos-above { padding-top: 0; }
+.vv-tx__img--above { margin: 0 auto 36px; max-width: 1100px; border-radius: 0; }
+.vv-tx__img--above .vv-tx__ph { aspect-ratio: 16 / 9; }
+.vv-tx--pos-above .vv-tx__title, .vv-tx--pos-above .vv-tx__text { text-align: center; }
+.vv-tx--pos-above .vv-tx__title { color: var(--vv-accent); }
+.vv-tx__text h3 { font: 600 18px/1.3 var(--font-body--family); color: #121212; margin: 18px 0 6px; text-align: center; }
+@media (max-width: 749px) {
+  .vv-tx__img--above { margin: 0 -16px 28px; }
+  .vv-tx__img--above .vv-tx__ph { aspect-ratio: 4 / 3; }
+}
+
+/* encart garantie 120 jours (vv-garantie) */
+.vv-gt { padding: var(--vv-gt-pt) 16px var(--vv-gt-pb); font-family: var(--font-body--family); background: #fff; }
+.vv-gt__card { position: relative; max-width: 1240px; margin: 0 auto; border-radius: 12px; padding: 36px 40px; background: linear-gradient(180deg, #2A2A2A 0%, #151515 100%); color: #fff; box-sizing: border-box; }
+.vv-gt__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 34px; line-height: 1.1; margin: 0 0 10px; padding-right: 120px; color: #fff; }
+.vv-gt__lead { font-size: 18px; margin: 0 0 22px; color: rgba(255,255,255,.92); }
+.vv-gt__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.vv-gt__list li { display: flex; gap: 12px; font-size: 17px; line-height: 1.3; }
+.vv-gt__list svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.vv-gt__seal { position: absolute; top: -18px; right: 24px; width: 120px; transform: rotate(8deg); filter: drop-shadow(0 6px 12px rgba(0,0,0,.3)); }
+.vv-gt__seal svg { width: 100%; height: auto; display: block; }
+@media (max-width: 749px) {
+  .vv-gt__card { padding: 22px 18px; }
+  .vv-gt__title { font-size: 26px; padding-right: 76px; }
+  .vv-gt__lead { font-size: 16px; margin-bottom: 16px; }
+  .vv-gt__list li { font-size: 15px; }
+  .vv-gt__seal { width: 82px; top: -14px; right: 8px; }
+}
+
+/* cartes chiffres (vv-chiffres) : « À savoir avant d'attendre » */
+.vv-ch { padding: var(--vv-ch-pt) 16px var(--vv-ch-pb); font-family: var(--font-body--family); background: #fff; }
+.vv-ch__inner { max-width: 1408px; margin: 0 auto; }
+.vv-ch__eyebrow { font-size: 16px; text-transform: uppercase; color: rgba(18, 18, 18,.5); margin: 0 0 16px; }
+.vv-ch__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 1.05; letter-spacing: -.03em; color: #121212; margin: 0 0 40px; }
+.vv-ch__track { display: grid; gap: 16px; }
+.vv-ch__slide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.vv-ch__card { position: relative; min-height: 180px; border-radius: 8px; overflow: hidden; padding: 44px 24px 22px; box-sizing: border-box; color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
+  background: radial-gradient(120% 140% at 85% 30%, #292929 0%, #1F1F1F 45%, #0C0C0C 100%); }
+.vv-ch__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* voile sombre à gauche : le texte reste lisible sur le piment */
+.vv-ch__card:has(> img)::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(20,2,2,.72) 0%, rgba(20,2,2,.6) 60%, rgba(20,2,2,.25) 100%); }
+.vv-ch__card > *:not(img) { position: relative; z-index: 1; }
+.vv-ch__card .vv-ch__src { position: absolute; top: 16px; left: 24px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; opacity: .85; }
+.vv-ch__big { font-family: var(--font-heading--family); font-weight: 500; font-size: 40px; line-height: 1.05; margin: 0 0 8px; overflow-wrap: anywhere; }
+.vv-ch__txt { font-size: 16px; line-height: 1.3; margin: 0; opacity: .92; }
+.vv-ch__dots { display: none; }
+@media (max-width: 749px) {
+  .vv-ch__title { font-size: 32px; margin-bottom: 28px; }
+  .vv-ch__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; }
+  .vv-ch__track::-webkit-scrollbar { display: none; }
+  .vv-ch__slide { flex: 0 0 100%; grid-template-columns: 1fr; gap: 12px; scroll-snap-align: start; }
+  .vv-ch__card { min-height: 132px; padding: 34px 16px 16px; }
+  .vv-ch__card .vv-ch__src { left: 16px; top: 12px; font-size: 9px; }
+  .vv-ch__big { font-size: 32px; margin-bottom: 6px; }
+  .vv-ch__txt { font-size: 15px; }
+  .vv-ch__dots { display: flex; gap: 6px; margin-top: 18px; }
+  .vv-ch__dots span { width: 8px; height: 8px; border-radius: 8px; background: rgba(18, 18, 18,.2); transition: width .2s; }
+  .vv-ch__dots span.is-active { width: 36px; background: rgba(18, 18, 18,.55); }
+}
+
+/* ---------- page d'accueil (copie aurivita.co, mesures relevées le 13/12) ---------- */
+.vv-hero { background: radial-gradient(120% 90% at 70% 20%, #3B4A7A 0%, #1E2748 55%, #141A33 100%); color: #fff; font-family: var(--font-body--family); }
+.vv-hero__inner { max-width: 1408px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 70px 50px; }
+.vv-hero__proof { font-size: 16px; line-height: 1.3; margin: 0 0 18px; } .vv-hero__proof span { color: #F4B63A; letter-spacing: 2px; margin-right: 6px; }
+.vv-hero__badge { display: inline-block; background: #fff; color: #1E2748; font-weight: 800; letter-spacing: .14em; font-size: 14px; line-height: 1; padding: 9px 13px; border-radius: 6px; margin: 0 0 16px; }
+.vv-hero__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 46px; line-height: 48px; color: #fff; margin: 0 0 12px; }
+.vv-hero__sub { font-size: 20px; line-height: 24px; color: rgba(255,255,255,.82); margin: 0 0 24px; }
+.vv-hero__btn { display: flex; align-items: center; justify-content: center; background: var(--vv-cta); color: #fff; font-weight: 500; font-size: 22px; height: 70px; border-radius: 6px; text-decoration: none; max-width: 600px; }
+.vv-hero__media img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.vv-hero__ph { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; border: 1px dashed rgba(255,255,255,.35); border-radius: 8px; color: rgba(255,255,255,.7); font-size: 14px; text-align: center; padding: 20px; }
+.vv-pr, .vv-ca { font-family: var(--font-body--family); background: #fff; }
+.vv-pr__inner, .vv-ca__inner { max-width: 1408px; margin: 0 auto; padding: 80px 50px 40px; }
+.vv-pr__eyebrow, .vv-ca__eyebrow { font-size: 16px; line-height: 1.2; text-transform: uppercase; color: rgba(18, 18, 18,.5); margin: 0 0 12px; }
+.vv-pr__title, .vv-ca__title { font-family: var(--font-heading--family); font-weight: 500; font-size: 42px; line-height: 44px; color: #121212; margin: 0 0 12px; }
+.vv-pr__title span, .vv-ca__title span, .vv-tx__title span { color: var(--vv-accent); }
+.vv-pr__title span { display: block; }
+.vv-pr__sub, .vv-ca__sub { font-size: 20px; line-height: 24px; color: rgba(18, 18, 18,.8); margin: 0 0 32px; }
+.vv-ca__sub { color: #121212; }
+.vv-pr__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.vv-pr__card { background: #F6F6F6; border-radius: 8px; overflow: hidden; padding: 16px; box-sizing: border-box; }
+.vv-pr__img { display: block; aspect-ratio: 1 / 1; background: #E0E0E0; border-radius: 6px; overflow: hidden; }
+.vv-pr__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vv-pr__ph, .vv-ca__ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #888888; font-size: 14px; text-align: center; padding: 16px; box-sizing: border-box; }
+.vv-pr__body { padding: 14px 0 0; }
+.vv-pr__rating { font-size: 14px; line-height: 16px; color: #121212; margin: 0; } .vv-pr__rating span { color: #E0A030; letter-spacing: 1px; margin-right: 4px; }
+.vv-pr__name { font-family: var(--font-heading--family); font-size: 20px; font-weight: 500; line-height: 1.2; padding: 10px 0; margin: 0; } .vv-pr__name a { color: #121212; text-decoration: none; }
+.vv-pr__txt { font-size: 16px; line-height: 1.3; color: #121212; margin: 0; }
+.vv-pr__price { font-size: 18px; font-weight: 500; line-height: 20px; color: #121212; padding: 12px 0 18px; margin: 0; } .vv-pr__price s { font-weight: 400; opacity: .55; margin-left: 4px; }
+.vv-pr__btn, .vv-ca__btn, .vv-gt__btn { display: flex; align-items: center; justify-content: center; width: 100%; background: var(--vv-cta); color: #fff; border: 0; border-radius: 6px; height: 50px; font: 500 18px/22px var(--font-body--family); cursor: pointer; text-decoration: none; box-sizing: border-box; }
+.vv-ca__btn, .vv-gt__btn { height: 70px; font-size: 22px; }
+.vv-pr__btn { height: 60px; font-size: 22px; }
+.vv-ca__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 28px; }
+.vv-ca__card { position: relative; min-height: 240px; border-radius: 8px; overflow: hidden; background: #2E2E2E; display: flex; align-items: flex-end; }
+.vv-ca__card img, .vv-ca__card .vv-ca__ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vv-ca__card .vv-ca__ph { color: rgba(255,255,255,.75); align-items: flex-start; padding-top: 24px; }
+.vv-ca__cap { position: relative; padding: 16px; color: #fff; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0)); width: 100%; box-sizing: border-box; }
+.vv-ca__cap h3 { font-family: var(--font-heading--family); font-size: 22px; font-weight: 600; line-height: 1.2; margin: 0 0 6px; color: #fff; } .vv-ca__cap p { font-size: 16px; line-height: 1.25; margin: 0; }
+.vv-ca__btn { max-width: 600px; margin: 0 auto 12px; }
+.vv-ca__gt { max-width: 600px; margin: 0 auto; text-align: center; background: #F6F6F6; border-radius: 6px; padding: 8px 0; font-size: 14px; line-height: 16px; color: #121212; }
+.vv-fq__btn { margin: 24px 0 12px; max-width: none; }
+.vv-gt--centre .vv-gt__card { text-align: center; padding: 75px 32px 44px; max-width: 900px; border-radius: 8px; }
+.vv-gt--centre .vv-gt__seal { left: 50%; right: auto; top: -40px; transform: translateX(-50%); }
+.vv-gt--centre .vv-gt__title { padding-right: 0; font-size: 42px; line-height: 44px; font-weight: 500; }
+.vv-gt--centre .vv-gt__lead { font-size: 18px; line-height: 22px; }
+.vv-gt--centre .vv-gt__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.vv-gt--centre .vv-gt__list li { background: rgba(255,255,255,.12); border-radius: 6px; padding: 8px; font-size: 14px; line-height: 16px; align-items: center; gap: 6px; }
+.vv-gt--centre .vv-gt__list svg { width: 14px; height: 14px; margin: 0; }
+.vv-gt__btn { background: var(--vv-cta); max-width: 600px; margin: 0 auto; }
+.vv-gt--gauche .vv-gt__btn { margin: 22px 0 0; }
+.vv-re { font-family: var(--font-body--family); background: #fff; padding: 22px 16px 44px; }
+.vv-re__grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+.vv-re__tile { background: #F6F6F6; border-radius: 6px; padding: 22px 14px; text-align: center; }
+.vv-re__icon { display: inline-flex; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--vv-accent); align-items: center; justify-content: center; margin-bottom: 12px; }
+.vv-re__icon svg { width: 26px; height: 26px; }
+.vv-re__tile p { margin: 0; font-size: 15px; line-height: 18px; font-weight: 500; color: #121212; }
+/* accueil : sections réutilisées, réglées sur les mesures de l'accueil d'Aurivita */
+.vv-accueil .vv-bd__item { font-size: 15px; line-height: 18px; }
+.vv-accueil .vv-av__eyebrow { font-size: 15px; }
+.vv-accueil .vv-av__card { padding: 16px 20px; }
+.vv-accueil .vv-av__rating p { font-size: 14px; line-height: 16px; }
+.vv-accueil .vv-av__card-title { font-size: 18px; line-height: 22px; margin-bottom: 10px; }
+.vv-accueil .vv-av__review p { font-size: 16px; line-height: 20px; }
+.vv-accueil .vv-av__author { font-size: 16px; line-height: 20px; }
+.vv-accueil .vv-av__product-title { font-size: 15px; line-height: 18px; }
+.vv-accueil .vv-av__date { font-size: 13px; line-height: 16px; }
+.vv-accueil .vv-tx__eyebrow { font-size: 16px; line-height: 1.2; color: rgba(18, 18, 18,.5); }
+.vv-accueil .vv-tx__card { border-radius: 0 0 8px 8px; }
+.vv-accueil .vv-tx__img--top { border-radius: 8px 8px 0 0; }
+.vv-accueil .vv-tx__card .vv-tx__text p { line-height: 1.33; }
+.vv-accueil .vv-tx__sign { font-weight: 500; }
+.vv-accueil .vv-fq__eyebrow, .vv-accueil .vv-cp__eyebrow { color: rgba(18, 18, 18,.5); }
+.vv-accueil .vv-cp__eyebrow { color: rgba(255,255,255,.5); }
+.vv-accueil .vv-fq__image-wrap { border-radius: 10px; }
+[id$="__vv_produit_vedette"] h2 { font-size: 34px; font-weight: 500; line-height: 1.07; }
+[id$="__vv_produit_vedette"] .text-block p, [id$="__vv_produit_vedette"] p { font-size: 18px; line-height: 1.25; }
+[id$="__vv_produit_vedette"] button[type="submit"], [id$="__vv_produit_vedette"] .button--primary { border-radius: 6px; font-size: 18px; font-weight: 500; }
+.vv-accueil .vv-bd__item p { font-size: 15px; line-height: 18px; }
+[id$="__vv_produit_vedette"] .product-media-gallery__media, [id$="__vv_produit_vedette"] .product-zoom__image, [id$="__vv_produit_vedette"] .splide__slide { border-radius: 8px !important; }
+[id$="__vv_produit_vedette"] .text-block h2, [id$="__vv_produit_vedette"] .text-block.h3 h2 { font-size: 34px !important; line-height: 1.07 !important; font-weight: 500 !important; }
+.vv-accueil .vv-cp__subtitle, .vv-accueil .vv-tx--pos-none .vv-tx__text p { line-height: 1.25; }
+.vv-accueil .vv-av__title, .vv-accueil .vv-fq__title, .vv-accueil .vv-cp__title, .vv-accueil .vv-tx__title { font-size: 42px; line-height: 44px; }
+.vv-accueil .vv-tx--pos-top .vv-tx__card .vv-tx__text p { font-size: 22px; line-height: 28px; }
+/* fiche ail : tailles de la fiche ail d'Aurivita (titres 30 px non gras, texte 18/25) */
+[id$="__vv_ail_ingredient"] .vv-tx__title, [id$="__vv_ail_coeur"] .vv-tx__title { font-size: 30px; line-height: 36px; font-weight: 400; }
+[id$="__vv_ail_essayer"] .vv-tx__title { font-size: 37px; line-height: 45px; font-weight: 400; }
+[id*="__vv_ail_"] .vv-tx__text p { font-size: 18px; line-height: 25px; }
+@media (max-width: 749px) {
+  [id$="__vv_ail_ingredient"] .vv-tx__title, [id$="__vv_ail_coeur"] .vv-tx__title { font-size: 25px; line-height: 30px; }
+  [id$="__vv_ail_essayer"] .vv-tx__title { font-size: 28px; line-height: 34px; }
+  [id*="__vv_ail_"] .vv-tx__text p { font-size: 16px; line-height: 23px; }
+}
+/* accueil, ordinateur : espacements d'aurivita.co (les réglages de section gardent les valeurs mobiles) */
+@media (min-width: 750px) {
+  .vv-accueil [id$="__vv_ingredients"] > * { --vv-in-pt: 80px !important; --vv-in-pb: 80px !important; }
+  .vv-accueil [id$="__vv_avis"] > * { --vv-av-pt: 80px !important; --vv-av-pb: 80px !important; }
+  .vv-accueil [id$="__vv_formulation"] > * { --vv-tx-pt: 80px !important; --vv-tx-pb: 80px !important; }
+  .vv-accueil [id$="__vv_comparatif"] > * { --vv-cp-pt: 80px !important; --vv-cp-pb: 80px !important; }
+  .vv-accueil [id$="__vv_produit_titre"] > * { --vv-tx-pt: 80px !important; --vv-tx-pb: 20px !important; }
+  .vv-accueil [id$="__vv_faq"] > * { --vv-fq-pt: 40px !important; --vv-fq-pb: 40px !important; }
+  .vv-accueil [id$="__vv_garantie_accueil"] > * { --vv-gt-pt: 80px !important; --vv-gt-pb: 40px !important; }
+  .vv-accueil .vv-re { padding: 40px 50px 80px; }
+  [id$="__vv_produit_vedette"] .text-block h2, [id$="__vv_produit_vedette"] .text-block.h3 h2 { font-size: 38px !important; line-height: 40px !important; }
+  [id$="__vv_produit_vedette"] .text-block p, [id$="__vv_produit_vedette"] p { font-size: 20px; line-height: 24px; }
+}
+/* comparatif sans colonne de libellés (accueil) : deux cartes côte à côte */
+.vv-cp--nolabels .vv-cp__grid { grid-template-columns: 1fr; }
+.vv-cp--nolabels .vv-cp__labels { display: none !important; }
+.vv-cp--nolabels .vv-cp__cards { display: grid !important; grid-template-columns: 1fr 1fr; gap: 11px; overflow: visible; margin: 0; padding: 0; }
+.vv-cp--nolabels .vv-cp__card { flex: none; padding: 0; }
+.vv-cp--nolabels .vv-cp__mlabel { display: none !important; }
+@media (max-width: 749px) {
+  .vv-hero__inner { grid-template-columns: 1fr; padding: 40px 21px 0; gap: 24px; }
+  .vv-hero__proof { font-size: 12px; line-height: 16px; } .vv-hero__badge { font-size: 12px; }
+  .vv-hero__title { font-size: 22px; line-height: 24px; margin-bottom: 10px; } .vv-hero__sub { font-size: 13px; line-height: 18px; margin-bottom: 18px; }
+  .vv-hero__btn { font-size: 15px; height: 39px; border-radius: 8px; }
+  .vv-hero__media { margin: 0 -21px; } .vv-hero__media img, .vv-hero__ph { border-radius: 0; }
+  .vv-pr__inner, .vv-ca__inner { padding: 44px 16px 22px; }
+  .vv-pr__eyebrow, .vv-ca__eyebrow { font-size: 12px; line-height: 14px; }
+  .vv-pr__title, .vv-ca__title { font-size: 32px; line-height: 34px; } .vv-pr__sub, .vv-ca__sub { font-size: 16px; line-height: 20px; margin-bottom: 24px; }
+  .vv-pr__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
+  .vv-pr__track::-webkit-scrollbar { display: none; }
+  .vv-pr__card { flex: 0 0 325px; scroll-snap-align: start; }
+  .vv-pr__name { font-size: 18px; line-height: 22px; } .vv-pr__txt { font-size: 14px; line-height: 18px; } .vv-pr__price { font-size: 16px; }
+  .vv-ca__grid { grid-template-columns: 1fr; gap: 12px; }
+  .vv-ca__btn, .vv-gt__btn { height: 60px; font-size: 18px; } .vv-pr__btn { height: 50px; font-size: 18px; }
+  .vv-ca__card { min-height: 190px; } .vv-ca__cap h3 { font-size: 20px; line-height: 24px; } .vv-ca__cap p { font-size: 16px; line-height: 20px; }
+  .vv-gt--centre .vv-gt__card { padding: 75px 16px 44px; }
+  .vv-gt--centre .vv-gt__title { font-size: 32px; line-height: 34px; } .vv-gt--centre .vv-gt__lead { font-size: 14px; line-height: 18px; }
+  .vv-gt--centre .vv-gt__seal { width: 96px; top: -30px; }
+  .vv-re__grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+  .vv-accueil .vv-av__title { font-size: 32px; line-height: 34px; } .vv-accueil .vv-av__subtitle, .vv-accueil .vv-av__head p:not(.vv-av__eyebrow) { font-size: 16px; line-height: 20px; color: #fff; }
+  .vv-accueil .vv-tx__eyebrow { font-size: 12px; line-height: 14px; }
+  .vv-accueil .vv-fq__eyebrow, .vv-accueil .vv-cp__eyebrow { font-size: 12px; line-height: 14px; }
+  .vv-accueil .vv-fq__title, .vv-accueil .vv-cp__title, .vv-accueil .vv-tx__title { font-size: 32px; line-height: 34px; }
+  .vv-accueil .vv-fq__question { font-size: 16px; line-height: 20px; }
+  .vv-accueil .vv-fq__layout { display: flex; flex-direction: column-reverse; }
+  .vv-accueil .vv-fq__media, .vv-accueil .vv-fq__content { width: 100%; } /* sinon la photo tombe à 0 de large */
+  .vv-accueil .vv-fq { padding-left: 16px; padding-right: 16px; }
+  .vv-accueil .vv-tx--pos-top .vv-tx__card .vv-tx__text p { font-size: 18px; line-height: 24px; }
+  [id$="__vv_produit_vedette"] h2 { font-size: 28px; line-height: 30px; }
+  [id$="__vv_produit_vedette"] .text-block h2, [id$="__vv_produit_vedette"] .text-block.h3 h2 { font-size: 28px !important; line-height: 30px !important; }
+  [id$="__vv_produit_vedette"] .text-block p, [id$="__vv_produit_vedette"] p { font-size: 16px; line-height: 20px; }
+  .vv-cp--nolabels .vv-cp__card { padding: 22px 0 12px; }
+  .vv-cp--nolabels .vv-cp__head { padding: 0 10px 8px; min-height: 54px; box-sizing: border-box; }
+  .vv-cp--nolabels .vv-cp__row { height: auto; min-height: 64px; padding: 14px 10px; font-size: 14px; line-height: 18px; gap: 8px; align-items: center; box-sizing: border-box; }
+  .vv-cp--nolabels .vv-cp__icon { flex: 0 0 18px; }
+}
+
+/* ---------- pied de page (copie du custom_footer d'aurivita.co, mesures du 13/12) ---------- */
+.vv-ft { background: radial-gradient(90% 120% at 15% 0%, #202020 0%, #151515 45%, #0D0D0D 100%); background-color: #131313; background-size: cover; background-position: center; color: #fff; padding: 80px 0; font-family: var(--font-body--family); }
+.vv-ft a { color: #fff; text-decoration: none; }
+.vv-ft__container { max-width: 1480px; margin: 0 auto; padding: 0 54px; box-sizing: border-box; }
+.vv-ft__top { display: grid; grid-template-columns: 340px 448px 347px; justify-content: space-between; gap: 26px; }
+.vv-ft__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 272px; }
+.vv-ft__logo-img { display: block; width: 218px; height: auto; }
+.vv-ft__logo-img--blanc { filter: brightness(0) invert(1); }
+.vv-ft__logo-txt { font-family: var(--font-heading--family); font-size: 32px; font-weight: 500; }
+.vv-ft__info p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: #fff; } .vv-ft__info strong { font-weight: 600; }
+.vv-ft__social { list-style: none; display: flex; align-items: center; gap: 16px; margin: 4px 0 0; padding: 0; }
+.vv-ft__social svg { width: 21px; height: 21px; display: block; }
+.vv-ft__menus { display: grid; grid-template-columns: 172px 1fr; gap: 76px; }
+.vv-ft__col { display: flex; flex-direction: column; gap: 20px; }
+.vv-ft__title { font-family: var(--font-heading--family); font-size: 26px; line-height: 28px; font-weight: 500; color: #fff; margin: 0; }
+.vv-ft__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.vv-ft__list a { font-size: 14px; line-height: 20px; }
+.vv-ft__list a:hover, .vv-ft__info a:hover { text-decoration: underline; }
+.vv-ft__legal { max-width: 278px; justify-self: end; }
+.vv-ft__legal p { font-size: 12px; line-height: 17px; color: #ADB9B1; margin: 0 0 14px; } .vv-ft__legal p:last-child { margin: 0; }
+.vv-ft__divider { border: 0; border-top: 1px solid #2C2C2C; margin: 40px 0; }
+.vv-ft__bottom { display: flex; justify-content: space-between; align-items: center; gap: 50px; }
+.vv-ft--image { position: relative; background-size: cover; background-repeat: no-repeat; }
+.vv-ft--image::before { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--vv-ft-voile, 0); pointer-events: none; }
+.vv-ft--image > * { position: relative; }
+.vv-ft__selectors { display: flex; gap: 30px; }
+.vv-ft__selector { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.vv-ft__sel-label { font-size: 16px; line-height: 20px; color: #fff; }
+.vv-ft__select { position: relative; }
+.vv-ft__select select, .vv-ft__select--fixe span { appearance: none; -webkit-appearance: none; display: block; min-width: 208px; height: 38px; box-sizing: border-box; background: #1C1C1C; color: #fff; border: 1px solid #5E5E5E; border-radius: 6px; padding: 0 36px 0 12px; font: 400 16px/36px var(--font-body--family); }
+.vv-ft__select::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-right: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.vv-ft__select--fixe::after { display: none; } .vv-ft__select--fixe span { padding-right: 12px; }
+.vv-ft__right { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 26px; width: 100%; }
+.vv-ft__copy { font-size: 14px; line-height: 20px; color: #fff; margin: 0; }
+.vv-ft__pay { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; } .vv-ft__pay li { display: flex; }
+.vv-ft__pay-icon { width: 38px; height: 24px; }
+@media (max-width: 1199px) { .vv-ft__top { grid-template-columns: 1fr 1fr; } .vv-ft__legal { grid-column: 1 / -1; justify-self: start; max-width: 720px; } }
+@media (max-width: 749px) {
+  .vv-ft { padding: 44px 0; }
+  .vv-ft__container { padding: 0 16px; }
+  .vv-ft__top { grid-template-columns: 1fr; gap: 30px; }
+  .vv-ft__brand { gap: 18px; max-width: none; }
+  .vv-ft__logo-img { width: 200px; }
+  .vv-ft__info p { font-size: 14px; line-height: 20px; }
+  .vv-ft__social svg { width: 26px; height: 26px; }
+  .vv-ft__menus { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .vv-ft__title { font-size: 22px; line-height: 24px; }
+  .vv-ft__list { gap: 16px; } .vv-ft__list a { font-size: 14px; line-height: 20px; }
+  .vv-ft__legal { justify-self: stretch; max-width: none; } .vv-ft__legal p { font-size: 11px; line-height: 15px; margin-bottom: 12px; }
+  .vv-ft__divider { margin: 30px 0; }
+  .vv-ft__bottom { flex-direction: column; gap: 26px; }
+  .vv-ft__selectors { gap: 20px; }
+  .vv-ft__sel-label { font-size: 14px; line-height: 18px; }
+  .vv-ft__select select, .vv-ft__select--fixe span { min-width: 0; height: 48px; font-size: 13px; line-height: 46px; }
+  .vv-ft__right { flex-direction: column; align-items: flex-start; }
+  .vv-ft__copy { font-size: 14px; line-height: 18px; }
+  .vv-ft__pay { justify-content: flex-start; }
+}
+
+/* ---------- fiche ail : page ail (structure Aurivita, couleurs Vievita) / olive d'aurivita.co/products/garlic (générée depuis les couleurs Cayenne) ---------- */
+.vv-ail .vv-av { background: linear-gradient(#131313 0%, #303030 100%); }
+.vv-ail .vv-av__desc { color: #C3C3C3; }
+.vv-ail .vv-av__card { background: #F6F6F6; }
+.vv-ail .vv-av__rating p { color: #121212; }
+.vv-ail .vv-av__card-title { color: #121212; }
+.vv-ail .vv-av__review, .vv-ail .vv-av__review p { color: #121212; }
+.vv-ail .vv-av__author { color: var(--vv-accent); }
+.vv-ail .vv-av__product-title { color: #121212; }
+.vv-ail .vv-av__date { color: #707070; }
+.vv-ail .vv-av__arrow { background: #D4D4D4; color: var(--vv-accent); }
+.vv-ail .vv-av__dots span.is-active { background: #F2F2F2; }
+.vv-ail .vv-pb__eyebrow { color: #707070; }
+.vv-ail .vv-pb__title { color: #121212; }
+.vv-ail .vv-pb__desc, .vv-ail .vv-pb__desc p { color: #2D2D2D; }
+.vv-ail .vv-pb__tab { background: #F6F6F6; color: #121212; }
+.vv-ail .vv-pb__tab:hover { background: #F2F2F2; }
+.vv-ail .vv-pb__tab.is-active { background: #121212; }
+.vv-ail .vv-pb__placeholder { color: #707070; }
+.vv-ail .vv-pb__panel { background: #F6F6F6; }
+.vv-ail .vv-pb__num { background: var(--vv-accent); }
+.vv-ail .vv-pb__head h3 { color: var(--vv-accent); }
+.vv-ail .vv-pb__text, .vv-ail .vv-pb__text p { color: #121212; }
+.vv-ail .vv-pb__source { color: #121212; }
+.vv-ail .vv-so__media { background: #F6F6F6; }
+.vv-ail .vv-so__placeholder { color: #707070; }
+.vv-ail .vv-so__eyebrow { color: #707070; }
+.vv-ail .vv-so__title { color: #121212; }
+.vv-ail .vv-so__desc p { color: #2D2D2D; }
+.vv-ail .vv-so__item { background: #F6F6F6; }
+.vv-ail .vv-so__icon { color: var(--vv-accent); }
+.vv-ail .vv-so__item-text { color: #121212; }
+.vv-ail .vv-et__eyebrow { color: #707070; }
+.vv-ail .vv-et__title { color: #121212; }
+.vv-ail .vv-et__desc { color: #2D2D2D; }
+.vv-ail .vv-et__placeholder { color: #707070; }
+.vv-ail .vv-et__content { background: #F6F6F6; }
+.vv-ail .vv-et__step { color: var(--vv-accent); }
+.vv-ail .vv-et__card-title { color: #121212; }
+.vv-ail .vv-et__card-text p { color: #2D2D2D; }
+.vv-ail .vv-et__footer p { color: #2D2D2D; }
+.vv-ail .vv-cp { background: linear-gradient(#131313 0%, #303030 100%); }
+.vv-ail .vv-cp__card--brand { background: #F6F6F6; color: #121212; }
+.vv-ail .vv-cp__card--other { background: #2A2A2A; }
+.vv-ail .vv-cp__row { border-bottom: 1px solid rgba(74,59,11,.1); }
+.vv-ail .vv-cp__icon--check { color: var(--vv-accent); }
+.vv-ail .vv-cp__icon--x { color: #121212; }
+.vv-ail .vv-bd { background: #F6F6F6; }
+.vv-ail .vv-bd__icon { color: var(--vv-accent); }
+.vv-ail .vv-bd__item p { color: #121212; }
+/* titres or et éléments mesurés sur leur fiche */
+.vv-ail .vv-pb__title, .vv-ail .vv-so__title { color: #121212; }
+.vv-ail .vv-et__title { color: #121212; }
+.vv-ail .vv-pb__tab.is-active { background: var(--vv-accent); color: #fff; border-color: var(--vv-accent); }
+.vv-ail .vv-pb__tab:not(.is-active) { background: #F2F2F2; color: #121212; border-color: #F2F2F2; }
+.vv-ail .vv-pb__num { background: #292929; color: #fff; }
+.vv-ail .vv-pb__head h3 { color: var(--vv-accent); }
+.vv-ail .vv-av, .vv-ail .vv-cp { background: linear-gradient(#131313 0%, #303030 100%); }
+.vv-ail .vv-cp__card--brand, .vv-ail .vv-av__card { background: #F6F6F6; }
+.vv-ail .vv-et__step { color: var(--vv-accent); border-color: #D4D4D4; background: #fff; }
+.vv-ail .vv-bd { background: #F6F6F6; } .vv-ail .vv-bd__item, .vv-ail .vv-bd__item p { color: #121212; } .vv-ail .vv-bd__icon { color: #292929; }
+/* bloc d'achat de la fiche ail (mesures aurivita.co/products/garlic) */
+.vv-ail [id$="__main"] h1 { color: #121212; }
+.vv-ail .vv-sub--titre, .vv-ail .vv-sub--titre p { font-size: 16px; font-weight: 700; line-height: 20px; color: #121212; }
+.vv-desc, .vv-desc p { font-size: 16px; line-height: 21px; color: #121212; }
+.vv-ail .vv-rating { background: #F6F6F6; border-radius: 4px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
+.vv-ail .vv-checks { background: #F6F6F6 !important; border-radius: 8px; }
+.vv-ail .vv-checks svg { color: #292929; }
+.vv-ail .vv-checks p { font-size: 15px; line-height: 18px; }
+@media (max-width: 749px) { .vv-ail .vv-so__media { display: none; } }
+.vv-ail .vv-guarantee-line { background: #F6F6F6; }
+.vv-ail .vv-guarantee { background: linear-gradient(0deg, #131313 0%, var(--vv-accent) 100%) !important; }
+@media (max-width: 749px) { .vv-ail [id$="__main"] h1 { font-size: 28px; line-height: 30px; } }
+/* fiches produit, mobile : titre, sous-titre, texte et note AVANT la photo, comme aurivita.co */
+@media (max-width: 749px) {
+  .product-section__content { flex-direction: column; }
+  .product-section__content > :not(.product-section__medias) { display: contents; }
+  .product-section__content > :not(.product-section__medias) > * { order: 3; }
+  .product-section__content > :not(.product-section__medias) > :nth-child(-n+3) { order: 1; }
+  .vv-ail .product-section__content > :not(.product-section__medias) > :nth-child(4) { order: 1; }
+  .product-section__content > .product-section__medias { order: 2; }
+}
+@media (min-width: 990px) { .vv-ail .vv-et__cards { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+/* fin page ail (structure Aurivita, couleurs Vievita) */
+/* barre d'achat collante : même bouton rouge que la page */
+.sticky-add-to-cart .vv-atc .button--primary { background: var(--vv-cta); border-color: var(--vv-cta); color: #fff; }
+/* barre collante façon aurivita.co : fond rose, photo + note + nom à gauche (ordinateur), bouton seul (téléphone) */
+.vv-sticky-meta { display: none; }
+.sticky-add-to-cart[data-active='true'] .sticky-add-to-cart__content:has(.vv-sticky-meta),
+.sticky-add-to-cart[data-closing='true'] .sticky-add-to-cart__content:has(.vv-sticky-meta) {
+  background: #F6F6F6; border-top: 0; box-shadow: 0 -6px 18px rgba(18, 18, 18, .08); padding: 11px 16px; }
+.sticky-add-to-cart[data-active='true'] .vv-atc .button,
+.sticky-add-to-cart[data-closing='true'] .vv-atc .button { min-height: 50px; border-radius: 6px; background: var(--vv-cta); border-color: var(--vv-cta); box-shadow: 0 2px 2px rgba(37, 37, 37, .3); font-size: 18px; font-weight: 500; }
+@media (min-width: 990px) {
+  .sticky-add-to-cart[data-active='true'] .sticky-add-to-cart__content:has(.vv-sticky-meta),
+  .sticky-add-to-cart[data-closing='true'] .sticky-add-to-cart__content:has(.vv-sticky-meta) {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px max(20px, calc((100% - 1440px) / 2)); }
+  .sticky-add-to-cart[data-active='true'] .vv-sticky-meta,
+  .sticky-add-to-cart[data-closing='true'] .vv-sticky-meta { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  body .sticky-add-to-cart[data-active='true'] .sticky-add-to-cart__content .vv-atc,
+  body .sticky-add-to-cart[data-closing='true'] .sticky-add-to-cart__content .vv-atc { width: 340px; flex: 0 0 340px; margin: 0 0 0 auto; }
+  .sticky-add-to-cart[data-active='true'] .vv-atc .button,
+  .sticky-add-to-cart[data-closing='true'] .vv-atc .button { min-height: 60px; }
+}
+.vv-sticky-meta__image { flex: 0 0 80px; width: 80px; height: 80px; background: #fff; border-radius: 4px; overflow: hidden; display: flex; }
+.vv-sticky-meta__image img { width: 100%; height: 100%; object-fit: cover; }
+.vv-sticky-meta__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vv-sticky-meta__reviews { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #121212; line-height: 16px; }
+.vv-sticky-meta__shield { flex: none; width: 20px; height: 20px; color: var(--vv-accent); }
+.vv-sticky-meta__stars { color: #D27E0B; font-size: 14px; letter-spacing: 1px; }
+.vv-sticky-meta__title { font-family: var(--font-heading--family); font-size: 20px; font-weight: 500; color: #121212; line-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* un seul produit dans « Nos produits » : carte centrée sur ordinateur */
+@media (min-width: 750px) { .vv-pr__track:has(> .vv-pr__card:only-child) { grid-template-columns: minmax(0, 573px); justify-content: center; } }
+
+
+/* ---------- Pages produit Cayenne : accent rouge piment (body.vv-cayenne, posé dans theme.liquid) */
+body.vv-cayenne { --vv-accent: #B3261E; }
+body.vv-cayenne .vv-av, body.vv-cayenne .vv-cp { background: linear-gradient(180deg, #4A0E0A 0%, #8A1C14 100%); }
+body.vv-cayenne .vv-ca { background: #4A0E0A; }
+body.vv-cayenne .vv-guarantee { background: linear-gradient(180deg, #9C2118 0%, #7A1911 55%, #4A0E0A 100%); }
+body.vv-cayenne .vv-gt__card { background: linear-gradient(180deg, #8A1C14 0%, #4A0E0A 100%); }
+
+/* Calendrier « À quoi s'attendre » : textes clairs (les règles .vv-ca de la section cartes les écrasaient) */
+.vv-ca .vv-ca__layout .vv-ca__eyebrow { color: rgba(255,255,255,.6); }
+.vv-ca .vv-ca__layout .vv-ca__title { color: #fff; }
+body.vv-cayenne .vv-ca__tab { background: #6B1610; color: rgba(255,255,255,.8); }
+body.vv-cayenne .vv-ca__tab.is-active { background: #B3261E; color: #fff; }
+body.vv-cayenne .vv-ca__right { background: #6B1610; }
+body.vv-cayenne .vv-ca__line { stroke: #F2B8B0; }
+body.vv-cayenne .vv-ca__dot { fill: #F2B8B0; stroke: #fff; }
+
+/* Boutons d'achat verts (essai demandé par Murat le 13/12) */
+.vv-pr__btn:hover, .vv-ca__btn:hover, .vv-gt__btn:hover { background: var(--vv-cta-hover); }
+.vv-hero__btn:hover { background: var(--vv-cta-hover); }
+
+/* ---------- Maquette « fake bundle » (visuel seulement, pas lié au panier) */
+.vv-bundle { margin: 6px 0 16px; display: flex; flex-direction: column; gap: 12px; }
+.vv-bundle__label { font: 600 20px/1.2 var(--font-heading--family); margin: 0; color: #121212; }
+.vv-bundle__card { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 16px 18px; background: #fff; border: 1.5px solid #DADADA; border-radius: 8px; cursor: pointer; font-family: var(--font-body--family); color: #121212; transition: border-color .2s, background .2s; }
+.vv-bundle__card.is-active { border-color: var(--vv-accent); background: color-mix(in srgb, var(--vv-accent) 7%, #fff); }
+.vv-bundle__txt { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.vv-bundle__txt strong { font-size: 17px; font-weight: 600; }
+.vv-bundle__txt small { font-size: 14px; color: var(--vv-accent); }
+.vv-bundle__badge { font-style: normal; font-size: 12px; font-weight: 600; color: #fff; background: #C8862F; padding: 4px 10px; border-radius: 4px; margin-top: 4px; white-space: nowrap; }
+.vv-bundle__badge--best { background: var(--vv-accent); }
+.vv-bundle__imgs { position: relative; display: flex; justify-content: center; height: 70px; }
+.vv-bundle__imgs img { height: 70px; width: 70px; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.vv-bundle__imgs img + img { margin-left: -46px; }
+.vv-bundle__imgs--3 img:nth-child(2), .vv-bundle__imgs--5 img:nth-child(3) { transform: scale(1.12); z-index: 2; position: relative; }
+.vv-bundle__prix { display: flex; flex-direction: column; align-items: flex-end; min-width: 76px; }
+.vv-bundle__prix strong { font-size: 18px; font-weight: 700; }
+.vv-bundle__prix s { font-size: 14px; color: #8A8A8A; }
+@media (max-width: 749px) { .vv-bundle__card { padding: 12px; gap: 8px; } .vv-bundle__txt strong { font-size: 15px; } .vv-bundle__imgs img { height: 52px; width: 52px; } .vv-bundle__imgs img + img { margin-left: -38px; } .vv-bundle__imgs { height: 56px; } }
+
+/* ---------- Footer + barre d'annonce en vert Vievita (essai demandé par Murat le 13/12 ; avant : gris #F9F9F9, et noir à l'origine) */
+.vv-ft { background: #1F4A2E !important; color: #fff; }
+.vv-ft__legal p { color: rgba(255,255,255,.65); }
+.vv-ft__divider { border-top-color: rgba(255,255,255,.18); }
+.vv-ft__select select, .vv-ft__select--fixe span { background: rgba(255,255,255,.08); }
+.announcement-bar { background: #1F4A2E !important; color: #fff; }
+
+/* Comparatif : points de navigation, visibles seulement sur mobile (là où les cartes défilent) */
+.vv-cp__dots { display: none; }
+@media (max-width: 749px) {
+  .vv-cp__dots { display: flex; justify-content: center; gap: 6px; padding-top: 22px; }
+  .vv-cp__dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.45); cursor: pointer; transition: width .25s, background .25s; }
+  .vv-cp__dots span.is-active { width: 36px; background: #fff; }
+}
+
+/* Mobile : carte + points des ingrédients tiennent à l'écran au-dessus de la barre d'achat collante (retour Murat 13/12) */
+@media (max-width: 749px) {
+  .vv-in__card { min-height: clamp(380px, calc(100svh - 330px), 500px); }
+  .vv-in__track { padding-top: 18px; }
+  .vv-in__nav { margin-top: 16px; }
+  .vv-in__body p { font-size: 14px; line-height: 1.45; }
+  body:has(.sticky-add-to-cart[data-active='true']) { padding-bottom: 84px; }
+}
+
+/* ---------- Tour mobile du 13/12 (comparaison avec Aurivita) */
+@media (max-width: 749px) {
+  /* Garantie : seuls le titre et l'accroche laissent la place au sceau, le texte prend toute la largeur */
+  .vv-guarantee { padding-right: 18px; }
+  .vv-guarantee p.vv-guarantee__title, .vv-guarantee p.vv-guarantee__lead { padding-right: 92px; }
+  /* Ingrédients : même marge gauche que les autres sections */
+  .vv-in__head, .vv-in__stage { padding: 0 20px; }
+}
+@media (max-width: 749px) {
+  /* Comparatif de l'accueil (2 cartes côte à côte) : lignes assez hautes pour 4 lignes de texte, pas de points (rien ne défile) */
+  .vv-cp--nolabels .vv-cp__rows { grid-auto-rows: 68px; padding: 0 10px 10px; }
+  .vv-cp--nolabels .vv-cp__row { height: 68px; font-size: 12.5px; line-height: 1.2; }
+  .vv-cp--nolabels .vv-cp__head { padding-left: 10px; padding-right: 10px; }
+  .vv-cp--nolabels + .vv-cp__dots, .vv-cp--nolabels .vv-cp__dots { display: none !important; }
+  /* Packs : image à gauche, badge posé sur le bord en haut à droite (comme Aurivita en mobile) */
+  .vv-bundle__card { position: relative; grid-template-columns: auto 1fr auto; padding: 14px 12px; }
+  .vv-bundle__imgs { order: -1; width: 92px; justify-content: flex-start; }
+  .vv-bundle__badge { position: absolute; top: -11px; right: 12px; margin: 0; padding: 3px 10px; }
+  .vv-bundle__card + .vv-bundle__card { margin-top: 4px; }
+}
+/* Avis : flèche vers le produit, comme Aurivita */
+.vv-av__product { position: relative; }
+.vv-av__go { margin-left: auto; width: 30px; height: 30px; flex: none; border-radius: 999px; background: var(--vv-accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.vv-av__go svg { width: 16px; height: 16px; }
+@media (max-width: 749px) {
+  .vv-bundle__imgs { width: 98px; height: 56px; }
+  .vv-bundle__imgs img { width: 50px; height: 50px; }
+  .vv-bundle__imgs img + img { margin-left: -38px; }
+}
+@media (max-width: 749px) { .vv-bundle__txt small { font-size: 13px; white-space: nowrap; } }
+
+/* ---------- Accueil : avis et garantie en dégradé vert Vievita (demande Murat 13/12) */
+body.vv-accueil .vv-av { background: linear-gradient(180deg, #16361F 0%, #2C6340 100%) !important; }
+body.vv-accueil .vv-gt__card { background: linear-gradient(180deg, #2C6340 0%, #16361F 100%) !important; }
+
+/* ---------- 14/12 : TOUT EN ROUGE (un seul produit, comme Vitalia). body.vv-cayenne est posé sur toutes les pages. */
+:root { --vv-accent: #B3261E; --vv-cta: #B3261E; --vv-cta-hover: #8E1D17; }
+body.vv-accueil .vv-av { background: linear-gradient(180deg, #4A0E0A 0%, #8A1C14 100%) !important; }
+body.vv-accueil .vv-gt__card { background: linear-gradient(180deg, #8A1C14 0%, #4A0E0A 100%) !important; }
+.vv-ft { background: #3A0B08 !important; }
+.announcement-bar { background: #A42B2D !important; color: #fff; }
+.vv-hero { background: radial-gradient(120% 90% at 70% 20%, #B3261E 0%, #6B1610 55%, #380000 100%) !important; }
+/* boutons posés sur un fond rouge foncé : rouge vif, comme Vitalia (#F24349) */
+.vv-hero__btn, .vv-gt__btn, .vv-ca__btn { background: #E8372F !important; }
+.vv-hero__btn:hover, .vv-gt__btn:hover, .vv-ca__btn:hover { background: #C8291F !important; }
+
+/* 14/12 : point rouge pulsant sur les photos « Le problème » (idée Murat) ; photo en carré pour que le point reste au bon endroit */
+.vv-pb__media:has(img) { min-height: 0; aspect-ratio: 1 / 1; } /* carré (Murat 14/12) */
+.vv-pb__dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #E8372F; box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 0 18px 4px rgba(232,55,47,.7); z-index: 2; pointer-events: none; }
+.vv-pb__dot::before, .vv-pb__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(232,55,47,.55); animation: vv-pulse 1.8s ease-out infinite; }
+.vv-pb__dot::after { animation-delay: .9s; }
+@keyframes vv-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vv-pb__dot::before, .vv-pb__dot::after { animation: none; } }
+/* 14/12 : toutes les cartes « Le problème » à la même taille, quel que soit le texte (avant : la carte s'élargissait avec le texte -> photos de tailles différentes) */
+.vv-pb__layout { grid-template-columns: minmax(0, 557fr) minmax(0, 616fr); }
+.vv-pb__slides { min-width: 0; width: 100%; }
+.vv-pb__card.is-active { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; }
+@media (max-width: 989px) { .vv-pb__layout { grid-template-columns: minmax(0, 1fr); } .vv-pb__card.is-active { grid-template-columns: minmax(0, 1fr); } }
+.vv-pb__card:has(.vv-pb__media img) { min-height: 0; }
+.vv-pb__media:has(img) { align-self: stretch; } /* photo carrée, étirée de quelques px si le texte est un peu plus haut : plus de bande grise */
+.vv-so__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } /* 14/12 animation TRPV1 */
+
+/* ---------- Composition : image centrale + onglets d'ingrédients (section vv-composition) */
+.vv-co { background:#fff; padding: var(--vv-co-pt) 20px var(--vv-co-pb); font-family: var(--font-body--family); }
+.vv-co__inner { max-width: 1100px; margin: 0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.vv-co__eyebrow { font-size:16px; text-transform:uppercase; color:#85968B; margin:0 0 12px; }
+.vv-co__title { font-family: var(--font-heading--family); font-weight:600; font-size:46px; line-height:1.05; color:#121212; margin:0; }
+.vv-co__art { width: min(420px, 80vw); aspect-ratio:1/1; margin:28px 0 8px; position:relative; }
+.vv-co__art img { width:100%; height:100%; object-fit:contain; display:block; }
+.vv-co__placeholder { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#F6F6F6; border-radius:50%; color:#85968B; }
+.vv-co__hint { display:inline-flex; align-items:center; gap:8px; color: var(--vv-accent); font-size:20px; margin:8px 0 24px; }
+.vv-co__panels { width:100%; }
+.vv-co__panel { border:1px solid var(--vv-accent); background:#FDF7F6; border-radius:6px; padding:20px 28px; }
+.vv-co__panel[hidden] { display:none; }
+.vv-co__panel-name { font-weight:600; font-size:20px; color: var(--vv-accent); margin:0 0 6px; }
+.vv-co__panel-text p { font-size:18px; line-height:1.45; color:#2D2D2D; margin:0; }
+.vv-co__tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:28px; max-width:1000px; }
+.vv-co__tab { position:relative; overflow:hidden; width:220px; height:58px; border:0; border-radius:6px; cursor:pointer; padding:0 10px;
+  background: color-mix(in srgb, var(--tint) 14%, #fff); color:#2D2D2D; font: 500 19px/1.1 var(--font-body--family); transition: background .2s, color .2s, transform .2s; }
+.vv-co__tab-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.18; transition: opacity .2s; }
+.vv-co__tab-label { position:relative; z-index:1; }
+.vv-co__tab:hover { transform: translateY(-1px); }
+.vv-co__tab.is-active { background: var(--tint); color:#fff; font-weight:600; }
+.vv-co__tab.is-active .vv-co__tab-bg { opacity:.55; }
+.vv-co__tab.is-active .vv-co__tab-label { text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+@media (max-width: 749px) {
+  .vv-co__title { font-size:34px; }
+  .vv-co__hint { font-size:17px; margin-bottom:18px; }
+  .vv-co__panel { padding:16px 18px; text-align:left; }
+  .vv-co__panel-text p { font-size:16px; }
+  .vv-co__tabs { gap:8px; margin:0 0 14px; display:grid; grid-template-columns:1fr 1fr; width:100%; order:4; }
+  .vv-co__panels { order:5; }
+  .vv-co__hint { order:3; }
+  .vv-co__tab { width:100%; height:46px; font-size:16px; }
+}
+
+/* ---------- Calendrier : photos par semaine (remplacent le graphique quand elles sont mises) */
+.vv-ca__photos { position: relative; aspect-ratio: 1 / 1; background: #252525; }
+.vv-ca__photo { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .4s ease; }
+.vv-ca__photo.is-active { opacity: 1; }
+.vv-ca__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vv-ca__photo-tag { position: absolute; left: 0; bottom: 0; background: rgba(255,255,255,.88); color: var(--vv-accent); padding: 8px 14px 10px; border-top-right-radius: 6px; font: 500 22px/1.1 var(--font-body--family); display: flex; flex-direction: column; text-align: left; }
+.vv-ca__photo-tag small { font-size: 12px; color: var(--vv-accent); opacity: .8; }
+@media (max-width: 749px) { .vv-ca__photo-tag { font-size: 18px; padding: 6px 10px 8px; } }
+
+/* Accueil : bandeau avec image pleine largeur (16/12) */
+.vv-hero.vv-hero--large { position: relative; overflow: hidden; background: #0B1745 !important; }
+.vv-hero--large .vv-hero__bg { display: block; }
+.vv-hero--large .vv-hero__bg img { display: block; width: 100%; }
+@media (min-width: 990px) {
+  .vv-hero--large .vv-hero__bg { position: absolute; inset: 0; }
+  .vv-hero--large .vv-hero__bg img { height: 100%; object-fit: cover; object-position: right center; }
+  .vv-hero--large .vv-hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,15,48,.74) 0%, rgba(8,15,48,.48) 38%, rgba(8,15,48,0) 56%); }
+  .vv-hero--large .vv-hero__inner { position: relative; z-index: 1; min-height: 520px; }
+}
+@media (max-width: 989px) {
+  .vv-hero.vv-hero--large { display: flex; flex-direction: column; }
+  .vv-hero--large .vv-hero__inner { order: 1; width: 100%; grid-template-columns: 1fr; padding-bottom: 0; }
+  .vv-hero--large .vv-hero__bg { order: 2; margin-top: 16px; }
+  .vv-hero--large .vv-hero__bg img { height: auto; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+}
+
+/* Listes dans les blocs de texte (page Vitalité : « Entre hommes ») */
+.vv-tx__text ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; }
+.vv-tx__text li { position: relative; padding-left: 26px; font-size: 18px; line-height: 1.4; color: #2D2D2D; }
+.vv-tx__text li::before { content: ''; position: absolute; left: 0; top: .4em; width: 11px; height: 11px; border-radius: 50%; background: var(--vv-accent); }
+@media (max-width: 749px) { .vv-tx__text li { font-size: 16px; } }

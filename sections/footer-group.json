@@ -1,0 +1,938 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Pied de page",
+  "sections": {
+    "vv_footer": {
+      "type": "vv-footer",
+      "blocks": {
+        "l1_0": {
+          "type": "lien_1",
+          "settings": {
+            "label": "À propos",
+            "url": "/pages/a-propos"
+          }
+        },
+        "l1_1": {
+          "type": "lien_1",
+          "settings": {
+            "label": "Nous contacter",
+            "url": "/pages/contact"
+          }
+        },
+        "l1_2": {
+          "type": "lien_1",
+          "settings": {
+            "label": "FAQ",
+            "url": "/#faq"
+          }
+        },
+        "l1_3": {
+          "type": "lien_1",
+          "settings": {
+            "label": "Suivre ma commande",
+            "url": "/account"
+          }
+        },
+        "l2_0": {
+          "type": "lien_2",
+          "settings": {
+            "label": "Conditions générales de vente",
+            "url": "/policies/terms-of-service"
+          }
+        },
+        "l2_1": {
+          "type": "lien_2",
+          "settings": {
+            "label": "Politique de confidentialité",
+            "url": "/policies/privacy-policy"
+          }
+        },
+        "l2_2": {
+          "type": "lien_2",
+          "settings": {
+            "label": "Retours et remboursements",
+            "url": "/policies/refund-policy"
+          }
+        },
+        "l2_3": {
+          "type": "lien_2",
+          "settings": {
+            "label": "Livraison",
+            "url": "/policies/shipping-policy"
+          }
+        },
+        "l2_4": {
+          "type": "lien_2",
+          "settings": {
+            "label": "Mentions légales",
+            "url": "/policies/legal-notice"
+          }
+        }
+      },
+      "block_order": [
+        "l1_0",
+        "l1_1",
+        "l1_2",
+        "l1_3",
+        "l2_0",
+        "l2_1",
+        "l2_2",
+        "l2_3",
+        "l2_4"
+      ],
+      "settings": {
+        "bg_overlay": 0,
+        "brand": "Vievita",
+        "hours": "9 h - 17 h, du lundi au vendredi",
+        "address": "",
+        "email": "info@vievita.co",
+        "phone": "",
+        "instagram": "",
+        "facebook": "",
+        "menu_1_title": "Entreprise",
+        "menu_2_title": "Politiques",
+        "disclaimer": "<p>¹ Ces allégations n'ont pas été évaluées par les autorités de santé. Ce produit n'est pas destiné à diagnostiquer, traiter, guérir ou prévenir une maladie. Demandez conseil à votre professionnel de santé avant utilisation, en particulier en cas de grossesse, d'allaitement ou de traitement médical. Les résultats peuvent varier d'une personne à l'autre.</p><p>² Les témoignages reflètent de vraies expériences clients, mais ne sont pas représentatifs et ne garantissent pas de résultat. Les résultats peuvent varier d'une personne à l'autre.</p><p>³ La garantie satisfait ou remboursé de 120 jours couvre uniquement le prix du produit ; voir nos conditions de remboursement pour le détail.</p>",
+        "pay_source": "liste",
+        "pay_list": "american_express,apple_pay,google_pay,maestro,master,paypal,shopify_pay,visa"
+      }
+    },
+    "custom_section_k6mNHc": {
+      "type": "custom-section",
+      "blocks": {
+        "group_fiDKdf": {
+          "type": "group",
+          "name": "Groupe",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": true,
+            "card_link": "",
+            "color_scheme": "",
+            "show_card_border": false,
+            "layout_type": "grid",
+            "width_desktop": 100,
+            "layout_direction_desktop": "column",
+            "layout_grid_columns_desktop": 4,
+            "layout_gap_desktop": 10,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "flex-start",
+            "layout_align_items_desktop": "flex-start",
+            "same_as_desktop": false,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 2,
+            "layout_gap_mobile": 10,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": true,
+            "padding_horizontal": 30,
+            "padding_vertical": 30,
+            "padding_horizontal_mobile": 30,
+            "padding_vertical_mobile": 30,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {
+            "group_HdHEUU": {
+              "type": "group",
+              "name": "Groupe",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "wrap_in_card": false,
+                "card_link": "",
+                "color_scheme": "",
+                "show_card_border": false,
+                "layout_type": "flex",
+                "width_desktop": 100,
+                "layout_direction_desktop": "column",
+                "layout_grid_columns_desktop": 3,
+                "layout_gap_desktop": 5,
+                "layout_wrap_desktop": "nowrap",
+                "layout_justify_desktop": "flex-start",
+                "layout_align_items_desktop": "center",
+                "same_as_desktop": false,
+                "width_mobile": 100,
+                "layout_direction_mobile": "column",
+                "layout_grid_columns_mobile": 1,
+                "layout_gap_mobile": 10,
+                "layout_wrap_mobile": "nowrap",
+                "layout_justify_mobile": "flex-start",
+                "layout_align_items_mobile": "center",
+                "use_global_container_padding": true,
+                "padding_horizontal": 30,
+                "padding_vertical": 30,
+                "padding_horizontal_mobile": 30,
+                "padding_vertical_mobile": 30,
+                "margin_top": 10,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {
+                "icon_UVHGtN": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "featured_seasonal_and_gifts",
+                    "icon_custom": "",
+                    "icon_size": 40,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_hGhpw8": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Livraison offerte</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "large",
+                    "font_weight": 600,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_Wrz9Ft": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Livraison à partir de 80€ d'achat</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "small",
+                    "font_weight": 400,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_UVHGtN",
+                "text_hGhpw8",
+                "text_Wrz9Ft"
+              ]
+            },
+            "group_gkUgJp": {
+              "type": "group",
+              "name": "Groupe",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "wrap_in_card": false,
+                "card_link": "",
+                "color_scheme": "",
+                "show_card_border": false,
+                "layout_type": "flex",
+                "width_desktop": 100,
+                "layout_direction_desktop": "column",
+                "layout_grid_columns_desktop": 3,
+                "layout_gap_desktop": 5,
+                "layout_wrap_desktop": "nowrap",
+                "layout_justify_desktop": "flex-start",
+                "layout_align_items_desktop": "center",
+                "same_as_desktop": false,
+                "width_mobile": 100,
+                "layout_direction_mobile": "column",
+                "layout_grid_columns_mobile": 1,
+                "layout_gap_mobile": 10,
+                "layout_wrap_mobile": "nowrap",
+                "layout_justify_mobile": "flex-start",
+                "layout_align_items_mobile": "center",
+                "use_global_container_padding": true,
+                "padding_horizontal": 30,
+                "padding_vertical": 30,
+                "padding_horizontal_mobile": 30,
+                "padding_vertical_mobile": 30,
+                "margin_top": 10,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {
+                "icon_arQAVy": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "encrypted",
+                    "icon_custom": "",
+                    "icon_size": 40,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_EyKwch": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Paiement sécurisé</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "large",
+                    "font_weight": 600,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_chJ4DV": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Cryptage SSL pour des paiements sécurisés</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "small",
+                    "font_weight": 400,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_arQAVy",
+                "text_EyKwch",
+                "text_chJ4DV"
+              ]
+            },
+            "group_zcmBFY": {
+              "type": "group",
+              "name": "Groupe",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "wrap_in_card": false,
+                "card_link": "",
+                "color_scheme": "",
+                "show_card_border": false,
+                "layout_type": "flex",
+                "width_desktop": 100,
+                "layout_direction_desktop": "column",
+                "layout_grid_columns_desktop": 3,
+                "layout_gap_desktop": 5,
+                "layout_wrap_desktop": "nowrap",
+                "layout_justify_desktop": "flex-start",
+                "layout_align_items_desktop": "center",
+                "same_as_desktop": false,
+                "width_mobile": 100,
+                "layout_direction_mobile": "column",
+                "layout_grid_columns_mobile": 1,
+                "layout_gap_mobile": 10,
+                "layout_wrap_mobile": "nowrap",
+                "layout_justify_mobile": "flex-start",
+                "layout_align_items_mobile": "center",
+                "use_global_container_padding": true,
+                "padding_horizontal": 30,
+                "padding_vertical": 30,
+                "padding_horizontal_mobile": 30,
+                "padding_vertical_mobile": 30,
+                "margin_top": 10,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {
+                "icon_tYe9XH": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "delivery_truck_speed",
+                    "icon_custom": "",
+                    "icon_size": 40,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_TDbMhJ": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Livraison rapide</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "large",
+                    "font_weight": 600,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_kjPba7": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Livraison en 24 à 48h</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "small",
+                    "font_weight": 400,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_tYe9XH",
+                "text_TDbMhJ",
+                "text_kjPba7"
+              ]
+            },
+            "group_TQB4K8": {
+              "type": "group",
+              "name": "Groupe",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "wrap_in_card": false,
+                "card_link": "",
+                "color_scheme": "",
+                "show_card_border": false,
+                "layout_type": "flex",
+                "width_desktop": 100,
+                "layout_direction_desktop": "column",
+                "layout_grid_columns_desktop": 3,
+                "layout_gap_desktop": 5,
+                "layout_wrap_desktop": "nowrap",
+                "layout_justify_desktop": "flex-start",
+                "layout_align_items_desktop": "center",
+                "same_as_desktop": false,
+                "width_mobile": 100,
+                "layout_direction_mobile": "column",
+                "layout_grid_columns_mobile": 1,
+                "layout_gap_mobile": 10,
+                "layout_wrap_mobile": "nowrap",
+                "layout_justify_mobile": "flex-start",
+                "layout_align_items_mobile": "center",
+                "use_global_container_padding": true,
+                "padding_horizontal": 30,
+                "padding_vertical": 30,
+                "padding_horizontal_mobile": 30,
+                "padding_vertical_mobile": 30,
+                "margin_top": 10,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {
+                "icon_pnPHNp": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "eco",
+                    "icon_custom": "",
+                    "icon_size": 40,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_RNpMXt": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Écologique</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "large",
+                    "font_weight": 600,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "text_9AzC7t": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Produits conçus à partir d'ingrédients naturels</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "small",
+                    "font_weight": 400,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_pnPHNp",
+                "text_RNpMXt",
+                "text_9AzC7t"
+              ]
+            }
+          },
+          "block_order": [
+            "group_HdHEUU",
+            "group_gkUgJp",
+            "group_zcmBFY",
+            "group_TQB4K8"
+          ]
+        }
+      },
+      "block_order": [
+        "group_fiDKdf"
+      ],
+      "disabled": true,
+      "name": "Réassurances",
+      "settings": {
+        "show_on_display": "desktop_and_mobile",
+        "color_scheme": "scheme-3",
+        "wrap_in_card": false,
+        "color_scheme_card": "",
+        "section_width": "normal",
+        "layout_type": "flex",
+        "layout_flex_direction_desktop": "column",
+        "layout_grid_columns_desktop": 4,
+        "layout_gap_desktop": 30,
+        "layout_wrap_desktop": "nowrap",
+        "layout_flex_justify_desktop": "flex-start",
+        "layout_flex_align_items_desktop": "flex-start",
+        "same_as_desktop": false,
+        "layout_flex_direction_mobile": "row",
+        "layout_gap_mobile": 20,
+        "layout_wrap_mobile": "nowrap",
+        "layout_flex_justify_mobile": "flex-start",
+        "layout_flex_align_items_mobile": "flex-start",
+        "layout_grid_columns_mobile": 2,
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "anchor_id": "",
+        "additional_class": ""
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "group_y4aNMX": {
+          "type": "group",
+          "name": "Groupe",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": false,
+            "card_link": "",
+            "color_scheme": "",
+            "show_card_border": false,
+            "layout_type": "flex",
+            "width_desktop": 100,
+            "layout_direction_desktop": "column",
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 20,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "flex-start",
+            "layout_align_items_desktop": "flex-start",
+            "same_as_desktop": true,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 1,
+            "layout_gap_mobile": 10,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": true,
+            "padding_horizontal": 30,
+            "padding_vertical": 30,
+            "padding_horizontal_mobile": 30,
+            "padding_vertical_mobile": 30,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {
+            "logo_MKbnJy": {
+              "type": "logo",
+              "name": "Logo",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "logo_height": 32,
+                "inverse": true,
+                "activate_link": true,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "text_hzJHEn": {
+              "type": "text",
+              "name": "Texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p>Partagez les informations de contact, les détails de la boutique et le contenu de la marque avec vos prospects.</p>",
+                "text_style": "paragraph",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "show_read_more": false,
+                "read_more_length": 200,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "social_icons_hQdtRf": {
+              "type": "social-icons",
+              "name": "Icônes réseaux sociaux",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "icon_color": "#ffffff",
+                "icon_size": 22,
+                "alignment": "flex-start",
+                "alignment_mobile": "flex-start",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "logo_MKbnJy",
+            "text_hzJHEn",
+            "social_icons_hQdtRf"
+          ]
+        },
+        "menu_K3tacq": {
+          "type": "menu",
+          "name": "Menu",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "alignment_desktop": "center",
+            "alignment_mobile": "flex-start",
+            "title": "<p>Menu</p>",
+            "title_style": "h6",
+            "menu": "main-menu",
+            "menu_direction": "column",
+            "underline_links": false,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "menu_rnCAbX": {
+          "type": "menu",
+          "name": "Menu",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "alignment_desktop": "center",
+            "alignment_mobile": "flex-start",
+            "title": "<p>Menu</p>",
+            "title_style": "h6",
+            "menu": "footer",
+            "menu_direction": "column",
+            "underline_links": false,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "group_BxVQwU": {
+          "type": "group",
+          "name": "Groupe",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": false,
+            "card_link": "",
+            "color_scheme": "",
+            "show_card_border": false,
+            "layout_type": "flex",
+            "width_desktop": 100,
+            "layout_direction_desktop": "column",
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 10,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "flex-start",
+            "layout_align_items_desktop": "flex-start",
+            "same_as_desktop": true,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 1,
+            "layout_gap_mobile": 10,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": true,
+            "padding_horizontal": 30,
+            "padding_vertical": 30,
+            "padding_horizontal_mobile": 30,
+            "padding_vertical_mobile": 30,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {
+            "text_RtFCiT": {
+              "type": "text",
+              "name": "Titre",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p>S'inscrire à la newsletter</p>",
+                "text_style": "h6",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "show_read_more": false,
+                "read_more_length": 200,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "text_iMUynb": {
+              "type": "text",
+              "name": "Texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p>Rejoindre la communauté et recevoir le code promo par email.</p>",
+                "text_style": "paragraph",
+                "paragraph_font_size": "small",
+                "font_weight": 400,
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "show_read_more": false,
+                "read_more_length": 50,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "newsletter_signup_tUYiRB": {
+              "type": "newsletter-signup",
+              "name": "Inscription newsletter",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "newsletter_label": "Adresse email",
+                "tag": "newsletter",
+                "margin_top": 10,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_RtFCiT",
+            "text_iMUynb",
+            "newsletter_signup_tUYiRB"
+          ]
+        },
+        "footer-policy-list": {
+          "type": "_footer-policy-list",
+          "static": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "padding_top": 60,
+            "padding_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "footer-bottom-bar": {
+          "type": "_footer-bottom-bar",
+          "static": true,
+          "settings": {
+            "show_top_border": false,
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 20,
+            "layout_gap_mobile": 20,
+            "layout_grid_columns_mobile": 1,
+            "padding_top": 20,
+            "padding_bottom": 20,
+            "margin_top": 0,
+            "additional_class": ""
+          },
+          "blocks": {
+            "payment_methods_W3BxcW": {
+              "type": "payment-methods",
+              "name": "Icônes de paiement",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "alignment_desktop": "flex-start",
+                "alignment_mobile": "center",
+                "icon_size": 35,
+                "margin_top": 10,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "copyright_AMhhCc": {
+              "type": "copyright",
+              "name": "Copyright",
+              "settings": {
+                "alignment_desktop": "center",
+                "alignment_mobile": "center"
+              },
+              "blocks": {}
+            },
+            "powered_by_fullstack_xErXcJ": {
+              "type": "powered-by-fullstack",
+              "name": "Propulsé par Fullstack",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "mode": "badge",
+                "alignment_desktop": "flex-end",
+                "alignment_mobile": "center",
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "payment_methods_W3BxcW",
+            "copyright_AMhhCc",
+            "powered_by_fullstack_xErXcJ"
+          ]
+        }
+      },
+      "block_order": [
+        "group_y4aNMX",
+        "menu_K3tacq",
+        "menu_rnCAbX",
+        "group_BxVQwU"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-3",
+        "show_top_border": false,
+        "layout_type": "grid",
+        "layout_direction_desktop": "row",
+        "layout_grid_columns_desktop": 4,
+        "layout_gap_desktop": 30,
+        "layout_wrap_desktop": "nowrap",
+        "layout_justify_desktop": "flex-start",
+        "layout_align_items_desktop": "flex-start",
+        "same_as_desktop": false,
+        "layout_direction_mobile": "column",
+        "layout_grid_columns_mobile": 1,
+        "layout_gap_mobile": 40,
+        "layout_wrap_mobile": "nowrap",
+        "layout_justify_mobile": "flex-start",
+        "layout_align_items_mobile": "flex-start",
+        "padding_top": 60,
+        "padding_bottom": 0,
+        "margin_top": 0
+      }
+    }
+  },
+  "order": [
+    "vv_footer",
+    "custom_section_k6mNHc",
+    "footer"
+  ]
+}

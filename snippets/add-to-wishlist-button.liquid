@@ -1,0 +1,50 @@
+{% doc %}
+  Affiche un bouton d'ajout à la wishlist.
+
+  @param product - {Product} Le produit à afficher.
+  @param block - {Block} Le bloc à utiliser.
+  @param [small] - {Boolean} Indique si le bouton est petit.
+  @param [border] - {Boolean} Indique si le bouton a un border.
+
+  @example
+  {% render 'add-to-wishlist-button', product: product, block: block %}
+{% enddoc %}
+
+<add-to-wishlist-button
+  class="button{% if border == false %} button--tertiary{% else %} button--secondary{% endif %}{% if small %} button--small{% endif %} button--icon-only add-to-wishlist-button"
+  {% if product %}
+    data-product-id="{{ product.id }}"
+    data-product-title="{{ product.title | escape }}"
+    data-product-handle="{{ product.handle }}"
+    data-product-url="{{ product.url }}"
+    data-product-image="{{ product.featured_image | image_url: width: 100 }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+  {% if request.visual_preview_mode %}
+    data-visual-preview-mode
+  {% endif %}
+>
+  {% render 'icon',
+    icon: settings.wishlist_icon,
+    class: 'add-to-wishlist-button__icon add-to-wishlist-button__icon--unfilled',
+    fill: 0,
+    data: 'data-ref="add-to-wishlist-button-icon"'
+  %}
+  {% render 'icon', icon: settings.wishlist_icon, class: 'add-to-wishlist-button__icon add-to-wishlist-button__icon--filled', fill: 1 %}
+</add-to-wishlist-button>
+
+{% stylesheet %}
+  .product-quantity-selector-block[data-visual-preview-mode] {
+    width: 100px;
+  }
+
+  .add-to-wishlist-button__icon--filled {
+    display: none;
+  }
+  add-to-wishlist-button.is-wishlisted .add-to-wishlist-button__icon--unfilled {
+    display: none;
+  }
+  add-to-wishlist-button.is-wishlisted .add-to-wishlist-button__icon--filled {
+    display: inline-block;
+  }
+{% endstylesheet %}

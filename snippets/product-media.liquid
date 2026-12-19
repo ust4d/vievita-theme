@@ -1,0 +1,158 @@
+{%- doc -%}
+  Affiche un composant média de produit.
+
+  @param {object} media - L'objet média du produit.
+  @param {boolean} show_video - Indique si la vidéo doit être affichée (sinon l'image est affichée).
+  @param {boolean} [show_model] - Indique si le modèle 3D doit être affiché (sinon l'image de prévisualisation est affichée).
+  @param {boolean} [video_loop] - Indique si la vidéo doit boucler.
+  @param {boolean} [enable_video_controls] - Indique si les contrôles de la vidéo doivent être désactivés.
+  @param {string} [widths] - Largeurs d'image pour les images responsives.
+  @param {string} [sizes] - Tailles d'image pour les images responsives.
+  @param {string} [ratio] - Ratio de l'image.
+  @param {string} [loading] - Attribut loading ('eager' pour LCP, 'lazy' ailleurs). Défaut: 'lazy'.
+  @param {boolean} [is_main_product_media] - Marque l'image comme principale (PDP, above-fold) pour fetchpriority="high". Défaut: false.
+
+  @example
+  {% render 'product-media', show_video: true, media: media %}
+  {% render 'product-media', media: media, loading: 'eager', is_main_product_media: true %}
+{%- enddoc -%}
+
+{% liquid
+  assign widths = widths | default: '320, 480, 720, 1080, 1440, 1920, 2880, 3840'
+  assign video_loop = video_loop | default: true
+  assign enable_video_controls = enable_video_controls | default: true
+  assign loading = loading | default: 'lazy'
+  assign fetch_priority = 'auto'
+  if is_main_product_media
+    assign fetch_priority = 'high'
+  endif
+%}
+
+<div class="product-media" style="--ratio: {{ ratio | default: media.aspect_ratio }}">
+  {% if media != blank %}
+    {%- case media.media_type -%}
+      {% when 'image' %}
+        {% comment %} {{ media.preview_image | image_url: width: 1200 | image_tag: widths: widths, alt: media.alt, sizes: sizes }} {% endcomment %}
+        {{
+          media.preview_image
+          | image_url: width: 1200
+          | image_tag: widths: widths, alt: media.alt, sizes: sizes, loading: loading, fetchpriority: fetch_priority
+        }}
+      {% when 'video', 'external_video' %}
+        {% if show_video %}
+          {%- render 'video',
+            video: media,
+            video_autoplay: false,
+            video_loop: video_loop,
+            widths: widths,
+            sizes: sizes,
+            enable_video_controls: enable_video_controls
+          -%}
+        {% else %}
+          {% comment %} {{ media.preview_image | image_url: width: 1200 | image_tag: widths: widths, alt: media.alt, sizes: sizes }} {% endcomment %}
+          {{
+            media.preview_image
+            | image_url: width: 1200
+            | image_tag: widths: widths, alt: media.alt, sizes: sizes, loading: loading, fetchpriority: fetch_priority
+          }}
+        {% endif %}
+      {% when 'model' %}
+        {% if show_model %}
+          <product-model class="product-model" data-media-id="{{ media.id }}">
+            <div
+              class="deferred-media__poster product-model__poster"
+              data-ref="deferred-media-poster"
+              role="button"
+              tabindex="0"
+              aria-label="{{ 'blocks.load_model' | t: description: media.alt | escape }}"
+            >
+              {{
+                media.preview_image
+                | image_url: width: 1200
+                | image_tag:
+                  widths: widths,
+                  alt: media.alt,
+                  sizes: sizes,
+                  loading: loading,
+                  fetchpriority: fetch_priority,
+                  class: 'product-model__poster-image'
+              }}
+              <span class="deferred-media__poster-icon">
+                {% render 'icon', icon: 'view_in_ar' %}
+              </span>
+            </div>
+            <template>
+              {{ media | model_viewer_tag: image_size: '2048x' }}
+            </template>
+            <div class="deferred-media__video" data-ref="deferred-media-video"></div>
+          </product-model>
+        {% else %}
+          {{
+            media.preview_image
+            | image_url: width: 1200
+            | image_tag: widths: widths, alt: media.alt, sizes: sizes, loading: loading, fetchpriority: fetch_priority
+          }}
+        {% endif %}
+    {% endcase %}
+  {% else %}
+    <img
+      src="{{ 'placeholder-product.jpg' | asset_img_url: 'x1000' }}"
+      alt="placeholder product"
+      width="750"
+      height="750"
+      class="placeholder-image"
+      loading="lazy"
+    >
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .product-media img {
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+  }
+
+  .product-model {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    border-radius: var(--card-border-radius);
+  }
+
+  .product-model__poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .product-model .deferred-media__poster-icon {
+    z-index: 1;
+  }
+
+  .product-model .deferred-media__poster-icon .icon--view_in_ar {
+    font-size: 60px !important;
+    color: var(--color-primary-button-text);
+  }
+
+  .product-model[data-media-loaded] .product-model__poster-image,
+  .product-model[data-media-loaded] .deferred-media__poster-icon {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Shopify.ModelViewerUI enveloppe le model-viewer dans un div inline-block sans hauteur */
+  .product-model .shopify-model-viewer-ui {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-model model-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: var(--ratio);
+  }
+{% endstylesheet %}

@@ -1,0 +1,88 @@
+{% comment %}Vievita : « Qu'y a-t-il dedans ? » — image centrale + onglets d'ingrédients, tout visible sans défiler{% endcomment %}
+<section class="vv-co" id="vv-co-{{ section.id }}" style="--vv-co-pt: {{ section.settings.padding_top }}px; --vv-co-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-co__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="vv-co__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="vv-co__title">{{ section.settings.title }}</h2>
+
+    <div class="vv-co__art">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 420px, 80vw', widths: '400, 600, 900', alt: section.settings.title }}
+      {%- else -%}
+        <span class="vv-co__placeholder">[Image centrale]</span>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.hint != blank -%}
+      <p class="vv-co__hint">{{ section.settings.hint }}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+      </p>
+    {%- endif -%}
+
+    <div class="vv-co__panels">
+      {%- for block in section.blocks -%}
+        <div class="vv-co__panel{% if forloop.first %} is-active{% endif %}" id="vv-co-p-{{ block.id }}" role="tabpanel" {{ block.shopify_attributes }}{% unless forloop.first %} hidden{% endunless %}>
+          <p class="vv-co__panel-name">{{ block.settings.title }}</p>
+          <div class="vv-co__panel-text">{{ block.settings.text }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="vv-co__tabs" role="tablist">
+      {%- for block in section.blocks -%}
+        <button type="button" class="vv-co__tab{% if forloop.first %} is-active{% endif %}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="vv-co-p-{{ block.id }}" style="--tint: {{ block.settings.tint }};">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', class: 'vv-co__tab-bg', alt: '' }}
+          {%- endif -%}
+          <span class="vv-co__tab-label">{{ block.settings.title }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('vv-co-{{ section.id }}');
+    if (!root) return;
+    var tabs = root.querySelectorAll('.vv-co__tab');
+    var panels = root.querySelectorAll('.vv-co__panel');
+    function show(i) {
+      tabs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      panels.forEach(function (p, k) { p.classList.toggle('is-active', k === i); p.hidden = k !== i; });
+    }
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+    root.addEventListener('shopify:block:select', function (e) {
+      panels.forEach(function (p, k) { if (p.contains(e.target) || p === e.target) show(k); });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VV · Composition",
+  "tag": "div",
+  "class": "vv-co-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Petit titre (facultatif)" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Qu'y a-t-il dedans ?" },
+    { "type": "image_picker", "id": "image", "label": "Image centrale (carrée)" },
+    { "type": "text", "id": "hint", "label": "Phrase sous l'image", "default": "Tous les ingrédients ci-dessous" },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingrédient",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nom", "default": "Ingrédient" },
+        { "type": "image_picker", "id": "image", "label": "Photo de fond de l'onglet (facultatif)" },
+        { "type": "color", "id": "tint", "label": "Couleur de l'onglet", "default": "#0B5141" },
+        { "type": "richtext", "id": "text", "label": "Texte affiché dans l'encadré", "default": "<p>Description de l'ingrédient.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [{ "name": "VV · Composition", "blocks": [{ "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }] }]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : « Se sentir bien chaque jour » — fond vert foncé, 4 bénéfices à icônes, sachet à droite.{% endcomment %}
+<section class="vvs-be">
+  <h2 class="vvs-title vvs-title--light"><span class="vvs-hl vvs-hl--lime">{{ section.settings.title_hl }}</span> {{ section.settings.title }}</h2>
+  {%- if section.settings.sub != blank -%}<p class="vvs-sub vvs-sub--light">{{ section.settings.sub }}</p>{%- endif -%}
+  <div class="vvs-be__inner">
+    <div class="vvs-be__items">
+      {%- for block in section.blocks -%}<div class="vvs-be__item" {{ block.shopify_attributes }}>{% render 'vv-s-icone', name: block.settings.icon %}<p>{{ block.settings.label }}</p></div>{%- endfor -%}
+    </div>
+    <div class="vvs-be__pack">
+      {%- if section.settings.image_asset != blank -%}<img src="{{ section.settings.image_asset | asset_url }}" alt="" loading="lazy">{%- else -%}<span class="vvs-ph vvs-ph--dark">[{{ section.settings.pack_label }}]</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : bénéfices + sachet","tag":"div","class":"vvs-section","settings":[
+{"type":"text","id":"title_hl","label":"Titre (partie claire)","default":"Se sentir bien."},{"type":"text","id":"title","label":"Titre (suite)","default":"Chaque jour."},
+{"type":"textarea","id":"sub","label":"Sous-titre"},{"type":"text","id":"image_asset","label":"Image du sachet (fichier du thème)"},{"type":"text","id":"pack_label","label":"Texte si pas d'image","default":"Sachet"}],
+"blocks":[{"type":"item","name":"Bénéfice","settings":[{"type":"select","id":"icon","label":"Icône","default":"coeur","options":[{"value":"coeur","label":"Cœur"},{"value":"pouls","label":"Pouls"},{"value":"energie","label":"Énergie"},{"value":"arteres","label":"Artères"},{"value":"os","label":"Os"},{"value":"nez","label":"Sans odeur"}]},{"type":"text","id":"label","label":"Texte"}]}],
+"max_blocks":6,"presets":[{"name":"VV S : bénéfices + sachet"}]}
+{% endschema %}

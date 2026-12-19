@@ -1,0 +1,841 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "vv_hero": {
+      "type": "vv-hero",
+      "settings": {
+        "proof": "Plus de 20 000 clients satisfaits²",
+        "badge": "OFFRES DE NOËL",
+        "title": "3 achetés, 2 offerts • JUSQU'À -40 %",
+        "text": "Un soutien naturel pour la circulation, la tension et la santé du cœur¹",
+        "button_label": "Profiter de l'offre →",
+        "button_link": "#nos-produits",
+        "image_wide": "",
+        "image_mobile": "",
+        "image": "shopify://shop_images/vv-sachet-detoure.png"
+      }
+    },
+    "vv_bandeau_haut": {
+      "type": "vv-bandeau",
+      "blocks": {
+        "texte_1": {
+          "type": "item",
+          "settings": {
+            "text": "Ingrédients étudiés scientifiquement"
+          }
+        },
+        "texte_2": {
+          "type": "item",
+          "settings": {
+            "text": "Bien-être sur le long terme"
+          }
+        },
+        "texte_3": {
+          "type": "item",
+          "settings": {
+            "text": "Formule propre et de qualité"
+          }
+        },
+        "texte_4": {
+          "type": "item",
+          "settings": {
+            "text": "Essayez sans risque dès aujourd'hui"
+          }
+        },
+        "texte_5": {
+          "type": "item",
+          "settings": {
+            "text": "Satisfait ou remboursé 120 jours"
+          }
+        }
+      },
+      "block_order": [
+        "texte_1",
+        "texte_2",
+        "texte_3",
+        "texte_4",
+        "texte_5"
+      ],
+      "settings": {
+        "speed": 28
+      }
+    },
+    "vv_produits": {
+      "type": "vv-produits",
+      "blocks": {
+        "p_cayenne": {
+          "type": "produit",
+          "settings": {
+            "product": "cayenne",
+            "name": "Vievita Cayenne Complexe",
+            "rating": "Noté 4,6 / 5,0",
+            "text": "Soutient la production naturelle d'oxyde nitrique de votre corps, pour une bonne circulation.¹"
+          }
+        },
+        "p_ail": {
+          "type": "produit",
+          "settings": {
+            "product": "vievita-ail",
+            "name": "Vievita Ail Vieilli",
+            "rating": "Noté 4,6 / 5,0",
+            "text": "Ail vieilli sans odeur, CoQ10 et vitamine K2, pour un cœur et des artères en forme.¹"
+          }
+        }
+      },
+      "block_order": [
+        "p_cayenne",
+        "p_ail"
+      ],
+      "settings": {
+        "eyebrow": "NOS PRODUITS",
+        "title": "Deux façons de",
+        "title_2": "soutenir votre cœur¹",
+        "subtitle": "Choisissez la formule qui vous correspond, ou associez les deux.",
+        "button_label": "Ajouter au panier"
+      }
+    },
+    "vv_ingredients": {
+      "type": "vv-ingredients",
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Piment de Cayenne",
+            "image": "shopify://shop_images/vv-ing-cayenne.jpg",
+            "tint": "#0B5141",
+            "text": "<p>La vedette de la formule. Le Cayenne doit sa chaleur naturelle à la capsaïcine, un composé qui aide vos vaisseaux à s'ouvrir pour que le sang circule librement. Chaque portion apporte 0,25 mg de capsaïcine pour soutenir une bonne circulation, de la tête aux pieds.</p>"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Curcuma",
+            "image": "shopify://shop_images/vv-ing-curcuma.jpg",
+            "tint": "#d99a1e",
+            "text": "<p>Sa curcumine aide à garder sous contrôle l'inflammation de bas niveau, celle qui use lentement les vaisseaux au fil des années. Elle est associée au poivre noir dans cette formule pour que votre corps puisse vraiment l'utiliser.</p>"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Poivre noir",
+            "image": "shopify://shop_images/vv-ing-poivre.jpg",
+            "tint": "#3b2a22",
+            "text": "<p>Le poivre noir contient de la pipérine, un composé naturel qui aide votre corps à absorber davantage les autres ingrédients, surtout la curcumine. Sans lui, une grande partie de la curcumine ne ferait que passer. Il fait travailler toute la formule plus fort.</p>"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Aubépine",
+            "image": "shopify://shop_images/vv-ing-aubepine.jpg",
+            "tint": "#9c4a5a",
+            "text": "<p>Un arbuste en fleurs utilisé depuis des siècles dans l'herboristerie européenne comme tonique du cœur. Ses baies sont riches en flavonoïdes, qui soutiennent le bon fonctionnement du cœur et aident le sang à bien circuler jusqu'à lui.</p>"
+          }
+        },
+        "ingredient_5": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Cannelle",
+            "image": "shopify://shop_images/vv-ing-cannelle.jpg",
+            "tint": "#8a4b2a",
+            "text": "<p>Bien plus qu'une épice de cuisine. La cannelle aide votre corps à gérer le sucre de vos repas. Une glycémie stable ménage vos vaisseaux, ce qui en fait un vrai allié de la santé du cœur.</p>"
+          }
+        },
+        "ingredient_6": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Ginseng",
+            "image": "shopify://shop_images/vv-ing-ginseng.jpg",
+            "tint": "#a9805a",
+            "text": "<p>Utilisé depuis des siècles dans le bien-être traditionnel asiatique. Le ginseng soutient une énergie stable, l'endurance et la concentration, et aide votre corps à s'adapter au stress du quotidien pour que vous restiez vous-même toute la journée.</p>"
+          }
+        },
+        "ingredient_7": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Betterave",
+            "image": "shopify://shop_images/vv-ing-betterave.jpg",
+            "tint": "#7a1f3d",
+            "text": "<p>L'une des sources naturelles les plus riches en nitrates. Votre corps les transforme en oxyde nitrique, la molécule qui dit à vos vaisseaux de se détendre et de s'élargir. Résultat : un soutien pour une bonne circulation sanguine.</p>"
+          }
+        },
+        "ingredient_8": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine D3",
+            "image": "shopify://shop_images/vv-ing-d3.jpg",
+            "tint": "#b8a9c9",
+            "text": "<p>La plupart des adultes ne voient pas assez le soleil pour fabriquer toute la vitamine D dont ils ont besoin. La D3 aide à absorber le calcium des aliments et contribue au bon fonctionnement des muscles. Elle marche mieux avec la K2 : c'est pour ça que les deux sont là.</p>"
+          }
+        },
+        "ingredient_9": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine K2",
+            "image": "shopify://shop_images/vv-ing-k2.jpg",
+            "tint": "#828282",
+            "text": "<p>Une fois que la D3 a aidé à absorber le calcium, la K2 lui dit où aller : vers les os et les dents, plutôt que dans les tissus mous comme la paroi des artères, où il les rigidifie avec l'âge.</p>"
+          }
+        },
+        "ingredient_10": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine E",
+            "image": "shopify://shop_images/vv-ing-e.jpg",
+            "tint": "#c7a23a",
+            "text": "<p>Un puissant antioxydant qui aide à protéger vos cellules de l'usure du quotidien. La vitamine E soutient la fine paroi à l'intérieur de vos vaisseaux, pour qu'elle reste lisse et en bonne santé.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4",
+        "ingredient_5",
+        "ingredient_6",
+        "ingredient_7",
+        "ingredient_8",
+        "ingredient_9",
+        "ingredient_10"
+      ],
+      "settings": {
+        "eyebrow": "UNE FORMULE PROPRE ET SIMPLE",
+        "title": "Rien de caché. Rien de superflu.",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "vv_avis": {
+      "type": "vv-avis",
+      "blocks": {
+        "avis_1": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 4,6 / 5",
+            "title": "Une circulation que vous pouvez sentir",
+            "text": "<p>« J’avais toujours les mains gelées, même à l’intérieur. C’est nettement mieux maintenant. C’est un petit détail, mais c’est le premier complément alimentaire dont je constate une réelle différence. »*</p>",
+            "author": "Thomas F.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "12.07.2026"
+          }
+        },
+        "review_cRDWNT": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 4,8 / 5",
+            "title": "J'avais meilleure mine lors de ma visite médicale.",
+            "text": "<p>« Je prends ce complément depuis environ 4 mois et mon médecin a remarqué que mon taux de cholestérol était légèrement meilleur que la dernière fois. Je ne peux pas affirmer avec certitude que ce soit uniquement grâce à lui, mais je n'ai rien changé d'autre à mes habitudes. »*</p>",
+            "author": "Victor K.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "19.07.2026"
+          }
+        },
+        "review_NeHCxd": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 5 / 5",
+            "title": "Doux pour mon estomac",
+            "text": "<p>« Je prends ce complément depuis environ 4 mois et mon médecin a remarqué que mon taux de cholestérol était légèrement meilleur que la dernière fois. Je ne peux pas affirmer avec certitude que ce soit uniquement grâce à lui, mais je n'ai rien changé d'autre à mes habitudes. »*</p>",
+            "author": "Haykel C.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "03.08.2026"
+          }
+        },
+        "review_QXwBWa": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 4,8 / 5",
+            "title": "Une énergie plus stable",
+            "text": "<p>« Honnêtement, je n'attendais pas grand-chose, mais au bout de deux semaines environ, j'ai remarqué que mes mains et mes pieds n'étaient plus froids en permanence. Je n'ai plus non plus ce coup de barre de l'après-midi comme avant. »</p>",
+            "author": "Karen L.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "17.09.2026"
+          }
+        }
+      },
+      "block_order": [
+        "avis_1",
+        "review_cRDWNT",
+        "review_NeHCxd",
+        "review_QXwBWa"
+      ],
+      "settings": {
+        "eyebrow": "Plus de 20 000 clients satisfaits²",
+        "title": "Ce qui a changé pour eux²",
+        "subtitle": "Des clients vérifiés parlent de leurs matins, de leurs chiffres et des petites choses qui ont changé.",
+        "anchor": "avis",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "vv_cartes": {
+      "type": "vv-cartes",
+      "blocks": {
+        "carte_1": {
+          "type": "carte",
+          "settings": {
+            "image_label": "homme âgé dans sa cuisine avec le sachet Cayenne",
+            "title": "Soutient une bonne circulation¹",
+            "text": "La capsaïcine soutient la voie naturelle de l'oxyde nitrique de votre corps, pour une bonne circulation."
+          }
+        },
+        "carte_2": {
+          "type": "carte",
+          "settings": {
+            "image_label": "tensiomètre au poignet, sachet Cayenne à côté",
+            "title": "Soutient une tension normale¹",
+            "text": "Soutient une réponse inflammatoire saine dans vos vaisseaux, chaque jour."
+          }
+        },
+        "carte_3": {
+          "type": "carte",
+          "settings": {
+            "image_label": "mains qui ouvrent le sachet d'ail",
+            "title": "Soutient le cholestérol¹",
+            "text": "L'ail aide à maintenir un cholestérol déjà dans la norme."
+          }
+        },
+        "carte_4": {
+          "type": "carte",
+          "settings": {
+            "image_label": "couple de seniors souriant dans la cuisine",
+            "title": "Sans odeur, sans arrière-goût¹",
+            "text": "Tous les bienfaits traditionnels de l'ail vieilli, sans l'odeur."
+          }
+        }
+      },
+      "block_order": [
+        "carte_1",
+        "carte_2",
+        "carte_3",
+        "carte_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "CE QUE FAIT CHAQUE FORMULE",
+        "title": "Des problèmes différents,",
+        "title_2": "un soutien différent¹",
+        "subtitle": "Circulation et tension. Cholestérol et confort. Chaque gélule a un rôle, bien fait.",
+        "button_label": "Découvrir Cayenne Complexe →",
+        "button_link": "#nos-produits",
+        "guarantee": "Satisfait ou remboursé 120 jours³"
+      }
+    },
+    "vv_formulation": {
+      "type": "vv-texte",
+      "settings": {
+        "eyebrow": "",
+        "title": "",
+        "title_2": "",
+        "text": "<p><em>Le cholestérol et la tension reflètent ce qui se passe plus en profondeur dans le système vasculaire. Notre formule soutient ce système de deux façons : la production naturelle d'oxyde nitrique par la paroi des vaisseaux, et les défenses antioxydantes. Soutenir le système tôt, c'est notre approche.¹</em></p>",
+        "signature": "L'équipe de formulation Vievita",
+        "align": "left",
+        "image": "shopify://shop_images/vv-formulation.jpg",
+        "image_label": "gélule rouge qui tombe dans un liquide doré",
+        "image_position": "top",
+        "fond": "blanc",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "disabled": true
+    },
+    "vv_comparatif": {
+      "type": "vv-comparatif",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Ingrédients",
+            "brand": "Ingrédients étudiés en clinique¹",
+            "other": "Mélanges génériques, non étudiés¹"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "disabled": true,
+          "settings": {
+            "label": "Tests",
+            "brand": "Testé par un laboratoire indépendant [à confirmer]¹",
+            "other": "Rarement testé¹"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Actifs",
+            "brand": "11 actifs dans une gélule",
+            "other": "Souvent un seul actif"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Garantie",
+            "brand": "Garantie complète de 120 jours¹",
+            "other": "Garantie courte ou inexistante¹"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Formule",
+            "brand": "Un rôle par formule, aucun mélange de remplissage¹",
+            "other": "Multivitamines génériques avec charges¹"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "no_labels": true,
+        "eyebrow": "VIEVITA VS. LES AUTRES MARQUES",
+        "title": "Pourquoi Vievita, et pas n'importe quel sachet",
+        "subtitle": "Les détails que les autres marques oublient.",
+        "product_image": "shopify://shop_images/vv-sachet-detoure.png",
+        "other_title": "Autres marques",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "vv_bandeau_bas": {
+      "type": "vv-bandeau",
+      "blocks": {
+        "texte_1": {
+          "type": "item",
+          "settings": {
+            "text": "Ingrédients étudiés scientifiquement"
+          }
+        },
+        "texte_2": {
+          "type": "item",
+          "settings": {
+            "text": "Bien-être sur le long terme"
+          }
+        },
+        "texte_3": {
+          "type": "item",
+          "settings": {
+            "text": "Formule propre et de qualité"
+          }
+        },
+        "texte_4": {
+          "type": "item",
+          "settings": {
+            "text": "Essayez sans risque dès aujourd'hui"
+          }
+        },
+        "texte_5": {
+          "type": "item",
+          "settings": {
+            "text": "Satisfait ou remboursé 120 jours"
+          }
+        }
+      },
+      "block_order": [
+        "texte_1",
+        "texte_2",
+        "texte_3",
+        "texte_4",
+        "texte_5"
+      ],
+      "settings": {
+        "speed": 28
+      },
+      "disabled": true
+    },
+    "vv_produit_titre": {
+      "type": "vv-texte",
+      "settings": {
+        "eyebrow": "REJOIGNEZ 20 000 CLIENTS SATISFAITS²",
+        "title": "Votre circulation,",
+        "title_2": "dès aujourd'hui¹",
+        "text": "<p>Une gélule matin et soir, formulée pour soutenir la production naturelle d'oxyde nitrique de votre corps.</p>",
+        "signature": "",
+        "align": "left",
+        "image_label": "",
+        "image_position": "none",
+        "fond": "blanc",
+        "padding_top": 44,
+        "padding_bottom": 12
+      },
+      "disabled": true
+    },
+    "vv_produit_vedette": {
+      "type": "product-featured",
+      "blocks": {
+        "rating": {
+          "type": "rating-stars",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "product": "{{ closest.product }}",
+            "hide_rating_when_no_reviews": true,
+            "rating": 4.5,
+            "display_mode": "default",
+            "show_note": true,
+            "show_review_count": true,
+            "review_count": 123,
+            "link": "",
+            "margin_top": 10,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "titre": {
+          "type": "text",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<h2>Vievita Cayenne Complexe</h2>",
+            "text_style": "h3",
+            "paragraph_font_size": "normal",
+            "font_weight": 400,
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "show_read_more": false,
+            "read_more_length": 50,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "texte": {
+          "type": "text",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<p>Un soutien au quotidien pour une bonne circulation, une tension déjà dans la norme et la santé du cœur.¹</p>",
+            "text_style": "paragraph",
+            "paragraph_font_size": "normal",
+            "font_weight": 400,
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "show_read_more": false,
+            "read_more_length": 50,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "prix": {
+          "type": "product-price",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "product": "{{ closest.product }}",
+            "sales_badge": "amount",
+            "show_sales_badge_text": false,
+            "show_unit_price": false,
+            "text_style": "paragraph",
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "form": {
+          "type": "_product-form",
+          "settings": {},
+          "blocks": {
+            "picker": {
+              "type": "_product-variant-picker",
+              "settings": {
+                "show_option_name": true,
+                "show_selected_value": false,
+                "variant_picker_type": "buttons",
+                "show_swatches": true,
+                "swatches_size": "normal",
+                "swatches_rounded": true,
+                "margin_top": 0,
+                "margin_bottom": 15,
+                "additional_class": ""
+              },
+              "blocks": {
+                "product-variant-popup": {
+                  "type": "_product-variant-popup",
+                  "static": true,
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "show_on_option_name": "Taille",
+                    "popup_opener_type": "button",
+                    "button_style": "tertiary",
+                    "button_label": "Guide de taille",
+                    "icon": "straighten",
+                    "icon_custom": "",
+                    "icon_position": "end",
+                    "color_scheme": "",
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "product-add-to-cart-button": {
+              "type": "_product-add-to-cart-button",
+              "static": true,
+              "settings": {
+                "enable_sticky_add_to_cart": false,
+                "button_style": "primary",
+                "show_price": true,
+                "icon": "none",
+                "icon_custom": "",
+                "icon_position": "end",
+                "enable_preorder": false,
+                "enable_preorder_on_empty_stock_only": true,
+                "preorder_cart_message": "Livraison à partir du JJ/MM",
+                "additional_class": ""
+              },
+              "blocks": {
+                "product-quantity-selector": {
+                  "type": "_product-quantity-selector",
+                  "static": true,
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "add-to-wishlist-button": {
+                  "type": "_add-to-wishlist-button",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "accelerated-checkout": {
+              "type": "_accelerated-checkout",
+              "static": true,
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "full_width": true,
+                "button_style": "primary",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "picker"
+          ]
+        },
+        "product_media_gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "hide_variants": false,
+            "media_display": "carrousel",
+            "media_ratio": "1 / 1",
+            "media_rounded": true,
+            "enable_zoom": true,
+            "grid_columns": "2",
+            "grid_gap": 10,
+            "main_image_full_width": true,
+            "show_a_bit_of_next_image_on_mobile": false,
+            "show_arrows": true,
+            "arrows_button_style": "secondary",
+            "show_pagination": true,
+            "show_thumbnails": true,
+            "show_thumbnails_on_display": "desktop_only",
+            "thumbnails_position": "left",
+            "thumbnails_column_width": 80,
+            "thumbnails_show_arrows": true,
+            "thumbnails_arrows_button_style": "tertiary",
+            "video_loop": true,
+            "enable_video_controls": false,
+            "show_badges": true,
+            "additional_class": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "rating",
+        "titre",
+        "texte",
+        "prix",
+        "form"
+      ],
+      "settings": {
+        "show_on_display": "desktop_and_mobile",
+        "color_scheme": "scheme-vv-cayenne",
+        "show_product_info_card": false,
+        "color_scheme_product_info": "scheme-vv-cayenne",
+        "product_source": "cayenne",
+        "image_position": "row",
+        "product_info_width": 50,
+        "gap": 50,
+        "carrousel_sticky": true,
+        "product_info_sticky": true,
+        "padding_top": 24,
+        "padding_bottom": 56,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "anchor_id": "",
+        "additional_class": ""
+      },
+      "disabled": true
+    },
+    "vv_faq": {
+      "type": "vv-faq",
+      "blocks": {
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "La livraison est-elle rapide ?",
+            "answer": "<p>Toutes les commandes sont expédiées avec suivi. La livraison en France prend 4 à 7 jours.</p>"
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Faut-il prendre un abonnement ?",
+            "answer": "<p>Non. Vous commandez quand vous voulez, sans abonnement et sans engagement. Un sachet de 60 gélules dure un mois à raison de deux gélules par jour.</p>"
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Quelle est votre politique de retour ?",
+            "answer": "<p>Chaque commande est couverte par une garantie satisfait ou remboursé de 120 jours. Si vous n'êtes pas satisfait(e), pour n'importe quelle raison, vous pouvez demander un remboursement.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_3",
+        "q_5",
+        "q_6"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/vv-faq-sachet.jpg",
+        "eyebrow": "FAQ",
+        "title": "Encore des questions ?",
+        "button_label": "Découvrir Cayenne Complexe →",
+        "button_link": "#nos-produits",
+        "guarantee": "Satisfait ou remboursé 120 jours³",
+        "open_first": true,
+        "padding_top": 24,
+        "padding_bottom": 44
+      }
+    },
+    "vv_garantie_accueil": {
+      "type": "vv-garantie",
+      "blocks": {
+        "g1": {
+          "type": "point",
+          "settings": {
+            "text": "120 jours pour décider³"
+          }
+        },
+        "g2": {
+          "type": "point",
+          "disabled": true,
+          "settings": {
+            "text": "Chaque lot testé³"
+          }
+        },
+        "g3": {
+          "type": "point",
+          "settings": {
+            "text": "Expédition rapide avec suivi³"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3"
+      ],
+      "settings": {
+        "title": "Sans pression, sans risque, sans piège",
+        "lead": "Les vrais résultats demandent un peu de temps, alors on ne va pas vous presser. Essayez pendant 120 jours entiers : si ça ne vous convient pas, on vous rembourse jusqu'au dernier centime.²",
+        "style": "centre",
+        "button_label": "Découvrir Cayenne Complexe →",
+        "button_link": "#nos-produits",
+        "padding_top": 60,
+        "padding_bottom": 24
+      }
+    },
+    "vv_reassurance": {
+      "type": "vv-reassurance",
+      "blocks": {
+        "r1": {
+          "type": "tuile",
+          "settings": {
+            "icon": "labo",
+            "text": "11 actifs par gélule"
+          }
+        },
+        "r2": {
+          "type": "tuile",
+          "settings": {
+            "icon": "bouclier",
+            "text": "Satisfait ou remboursé 120 jours"
+          }
+        },
+        "r3": {
+          "type": "tuile",
+          "settings": {
+            "icon": "paiement",
+            "text": "Paiement sécurisé"
+          }
+        },
+        "r4": {
+          "type": "tuile",
+          "settings": {
+            "icon": "camion",
+            "text": "Expédié sous 24 h"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {},
+      "disabled": true
+    }
+  },
+  "order": [
+    "vv_hero",
+    "vv_bandeau_haut",
+    "vv_produits",
+    "vv_ingredients",
+    "vv_comparatif",
+    "vv_avis",
+    "vv_faq",
+    "vv_garantie_accueil",
+    "vv_cartes",
+    "vv_formulation",
+    "vv_bandeau_bas",
+    "vv_produit_titre",
+    "vv_produit_vedette",
+    "vv_reassurance"
+  ]
+}

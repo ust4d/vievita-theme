@@ -1,0 +1,77 @@
+{% doc %}
+  Affiche le select de variante pour un produit d'une carte cross-sell.
+
+  @param {object} product - Produit à afficher dans le select
+  @param {object} block - Bloc parent (utilisé pour block.settings.show_options_label)
+
+  @example
+  {% render 'cross-sell-variant-select', product: product, block: block %}
+{% enddoc %}
+
+<div class="cross-sell__select{% if product.variants.size == 1 %} hidden{% endif %}">
+  {% if block.settings.show_product_label %}
+    <label class="cross-sell__select-label cross-sell__select-label--product-label">{{ product.title }} :</label>
+  {% endif %}
+
+  {% if block.settings.show_options_label %}
+    <label class="cross-sell__select-label">
+      {% for option in product.options_with_values %}
+        {{ option.name -}}
+        {%- if forloop.last == false %} / {% endif %}
+        {%- if forloop.last %}:{% endif %}
+      {% endfor -%}
+    </label>
+  {% endif %}
+
+  <div class="select-wrapper select-wrapper--full-width">
+    <select
+      name="cross-sell__select-{{ product.id }}"
+      class="select select--full-width select--small"
+      {% if product.id %}
+        id="{{ product.id }}"
+      {% endif %}
+      data-handle="{{ product.handle }}"
+      data-ref="variant-select"
+      data-price="{{ product.price }}"
+      data-compare-at-price="{{ product.compare_at_price }}"
+    >
+      {% for variant in product.variants %}
+        {% if variant.available %}
+          <option
+            value="{{ variant.id }}"
+            data-price="{{ variant.price }}"
+            data-compare-at-price="{{ variant.compare_at_price }}"
+            {% if variant.featured_image != blank %}
+              data-image="{{ variant.featured_image | image_url: width: 300 }}"
+            {% endif %}
+          >
+            {{ variant.title }}
+          </option>
+        {% endif %}
+      {% endfor %}
+    </select>
+
+    <div class="select-wrapper__icon">
+      {% render 'icon', icon: 'keyboard_arrow_down' %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .cross-sell__select-label {
+    font-size: var(--font-body--size-small);
+    margin-bottom: var(--padding-xs);
+    line-height: normal;
+  }
+
+  .cross-sell__select-label--product-label {
+    margin-top: var(--padding-xxxs);
+    font-weight: 500;
+  }
+
+  .cross-sell__select {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+{% endstylesheet %}

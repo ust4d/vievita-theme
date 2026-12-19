@@ -1,0 +1,371 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "404": {
+    "back_to_shopping": "Zurück zum Einkaufen",
+    "not_found": "Seite nicht gefunden.",
+    "title": "404"
+  },
+  "accessibility": {
+    "country_region": "Land/Region",
+    "country_results_count": "[count] Länder gefunden",
+    "find_country": "Land finden"
+  },
+  "actions": {
+    "reset": "Zurücksetzen"
+  },
+  "blocks": {
+    "load_model": "3D-Modell {{ description }} laden",
+    "load_video": "Video {{ description }} laden",
+    "read_less": "Weniger anzeigen",
+    "read_more": "Mehr anzeigen"
+  },
+  "blog": {
+    "article_comments": "Kommentare",
+    "article_metadata_html": "{{ date }} von {{ author }}",
+    "comment_form_body": "Kommentar",
+    "comment_form_email": "E-Mail",
+    "comment_form_name": "Name",
+    "comment_form_submit": "Veröffentlichen",
+    "comment_form_title": "Einen Kommentar hinzufügen",
+    "empty": "Keine Artikel gefunden"
+  },
+  "breadcrumbs": {
+    "home": "Startseite"
+  },
+  "cart": {
+    "checkout": "Zur Kasse",
+    "code_already_applied": "Dieser Rabattcode ist bereits angewendet",
+    "code_not_applicable": "Dieser Rabattcode ist nicht anwendbar",
+    "continue_shopping": "Weiter einkaufen",
+    "discount": "Rabatt",
+    "empty_title": "Dein Warenkorb ist leer",
+    "error_apply_discount": "Fehler beim Anwenden des Rabattcodes",
+    "error_remove_discount": "Fehler beim Entfernen des Rabattcodes",
+    "estimated_total": "Geschätzte Summe",
+    "gift_popup_confirm": "Confirm my gift",
+    "please_insert_a_code": "Bitte geben Sie einen Code ein",
+    "product_added_to_cart": "Produkt zum Warenkorb hinzugefügt",
+    "remove": "Entfernen",
+    "see_children_products": {
+      "one": "Produkt anzeigen",
+      "other": "{{ count }} Produkte anzeigen"
+    },
+    "title": "Warenkorb",
+    "update": "Aktualisieren"
+  },
+  "collections": {
+    "collections_empty": "Keine Kollektionen gefunden",
+    "empty": "Keine Produkte gefunden",
+    "filters": {
+      "clear": "Zurücksetzen",
+      "filter": "Filter",
+      "filter_and_sort": "Filter & Sortieren",
+      "from": "Von",
+      "to": "bis"
+    },
+    "sorting": {
+      "sort_by": "Sortieren nach"
+    },
+    "title": "Kollektionen"
+  },
+  "contact": {
+    "email": "E-Mail",
+    "first_name": "Vorname",
+    "last_name": "Nachname",
+    "message": "Nachricht",
+    "phone": "Telefon",
+    "submit": "Senden",
+    "success": "Ihre Nachricht wurde erfolgreich gesendet."
+  },
+  "content": {
+    "language": "Sprache",
+    "localization_region_and_language": "Region und Sprache",
+    "no_results_found": "Keine Ergebnisse gefunden",
+    "search": "Suchen"
+  },
+  "customer": {
+    "account": {
+      "addresses": "Adressen",
+      "default_address": "Standardadresse",
+      "logout": "Abmelden",
+      "orders": "Bestellungen",
+      "return": "Zurück",
+      "title": "Konto",
+      "view_addresses": "Adressen anzeigen"
+    },
+    "activate_account": {
+      "cancel": "Abbrechen",
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Konto aktivieren",
+      "subtext": "Geben Sie unten Ihr Passwort ein, um Ihr Konto zu aktivieren.",
+      "title": "Kontoaktivierung"
+    },
+    "addresses": {
+      "add_new": "Eine Adresse hinzufügen",
+      "address1": "Adresse",
+      "address2": "Wohnung, Suite, etc.",
+      "cancel": "Abbrechen",
+      "city": "Stadt",
+      "company": "Firma",
+      "country": "Land",
+      "default_address": "Standardadresse",
+      "delete": "Löschen",
+      "delete_address": "Adresse löschen",
+      "edit": "Bearbeiten",
+      "edit_address": "Adresse bearbeiten",
+      "edit_default_address": "Standardadresse bearbeiten",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "phone": "Telefon",
+      "province": "Bundesland/Provinz",
+      "set_default": "Als Standardadresse festlegen",
+      "title": "Adressen",
+      "update": "Aktualisieren",
+      "zip": "Postleitzahl"
+    },
+    "login": {
+      "cancel": "Abbrechen",
+      "create_account": "Ein Konto erstellen",
+      "email": "E-Mail",
+      "forgot_password": "Passwort vergessen?",
+      "guest_continue": "Als Gast fortfahren",
+      "guest_title": "Gastkonto",
+      "password": "Passwort",
+      "reset_password": "Passwort zurücksetzen",
+      "reset_password_error": "Fehler beim Zurücksetzen des Passworts",
+      "reset_password_success": "Passwort erfolgreich zurückgesetzt",
+      "submit": "Anmelden",
+      "title": "Anmelden"
+    },
+    "order": {
+      "billing_address": "Rechnungsadresse",
+      "cancelled_html": "Storniert am {{ date }}",
+      "cancelled_reason": "Stornierungsgrund: {{ reason }}",
+      "date": "Datum",
+      "date_html": "Bestellt am {{ date }}",
+      "discount": "Rabatt",
+      "fulfilled_at_html": "Erfüllt am {{ date }}",
+      "fulfillment_status": "Erfüllungsstatus",
+      "payment_status": "Zahlungsstatus",
+      "price": "Preis",
+      "product": "Produkt",
+      "products": "Produkte",
+      "quantity": "Menge",
+      "return_to_account": "Zurück zum Konto",
+      "shipping": "Versand",
+      "shipping_address": "Lieferadresse",
+      "sku": "SKU",
+      "subtotal": "Zwischensumme",
+      "tax": "Steuer",
+      "title": "Bestellung {{ name }}",
+      "total": "Gesamt",
+      "total_due": "Gesamt fällig",
+      "total_duties": "Gesamte Zölle",
+      "total_refunded": "Gesamt erstattet",
+      "track_shipment": "Sendung verfolgen"
+    },
+    "orders": {
+      "date": "Datum",
+      "fulfillment_status": "Erfüllungsstatus",
+      "none": "Keine Bestellungen gefunden",
+      "order": "Bestellung",
+      "order_number": "Bestellnummer",
+      "orders": "Bestellungen",
+      "payment_status": "Zahlungsstatus",
+      "total": "Gesamt"
+    },
+    "register": {
+      "back_to_login": "Zurück zur Anmeldung",
+      "email": "E-Mail",
+      "first_name": "Vorname",
+      "last_name": "Nachname",
+      "password": "Passwort",
+      "submit": "Konto erstellen",
+      "subtext": "Geben Sie unten Ihre Informationen ein, um ein Konto zu erstellen.",
+      "title": "Konto erstellen"
+    },
+    "reset_password": {
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Passwort zurücksetzen",
+      "subtext": "Geben Sie unten Ihr neues Passwort ein.",
+      "title": "Passwort zurücksetzen"
+    }
+  },
+  "customers": {
+    "login": {
+      "email": "E-Mail",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "title": "Anmelden"
+    }
+  },
+  "demo": {
+    "accordions": "Akkordeons",
+    "badge_custom_default": "Custom badge",
+    "badges": "Abzeichen",
+    "button_full_width_default": "Schaltfläche in voller Breite",
+    "button_secondary_default": "Secondary",
+    "button_small_default": "Kleine Schaltfläche",
+    "button_tertiary_default": "Tertiary",
+    "button_with_icon_default": "Schaltfläche mit Symbol",
+    "buttons": "Schaltflächen",
+    "checkbox_checked_default": "Vorausgewähltes Kontrollkästchen",
+    "checkbox_default": "Kontrollkästchen",
+    "checkbox_disabled_default": "Deaktiviertes Kontrollkästchen",
+    "checkboxes": "Kontrollkästchen",
+    "checkboxes_and_radios": "Checkboxes & radio buttons",
+    "color_swatches": "Farbmuster",
+    "cross_sell_bundle_description": "Save by buying the bundle",
+    "cross_sell_bundle_title": "Complete bundle",
+    "cross_sell_product_1": "Protective case",
+    "cross_sell_product_2": "Charging cable",
+    "cross_sell_title": "Cross-sell",
+    "description": "This section lets you preview the rendering of different components and theme styles.",
+    "description2": "When you're done configuring the theme, you can remove it.",
+    "favicon": "Favicon",
+    "icons_and_rating": "Symbole & Sternebewertung",
+    "input_fields": "Eingabefelder",
+    "logo": "Logo",
+    "logo_inverse": "Inverse logo",
+    "logos": "Logos",
+    "popup": "Popup",
+    "price": "Preis",
+    "product_badges": "Product badges",
+    "product_components": "Product components",
+    "product_name": "product",
+    "products_name": "products",
+    "quantity_breaks": "Quantity discount",
+    "quantity_selector": "Quantity selector",
+    "radio_buttons": "Radio-Buttons",
+    "radio_checked_default": "Vorausgewählter Radio-Button",
+    "radio_default": "Radio-Button",
+    "radio_disabled_default": "Deaktivierter Radio-Button",
+    "selectors": "Selektoren",
+    "selectors_and_inputs": "Selectors & input fields",
+    "subscription_one_time": "One-time purchase",
+    "subscription_subscribe": "Subscribe and save -10%",
+    "subscription_title": "Subscription",
+    "swatch_color_1_default": "Farbe 1",
+    "swatch_color_2_default": "Farbe 2",
+    "swatch_color_3_default": "Farbe 3",
+    "swatch_image_1_default": "Pistazie",
+    "swatch_image_2_default": "Schokolade",
+    "swatch_image_3_default": "Erdbeere",
+    "tabs": "Tabs",
+    "text_paragraph_preset_default": "Dies ist ein Absatz, dies ist ein Absatz, dies ist ein Absatz, dies ist ein Absatz, dies ist ein Absatz.",
+    "textfield_default": "Eingabefeld",
+    "textfield_disabled_default": "Deaktiviertes Feld",
+    "textfield_full_width_default": "Feld in voller Breite",
+    "textfield_small_default": "Kleines Feld",
+    "title": "Design System",
+    "title_1_preset_default": "Überschrift H1",
+    "title_2_preset_default": "Überschrift H2",
+    "title_3_preset_default": "Überschrift H3",
+    "title_4_preset_default": "Überschrift H4",
+    "title_5_preset_default": "Überschrift H5",
+    "title_6_preset_default": "Überschrift H6",
+    "toggle_cross_sell": "Toggle cross-sell",
+    "typographies": "Typografien",
+    "variant_buttons": "Variant buttons"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Zu Apple Wallet hinzufügen",
+    "card": "Geschenkkarte",
+    "expired": "Diese Geschenkkarte ist abgelaufen",
+    "expires_on": "Läuft ab am {{ expires_on }}",
+    "use_at_checkout": "Verwenden Sie diese Geschenkkarte an der Kasse"
+  },
+  "header": {
+    "account": "Konto",
+    "menu_close": "Menü schließen",
+    "menu_open": "Menü öffnen",
+    "notification_image_alt": "Benachrichtigungsbild"
+  },
+  "newsletter": {
+    "success": "Sie sind jetzt für den Newsletter angemeldet."
+  },
+  "password": {
+    "enter": "Shop betreten",
+    "password": "Passwort",
+    "title": "Dieser Shop ist privat"
+  },
+  "placeholder": {
+    "placeholder_banner_alt": "Banner",
+    "placeholder_image_alt": "Bild",
+    "placeholder_video_alt": "Video"
+  },
+  "placeholders": {
+    "search": "Suchen"
+  },
+  "powered_by_fullstack": "Website erstellt mit dem Fullstack Theme",
+  "products": {
+    "add": "Hinzufügen",
+    "add_to_cart": "In den Warenkorb",
+    "add_to_cart_unavailable": "Nicht verfügbar",
+    "added": "Hinzugefügt",
+    "from": "Ab",
+    "image_alt": "Produktbild",
+    "inventory_in_stock": "Auf Lager",
+    "inventory_low_stock": "Geringer Lagerbestand",
+    "inventory_low_stock_show_count": "{{ count }} Artikel auf Lager",
+    "inventory_out_of_stock": "Ausverkauft",
+    "no_product": "Bitte wählen Sie ein Produkt in den Abschnittseinstellungen aus",
+    "preorder": "Vorbestellen",
+    "preorder_property": "Vorbestellung",
+    "remove": "Entfernen",
+    "reviews": "Bewertungen",
+    "sales": "Im Angebot",
+    "save": "Sparen",
+    "sold_out": "Ausverkauft",
+    "xr_button": "In Ihrem Raum ansehen",
+    "xr_button_label": "In Ihrem Raum ansehen, lädt den Artikel in einem Augmented-Reality-Fenster",
+    "zoom": {
+      "close": "Zoomansicht schließen",
+      "label": "Vergrößerte Bildansicht",
+      "next": "Nächstes Bild",
+      "previous": "Vorheriges Bild"
+    }
+  },
+  "search": {
+    "collections": "Kollektionen",
+    "no_results_html": "Keine Ergebnisse für {{ terms }} gefunden",
+    "pages_and_articles": "Seiten und Artikel",
+    "placeholder": "Suchen",
+    "products": "Produkte",
+    "results_for_html": "{{ count }} Ergebnisse für {{ terms }} gefunden",
+    "submit": "Suchen",
+    "title": "Suchen"
+  },
+  "theme": {
+    "consoleLogFullstack": "Dieser Shop wird mit dem Fullstack Theme betrieben.",
+    "consoleLogFullstackUrl": "Besuchen Sie https://www.themefullstack.com, um mehr zu erfahren."
+  },
+  "timer": {
+    "days": "Tage",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "seconds": "Sekunden"
+  },
+  "video": {
+    "pause": "Pause",
+    "pause_video": "Video anhalten",
+    "play": "Abspielen",
+    "play_video": "Video abspielen"
+  },
+  "wishlist": {
+    "empty": "Ihre Wunschliste ist leer",
+    "product_added_to_wishlist": "Produkt zur Wunschliste hinzugefügt",
+    "product_removed_from_wishlist": "Produkt von der Wunschliste entfernt",
+    "title": "Wunschliste"
+  }
+}

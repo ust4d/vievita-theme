@@ -1,0 +1,81 @@
+{% comment %}Vievita : « Le problème » façon aurivita.co — onglets à gauche, carte photo + texte à droite{% endcomment %}
+<section class="vv-pb" style="--vv-pb-pt: {{ section.settings.padding_top }}px; --vv-pb-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-pb__layout">
+    <div class="vv-pb__content">
+      {%- if section.settings.eyebrow != blank -%}<p class="vv-pb__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="vv-pb__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<div class="vv-pb__desc">{{ section.settings.text }}</div>{%- endif -%}
+      <div class="vv-pb__tabs" role="tablist">
+        {%- for block in section.blocks -%}
+          <button type="button" role="tab" class="vv-pb__tab{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.index0 }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ block.settings.label }}</button>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.text_after != blank -%}<div class="vv-pb__desc vv-pb__desc--after">{{ section.settings.text_after }}</div>{%- endif -%}
+    </div>
+    <div class="vv-pb__slides">
+      {%- for block in section.blocks -%}
+        <article class="vv-pb__card{% if forloop.first %} is-active{% endif %}" role="tabpanel" {{ block.shopify_attributes }}>
+          <div class="vv-pb__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 900px, 150vw', widths: '700, 900, 1200, 1500', alt: block.settings.label }}
+              {%- if block.settings.dot -%}<span class="vv-pb__dot" style="left: {{ block.settings.dot_x }}%; top: {{ block.settings.dot_y }}%;" aria-hidden="true"></span>{%- endif -%}
+            {%- else -%}
+              <span class="vv-pb__placeholder">[Photo : {{ block.settings.label }}]</span>
+            {%- endif -%}
+          </div>
+          <div class="vv-pb__panel">
+            <div class="vv-pb__head"><span class="vv-pb__num">{{ forloop.index }}</span><h3>{{ block.settings.label }}</h3></div>
+            <div class="vv-pb__text">{{ block.settings.text }}</div>
+            {%- if block.settings.source != blank -%}<p class="vv-pb__source">{{ block.settings.source }}</p>{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const tabs = root.querySelectorAll('.vv-pb__tab');
+    const cards = root.querySelectorAll('.vv-pb__card');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => { x.classList.toggle('is-active', x === t); x.setAttribute('aria-selected', x === t); });
+      cards.forEach((c, k) => c.classList.toggle('is-active', k === +t.dataset.i));
+    }));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VV · Le problème",
+  "tag": "div",
+  "class": "vv-pb-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Petit titre", "default": "LE PROBLÈME" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Pourquoi ce sont toujours les mains et les pieds qui ont froid" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "richtext", "id": "text_after", "label": "Texte sous les onglets (facultatif)" },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Onglet",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nom de l'onglet", "default": "Onglet" },
+        { "type": "image_picker", "id": "image", "label": "Photo (format 3:2)" },
+        { "type": "checkbox", "id": "dot", "label": "Point rouge pulsant (zone de douleur)", "default": false },
+        { "type": "range", "id": "dot_x", "label": "Point : position horizontale", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "dot_y", "label": "Point : position verticale", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Texte de l'onglet.</p>" },
+        { "type": "text", "id": "source", "label": "Source (petit texte en italique)" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "VV · Le problème", "blocks": [{ "type": "tab" }, { "type": "tab" }, { "type": "tab" }, { "type": "tab" }] }]
+}
+{% endschema %}

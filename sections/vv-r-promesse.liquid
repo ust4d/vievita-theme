@@ -1,0 +1,47 @@
+{% comment %}Vievita (aperçu 19/12) : « La promesse Vievita » — 3 icônes, comme la rangée « Resilia Promise » ; puis, si rempli, une phrase et un bouton d'achat (« BUY NOW & SAVE »).{% endcomment %}
+<section class="vv-rp">
+  <div class="vv-rp__inner">
+    <h2 class="vv-rp__title">{{ section.settings.title }}</h2>
+    <div class="vv-rp__items">
+      {%- for block in section.blocks -%}
+        <div class="vv-rp__item" {{ block.shopify_attributes }}>
+          <span class="vv-rp__icon">
+            {%- case block.settings.icon -%}
+              {%- when 'labo' -%}<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6h10M21 6v12L10 38a3 3 0 0 0 2.6 4.5h22.8A3 3 0 0 0 38 38L27 18V6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14.5 31h19" stroke="currentColor" stroke-width="2.4"/></svg>
+              {%- when 'feuille' -%}<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 8C22 8 10 16 10 30c0 3 .8 6 2 8 2-8 8-14 16-18-6 5-11 11-13 19 15 0 25-12 25-31z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+              {%- else -%}<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {%- endcase -%}
+          </span>
+          <p>{{ block.settings.label }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- if section.settings.cta_text != blank or section.settings.button != blank -%}
+    <div class="vv-rp__cta">
+      {%- if section.settings.cta_text != blank -%}<p>{{ section.settings.cta_text }}</p>{%- endif -%}
+      {%- if section.settings.button != blank -%}<a class="vv-r-btn" href="#MainContent" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">{{ section.settings.button }}</a>{%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "VV R : promesse",
+  "tag": "div",
+  "class": "vv-rp-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "La promesse Vievita" },
+    { "type": "text", "id": "cta_text", "label": "Phrase avant le bouton" },
+    { "type": "text", "id": "button", "label": "Bouton (remonte au bloc d'achat)" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Icône", "settings": [
+      { "type": "select", "id": "icon", "label": "Icône", "default": "labo", "options": [{ "value": "labo", "label": "Labo" }, { "value": "feuille", "label": "Feuille" }, { "value": "bouclier", "label": "Bouclier" }] },
+      { "type": "text", "id": "label", "label": "Texte", "default": "Promesse" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "VV R : promesse" }]
+}
+{% endschema %}

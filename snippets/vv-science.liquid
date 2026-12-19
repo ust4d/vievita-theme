@@ -1,0 +1,71 @@
+{%- comment -%}Vievita : ligne « Ingrédients étudiés » + pop-up façon aurivita.co (cc_nutritional_popup){%- endcomment -%}
+{%- capture vv_laurel -%}<svg class="vv-sci__laurel" viewBox="0 0 14 24" fill="none" aria-hidden="true"><path d="M10.6 1.6C5.6 6.1 3.4 12.6 4.9 22.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="8.1" cy="5" rx="3" ry="1.35" transform="rotate(-34 8.1 5)"/><ellipse cx="6.1" cy="9.3" rx="3.2" ry="1.4" transform="rotate(-18 6.1 9.3)"/><ellipse cx="5.1" cy="13.9" rx="3.2" ry="1.4" transform="rotate(2 5.1 13.9)"/><ellipse cx="5.5" cy="18.4" rx="2.9" ry="1.3" transform="rotate(20 5.5 18.4)"/></g></svg>{%- endcapture -%}
+{%- capture vv_plus -%}<span class="vv-sci__plus" aria-hidden="true"></span>{%- endcapture -%}
+{%- capture vv_ext -%}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h-2v7h7v-2M7 2.5h2.5V5M9.5 2.5L5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>{%- endcapture -%}
+<div class="vv-sci">
+  <button type="button" class="vv-sci__trigger" data-vv-sci-open aria-haspopup="dialog">
+    {{ vv_laurel }}<span>Ingrédients étudiés scientifiquement</span>{{ vv_laurel | replace: 'class="vv-sci__laurel"', 'class="vv-sci__laurel vv-sci__laurel--r"' }}
+  </button>
+  <dialog class="vv-sci__dialog" aria-labelledby="vv-sci-title">
+    <div class="vv-sci__wrap">
+      <button type="button" class="vv-sci__close" data-vv-sci-close aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="vv-sci__modal">
+        <p class="vv-sci__title" id="vv-sci-title">{{ vv_laurel }}Ingrédients étudiés scientifiquement{{ vv_laurel | replace: 'class="vv-sci__laurel"', 'class="vv-sci__laurel vv-sci__laurel--r"' }}</p>
+        <div class="vv-sci__list">
+          <details class="vv-sci__item">
+            <summary>Qu'est-ce que Vievita Cayenne Complexe&nbsp;?{{ vv_plus }}</summary>
+            <div class="vv-sci__panel">
+              <p>Une gélule quotidienne au piment de Cayenne qui soutient une bonne circulation en soutenant la production naturelle d'oxyde nitrique, un signal que votre corps utilise pour garder des vaisseaux en bonne santé.</p>
+              <p>0,25 mg de capsaïcine par portion, dans une gélule qui ne touche jamais vos papilles.</p>
+            </div>
+          </details>
+          <details class="vv-sci__item">
+            <summary>Sur quelles recherches repose la formule&nbsp;?{{ vv_plus }}</summary>
+            <div class="vv-sci__panel">
+              <p>Trois études publiées et relues par des pairs&nbsp;:</p>
+              <div class="vv-sci__studies">
+                <div class="vv-sci__study"><span>Piment et santé du cœur</span><a href="https://linkinghub.elsevier.com/retrieve/pii/S0735109719382063" target="_blank" rel="noopener">Voir {{ vv_ext }}</a></div>
+                <div class="vv-sci__study"><span>Santé des vaisseaux</span><a href="https://www.ahajournals.org/doi/10.1161/01.ATV.0000051384.43104.FC" target="_blank" rel="noopener">Voir {{ vv_ext }}</a></div>
+                <div class="vv-sci__study"><span>Protection des artères</span><a href="https://www.ahajournals.org/doi/10.1161/HYPERTENSIONAHA.121.18778" target="_blank" rel="noopener">Voir {{ vv_ext }}</a></div>
+              </div>
+            </div>
+          </details>
+          <details class="vv-sci__item">
+            <summary>Pourquoi la capsaïcine pour la circulation&nbsp;?{{ vv_plus }}</summary>
+            <div class="vv-sci__panel">
+              <p>La capsaïcine activerait TRPV1, un récepteur situé dans la paroi de vos vaisseaux&nbsp;: la même voie que votre corps utilise pour produire son propre oxyde nitrique et garder une bonne circulation. Au lieu d'un coup de pouce temporaire, vous soutenez le mécanisme à la source.</p>
+            </div>
+          </details>
+          <details class="vv-sci__item">
+            <summary>Est-ce que la formule est sûre&nbsp;?{{ vv_plus }}</summary>
+            <div class="vv-sci__panel">
+              <p>La formule contient de la berbérine&nbsp;: elle est déconseillée aux femmes enceintes ou allaitantes et aux moins de 18 ans. Si vous êtes diabétique, si vous avez un problème de foie ou de cœur, ou si vous prenez un médicament, parlez-en d'abord à votre médecin ou à votre pharmacien.</p>
+              <p>Comme pour tout complément, demandez l'avis de votre médecin avant de commencer, surtout si vous êtes enceinte ou allaitez, si vous prenez un traitement (en particulier un anticoagulant) ou si vous avez un problème de santé comme des reflux ou un ulcère.</p>
+            </div>
+          </details>
+          <details class="vv-sci__item">
+            <summary>Et si ça ne marche pas pour moi&nbsp;?{{ vv_plus }}</summary>
+            <div class="vv-sci__panel">
+              <p>Vous êtes couvert(e) par notre garantie satisfait ou remboursé de 120 jours.</p>
+              <p>Essayez pendant quatre mois entiers&nbsp;: si vous n'êtes pas satisfait(e), on vous rembourse.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const dlg = root.querySelector('dialog');
+    root.querySelector('[data-vv-sci-open]').addEventListener('click', () => { dlg.showModal(); document.documentElement.style.overflow = 'hidden'; });
+    const close = () => dlg.close();
+    root.querySelector('[data-vv-sci-close]').addEventListener('click', close);
+    dlg.addEventListener('click', (e) => { if (!e.target.closest('.vv-sci__wrap')) close(); });
+    dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    // une seule question ouverte à la fois, comme chez Aurivita
+    const items = root.querySelectorAll('.vv-sci__item');
+    items.forEach((d) => d.addEventListener('toggle', () => { if (d.open) items.forEach((o) => { if (o !== d) o.open = false; }); }));
+  })();
+</script>

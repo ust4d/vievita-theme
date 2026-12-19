@@ -1,0 +1,129 @@
+{% comment %}Vievita : « À quoi s'attendre » façon aurivita.co (journey timeline) — onglets semaines + graphique{% endcomment %}
+{%- liquid
+  assign xs = '90,210,370,520' | split: ','
+  assign ys = '215,160,110,75' | split: ','
+-%}
+<section class="vv-ca" style="--vv-ca-pt: {{ section.settings.padding_top }}px; --vv-ca-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-ca__layout">
+    <div class="vv-ca__left">
+      <div class="vv-ca__header">
+        {%- if section.settings.eyebrow != blank -%}<p class="vv-ca__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="vv-ca__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}<p class="vv-ca__desc">{{ section.settings.subtitle }}</p>{%- endif -%}
+      </div>
+      <div class="vv-ca__tabs" role="tablist">
+        {%- for block in section.blocks limit: 4 -%}
+          <button type="button" role="tab" class="vv-ca__tab{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.index0 }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ block.settings.tab }}</button>
+        {%- endfor -%}
+      </div>
+      <div class="vv-ca__details">
+        {%- for block in section.blocks limit: 4 -%}
+          <div class="vv-ca__detail{% if forloop.first %} is-active{% endif %}" role="tabpanel" {{ block.shopify_attributes }}>
+            <h3 class="vv-ca__detail-title">{{ block.settings.title }}</h3>
+            <div class="vv-ca__detail-text">{{ block.settings.text }}</div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- assign has_photos = false -%}
+    {%- for block in section.blocks limit: 4 -%}{%- if block.settings.image != blank or block.settings.image_asset != blank -%}{%- assign has_photos = true -%}{%- endif -%}{%- endfor -%}
+    {%- if has_photos -%}
+    <div class="vv-ca__right vv-ca__photos">
+      {%- for block in section.blocks limit: 4 -%}
+        <figure class="vv-ca__photo{% if forloop.first %} is-active{% endif %}">
+          {%- if block.settings.image_asset != blank -%}
+            <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="1200" height="1200" loading="lazy">
+          {%- elsif block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 560px, 100vw', widths: '500, 800, 1200', alt: block.settings.title }}
+          {%- endif -%}
+          <figcaption class="vv-ca__photo-tag"><small>Étape {{ forloop.index }}</small>{{ block.settings.tab }}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+    {%- else -%}
+    <div class="vv-ca__right">
+      <svg class="vv-ca__chart" viewBox="0 0 565 320" role="img" aria-label="{{ section.settings.title | escape }}">
+        {%- for y in (0..3) -%}
+          {%- assign gy = y | times: 55 | plus: 70 -%}
+          <line x1="60" x2="545" y1="{{ gy }}" y2="{{ gy }}" class="vv-ca__grid"/>
+        {%- endfor -%}
+        <line x1="60" x2="60" y1="40" y2="255" class="vv-ca__axis"/>
+        <line x1="60" x2="545" y1="255" y2="255" class="vv-ca__axis"/>
+        <text x="36" y="148" class="vv-ca__ylabel" transform="rotate(-90 36 148)">{{ section.settings.y_label }}</text>
+        <polyline class="vv-ca__line" points="{% for block in section.blocks limit: 4 %}{{ xs[forloop.index0] | append: ',' | append: ys[forloop.index0] | append: ' ' }}{% endfor %}"/>
+        {%- for block in section.blocks limit: 4 -%}
+          {%- assign i = forloop.index0 -%}
+          <circle cx="{{ xs[i] }}" cy="{{ ys[i] }}" r="5" class="vv-ca__dot"/>
+          <text x="{{ xs[i] }}" y="282" class="vv-ca__xlabel">{{ block.settings.tab }}</text>
+        {%- endfor -%}
+        {%- for block in section.blocks limit: 4 -%}
+          {%- assign i = forloop.index0 -%}
+          {%- assign bx = xs[i] | plus: 0 -%}
+          {%- if bx > 470 -%}{%- assign bx = 470 -%}{%- endif -%}
+          {%- if bx < 105 -%}{%- assign bx = 105 -%}{%- endif -%}
+          {%- assign by = ys[i] | minus: 15 -%}
+          {%- if by < 62 -%}{%- assign by = 62 -%}{%- endif -%}
+          <g class="vv-ca__badge{% if forloop.first %} is-active{% endif %}" data-i="{{ i }}">
+            <circle cx="{{ bx }}" cy="{{ by }}" r="46" class="vv-ca__badge-bg"/>
+            <circle cx="{{ bx }}" cy="{{ by }}" r="41" class="vv-ca__badge-ring"/>
+            <text x="{{ bx }}" y="{{ by | minus: 4 }}" class="vv-ca__badge-title">{{ block.settings.badge }}</text>
+            <text x="{{ bx }}" y="{{ by | plus: 14 }}" class="vv-ca__badge-sub">{{ block.settings.badge_sub }}</text>
+          </g>
+        {%- endfor -%}
+      </svg>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const tabs = root.querySelectorAll('.vv-ca__tab');
+    const details = root.querySelectorAll('.vv-ca__detail');
+    const badges = root.querySelectorAll('.vv-ca__badge');
+    const photos = root.querySelectorAll('.vv-ca__photo');
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      const i = +t.dataset.i;
+      tabs.forEach((x) => { x.classList.toggle('is-active', x === t); x.setAttribute('aria-selected', x === t); });
+      details.forEach((d, k) => d.classList.toggle('is-active', k === i));
+      badges.forEach((b, k) => b.classList.toggle('is-active', k === i));
+      photos.forEach((p, k) => p.classList.toggle('is-active', k === i));
+    }));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VV · Calendrier",
+  "tag": "div",
+  "class": "vv-ca-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Petit titre", "default": "CALENDRIER" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "À quoi s'attendre" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre" },
+    { "type": "text", "id": "y_label", "label": "Légende de l'axe vertical", "default": "Régularité" },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "week",
+      "name": "Semaine",
+      "settings": [
+        { "type": "text", "id": "tab", "label": "Onglet", "default": "Semaine 1" },
+        { "type": "image_picker", "id": "image", "label": "Photo (carrée) — remplace le graphique si au moins une photo est mise" },
+        { "type": "text", "id": "image_asset", "label": "Photo du thème (nom du fichier, prioritaire sur la photo)" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Titre" },
+        { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Texte.</p>" },
+        { "type": "text", "id": "badge", "label": "Pastille du graphique (1 mot)", "default": "Étape" },
+        { "type": "text", "id": "badge_sub", "label": "Petit texte de la pastille" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "VV · Calendrier", "blocks": [{ "type": "week" }, { "type": "week" }, { "type": "week" }, { "type": "week" }] }]
+}
+{% endschema %}

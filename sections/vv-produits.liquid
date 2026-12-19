@@ -1,0 +1,52 @@
+{%- comment -%} Vievita : « Deux façons de soutenir votre cœur » (aurivita.co, cartes produit avec bouton Ajouter au panier).
+Mobile : les cartes défilent. {%- endcomment -%}
+<section class="vv-pr" id="nos-produits">
+  <div class="vv-pr__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="vv-pr__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="vv-pr__title">{{ section.settings.title }}{% if section.settings.title_2 != blank %} <span>{{ section.settings.title_2 }}</span>{% endif %}</h2>
+    {%- if section.settings.subtitle != blank -%}<p class="vv-pr__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+    <div class="vv-pr__track">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- if p != blank -%}
+          <div class="vv-pr__card" {{ block.shopify_attributes }}>
+            <a class="vv-pr__img" href="{{ p.url }}">
+              {%- if p.featured_image -%}
+                {{ p.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 85vw', alt: p.title }}
+              {%- else -%}<span class="vv-pr__ph">[Photo : {{ p.title }}]</span>{%- endif -%}
+            </a>
+            <div class="vv-pr__body">
+              <p class="vv-pr__rating"><span aria-hidden="true">★★★★★</span> {{ block.settings.rating }}</p>
+              <h3 class="vv-pr__name"><a href="{{ p.url }}">{{ block.settings.name | default: p.title }}</a></h3>
+              <p class="vv-pr__txt">{{ block.settings.text }}</p>
+              <p class="vv-pr__price">{{ p.price | money }}{% if p.compare_at_price > p.price %} <s>{{ p.compare_at_price | money }}</s>{% endif %}</p>
+              <form method="post" action="{{ routes.cart_add_url }}">
+                <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+                <button class="vv-pr__btn" type="submit"{% unless p.available %} disabled{% endunless %}>{{ section.settings.button_label }}</button>
+              </form>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vievita : nos produits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "NOS PRODUITS" },
+    { "type": "text", "id": "title", "label": "Titre (ligne 1)" },
+    { "type": "text", "id": "title_2", "label": "Titre (ligne 2, en rouge)" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre" },
+    { "type": "text", "id": "button_label", "label": "Bouton", "default": "Ajouter au panier" }
+  ],
+  "blocks": [ { "type": "produit", "name": "Produit", "settings": [
+    { "type": "product", "id": "product", "label": "Produit" },
+    { "type": "text", "id": "name", "label": "Nom affiché (si vide : nom du produit)" },
+    { "type": "text", "id": "rating", "label": "Note", "default": "Noté [Note] / 5,0" },
+    { "type": "text", "id": "text", "label": "Texte court" } ] } ],
+  "presets": [ { "name": "Vievita : nos produits" } ]
+}
+{% endschema %}

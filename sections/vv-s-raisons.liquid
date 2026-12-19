@@ -1,0 +1,30 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : « N raisons » — carrousel de cartes photo + bouton.{% endcomment %}
+<section class="vvs-ra" id="vvs-ra-{{ section.id }}">
+  <p class="vvs-pill">{{ section.settings.pill }}</p>
+  <h2 class="vvs-title">{{ section.settings.title }}</h2>
+  <div class="vvs-ra__track">
+    {%- for block in section.blocks -%}
+      <article class="vvs-ra__card" {{ block.shopify_attributes }}>
+        <div class="vvs-ra__img">
+          {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: '' }}
+          {%- elsif block.settings.image_asset != blank -%}<img src="{{ block.settings.image_asset | asset_url }}" alt="" loading="lazy">
+          {%- else -%}<span class="vvs-ph">[Photo]</span>{%- endif -%}
+        </div>
+        <div class="vvs-ra__body"><span class="vvs-ra__n">Raison {{ forloop.index }}</span><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+      </article>
+    {%- endfor -%}
+  </div>
+  <div class="vvs-ra__nav"><button type="button" data-d="-1" aria-label="Précédent">‹</button><span class="vvs-ra__dots">{%- for block in section.blocks -%}<i{% if forloop.first %} class="is-on"{% endif %}></i>{%- endfor -%}</span><button type="button" data-d="1" aria-label="Suivant">›</button></div>
+  <div class="vvs-center"><a class="vvs-btn vvs-btn--wide" href="#MainContent" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">{{ section.settings.button }}</a>
+  <p class="vvs-gt vvs-gt--dark">{% render 'vv-s-icone-bouclier' %} {{ section.settings.guarantee }}</p></div>
+</section>
+<script>(function(){var r=document.getElementById('vvs-ra-{{ section.id }}');if(!r)return;var t=r.querySelector('.vvs-ra__track'),d=r.querySelectorAll('.vvs-ra__dots i');
+r.querySelectorAll('.vvs-ra__nav button').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('.vvs-ra__card');t.scrollBy({left:(c.offsetWidth+20)*+b.dataset.d,behavior:'smooth'});});});
+t.addEventListener('scroll',function(){var m=t.scrollWidth-t.clientWidth,i=m>0?Math.round(t.scrollLeft/m*(d.length-1)):0;d.forEach(function(x,k){x.classList.toggle('is-on',k===i);});},{passive:true});})();</script>
+{% schema %}
+{"name":"VV S : raisons","tag":"div","class":"vvs-section","settings":[
+{"type":"text","id":"pill","label":"Étiquette","default":"5 raisons"},{"type":"text","id":"title","label":"Titre","default":"Titre"},
+{"type":"text","id":"button","label":"Bouton","default":"Essayer sans risque"},{"type":"text","id":"guarantee","label":"Ligne garantie","default":"Satisfait ou remboursé 120 jours"}],
+"blocks":[{"type":"raison","name":"Raison","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"image_asset","label":"Ou : fichier du thème"},{"type":"text","id":"title","label":"Titre"},{"type":"textarea","id":"text","label":"Texte"}]}],
+"max_blocks":6,"presets":[{"name":"VV S : raisons"}]}
+{% endschema %}

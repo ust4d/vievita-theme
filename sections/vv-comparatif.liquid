@@ -1,0 +1,104 @@
+{% comment %}Vievita : comparatif façon aurivita.co (aurivita_vs_other_brands) — libellés + carte marque + carte « autres marques »{% endcomment %}
+{%- capture check -%}<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2"/></svg>{%- endcapture -%}
+{%- capture cross -%}<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fff" stroke-width="1.8"/></svg>{%- endcapture -%}
+{%- assign logo = section.settings.logo | default: settings.logo -%}
+{%- assign pack = section.settings.product_image | default: product.featured_image -%}
+<section class="vv-cp{% if section.settings.no_labels %} vv-cp--nolabels{% endif %}" style="--vv-cp-pt: {{ section.settings.padding_top }}px; --vv-cp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-cp__inner">
+    <div class="vv-cp__header">
+      {%- if section.settings.eyebrow != blank -%}<p class="vv-cp__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="vv-cp__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="vv-cp__subtitle">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+
+    <div class="vv-cp__grid">
+      <div class="vv-cp__labels" aria-hidden="true">
+        {%- for block in section.blocks -%}<div class="vv-cp__label">{{ block.settings.label }}</div>{%- endfor -%}
+      </div>
+      <div class="vv-cp__cards">
+        <article class="vv-cp__card vv-cp__card--brand">
+          <div class="vv-cp__head">
+            {%- if logo != blank -%}
+              {{ logo | image_url: width: 300 | image_tag: class: 'vv-cp__logo', alt: shop.name, loading: 'lazy' }}
+            {%- else -%}<span class="vv-cp__brand-name">{{ shop.name }}</span>{%- endif -%}
+            {%- if pack != blank -%}
+              <span class="vv-cp__pack">{{ pack | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}</span>
+            {%- endif -%}
+          </div>
+          <div class="vv-cp__rows">
+            {%- for block in section.blocks -%}
+              <div class="vv-cp__row" {{ block.shopify_attributes }}>
+                <span class="vv-cp__icon vv-cp__icon--check">{{ check }}</span>
+                <div><span class="vv-cp__mlabel">{{ block.settings.label }}</span>{{ block.settings.brand }}</div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </article>
+        <article class="vv-cp__card vv-cp__card--other">
+          <div class="vv-cp__head"><span class="vv-cp__other-title">{{ section.settings.other_title }}</span></div>
+          <div class="vv-cp__rows">
+            {%- for block in section.blocks -%}
+              <div class="vv-cp__row">
+                <span class="vv-cp__icon vv-cp__icon--x">{{ cross }}</span>
+                <div><span class="vv-cp__mlabel">{{ block.settings.label }}</span>{{ block.settings.other }}</div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  /* Comparatif mobile : points de navigation sous les cartes (comme le concurrent) */
+  (function () {
+    document.querySelectorAll('.vv-cp__cards').forEach(function (track) {
+      if (track.dataset.vvDots) return; track.dataset.vvDots = '1';
+      var cards = track.querySelectorAll('.vv-cp__card'); if (cards.length < 2) return;
+      var dots = document.createElement('div'); dots.className = 'vv-cp__dots';
+      cards.forEach(function (c, i) {
+        var d = document.createElement('span'); if (i === 0) d.className = 'is-active';
+        d.addEventListener('click', function () { track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: 'smooth' }); });
+        dots.appendChild(d);
+      });
+      track.closest('.vv-cp__grid').after(dots);
+      track.addEventListener('scroll', function () {
+        var max = track.scrollWidth - track.clientWidth;
+        var i = max > 0 ? Math.round(track.scrollLeft / max * (cards.length - 1)) : 0;
+        dots.querySelectorAll('span').forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+      }, { passive: true });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VV · Comparatif",
+  "tag": "div",
+  "class": "vv-cp-section",
+  "settings": [
+    { "type": "checkbox", "id": "no_labels", "label": "Sans colonne de libellés (version accueil)", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Petit titre", "default": "VIEVITA VS. LES AUTRES MARQUES" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Pourquoi Vievita, et pas un sachet comme les autres" },
+    { "type": "text", "id": "subtitle", "label": "Sous-titre", "default": "Les détails que les autres oublient." },
+    { "type": "image_picker", "id": "logo", "label": "Logo (sinon : logo du thème)" },
+    { "type": "image_picker", "id": "product_image", "label": "Sachet (sinon : photo du produit)" },
+    { "type": "text", "id": "other_title", "label": "Titre de la colonne de droite", "default": "Autres marques" },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Ligne",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Critère", "default": "Critère" },
+        { "type": "text", "id": "brand", "label": "Vievita", "default": "Ce que fait Vievita" },
+        { "type": "text", "id": "other", "label": "Autres marques", "default": "Ce que font les autres" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "VV · Comparatif", "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

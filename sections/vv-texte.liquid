@@ -1,0 +1,53 @@
+{%- comment -%} Vievita : bloc de texte des pages par angle d'Aurivita (« Le signal d'alerte », « Arrêtez de courir après le moment »).
+Deux présentations : image en bas (signal d'alerte) ou image en haut + texte dans une carte rose (moment). {%- endcomment -%}
+{%- capture img -%}
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 820px, 100vw' }}
+  {%- else -%}
+    <span class="vv-tx__ph">[Image : {{ section.settings.image_label | default: 'photo' }}]</span>
+  {%- endif -%}
+{%- endcapture -%}
+<section class="vv-tx vv-tx--{{ section.settings.fond }} vv-tx--{{ section.settings.align }} vv-tx--pos-{{ section.settings.image_position }}" style="--vv-tx-pt: {{ section.settings.padding_top }}px; --vv-tx-pb: {{ section.settings.padding_bottom }}px;">
+  {%- if section.settings.image_position == 'above' -%}<div class="vv-tx__img vv-tx__img--above">{{ img }}</div>{%- endif -%}
+  <div class="vv-tx__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="vv-tx__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.title != blank -%}<h2 class="vv-tx__title">{{ section.settings.title }}{% if section.settings.title_2 != blank %} <span>{{ section.settings.title_2 }}</span>{% endif %}</h2>{%- endif -%}
+    {%- if section.settings.image_position == 'top' -%}
+      <div class="vv-tx__img vv-tx__img--top">{{ img }}</div>
+      <div class="vv-tx__card">
+        {%- if section.settings.text != blank -%}<div class="vv-tx__text">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.signature != blank -%}<p class="vv-tx__sign">{{ section.settings.signature }}</p>{%- endif -%}
+      </div>
+    {%- else -%}
+      {%- if section.settings.text != blank -%}<div class="vv-tx__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.signature != blank -%}<p class="vv-tx__sign">{{ section.settings.signature }}</p>{%- endif -%}
+      {%- if section.settings.image_position == 'bottom' -%}<div class="vv-tx__img">{{ img }}</div>{%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vievita : texte",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Surtitre" },
+    { "type": "text", "id": "title", "label": "Titre" },
+    { "type": "text", "id": "title_2", "label": "Titre (suite, en rouge, facultatif)" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "text", "id": "signature", "label": "Signature (facultatif)" },
+    { "type": "select", "id": "align", "label": "Titre", "default": "left",
+      "options": [ { "value": "left", "label": "À gauche" }, { "value": "center", "label": "Centré" } ] },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_label", "label": "Description de l'image (si vide)" },
+    { "type": "select", "id": "image_position", "label": "Présentation", "default": "none",
+      "options": [ { "value": "none", "label": "Sans image" }, { "value": "bottom", "label": "Image sous le texte" },
+                   { "value": "top", "label": "Image au-dessus, texte dans une carte" },
+                   { "value": "above", "label": "Grande image en haut, titre et texte centrés" } ] },
+    { "type": "select", "id": "fond", "label": "Fond", "default": "rose",
+      "options": [ { "value": "rose", "label": "Rose clair" }, { "value": "blanc", "label": "Blanc" } ] },
+    { "type": "range", "id": "padding_top", "label": "Marge haute", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge basse", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "presets": [ { "name": "Vievita : texte" } ]
+}
+{% endschema %}

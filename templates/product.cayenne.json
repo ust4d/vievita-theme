@@ -1,0 +1,3558 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vv_note": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<a href=\"#avis\" class=\"vv-rating\"><span class=\"vv-rating__stars\" aria-hidden=\"true\">★★★★★</span><span><strong>4,6 / 5,0</strong> | (782 avis)</span></a>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "text_zLqMQw": {
+          "type": "text",
+          "name": "Titre",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<h1>{{ product.title }}</h1>",
+            "text_style": "h3",
+            "paragraph_font_size": "normal",
+            "font_weight": 500,
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "show_read_more": false,
+            "read_more_length": 200,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 6,
+            "additional_class": "vv-title"
+          },
+          "blocks": {}
+        },
+        "text_yQdqF8": {
+          "type": "text",
+          "name": "Texte",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<p>Un soutien quotidien pour une bonne circulation sanguine, une tension artérielle normale et une bonne santé cardiaque.</p>",
+            "text_style": "paragraph",
+            "paragraph_font_size": "large",
+            "font_weight": 400,
+            "alignment": "left",
+            "alignment_mobile": "left",
+            "show_read_more": false,
+            "read_more_length": 80,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 4,
+            "additional_class": "vv-sub"
+          },
+          "blocks": {}
+        },
+        "group_QH4Wig": {
+          "type": "group",
+          "name": "Encadré rose",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": true,
+            "card_link": "",
+            "color_scheme": "scheme-vv-rose",
+            "show_card_border": false,
+            "layout_type": "flex",
+            "width_desktop": 100,
+            "layout_direction_desktop": "column",
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 10,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "flex-start",
+            "layout_align_items_desktop": "flex-start",
+            "same_as_desktop": true,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 1,
+            "layout_gap_mobile": 10,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": false,
+            "padding_horizontal": 18,
+            "padding_vertical": 16,
+            "padding_horizontal_mobile": 16,
+            "padding_vertical_mobile": 14,
+            "margin_top": 6,
+            "margin_bottom": 6,
+            "additional_class": "vv-checks"
+          },
+          "blocks": {
+            "icon_with_text_pmdG6L": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Soutient la santé cardiovasculaire</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_VcUzPL": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Soutient la production d'oxyde nitrique</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_ellelui": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Pour les femmes et les hommes</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_Bq7mMB": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>1 gélule, deux fois par jour, au repas</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "icon_with_text_vv4": {
+              "type": "icon-with-text",
+              "name": "Icône avec texte",
+              "disabled": true,
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "layout_direction_desktop": "row",
+                "layout_gap_desktop": 10,
+                "same_as_desktop": true,
+                "layout_direction_mobile": "row",
+                "layout_gap_mobile": 10,
+                "icon_type": "icon",
+                "icon": "check",
+                "icon_custom": "",
+                "icon_size": 18,
+                "icon_position": "start",
+                "text": "<p>Testé par un laboratoire indépendant [à confirmer]</p>",
+                "text_style": "paragraph",
+                "font_weight": 400,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "vv_labo": {
+              "type": "custom-code",
+              "disabled": true,
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "custom_liquid": "<div class=\"vv-lab\"><span class=\"vv-lab__left\"><span class=\"vv-lab__icon\">✓</span><span><strong>Analysé par [Nom du labo]</strong> <em>[Mois année]</em><br><small>[Nombre] substances recherchées</small></span></span><span class=\"vv-lab__link\">Voir le rapport →</span></div>",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "vv_science": {
+              "type": "custom-code",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "custom_liquid": "{% render 'vv-science' %}",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "icon_with_text_pmdG6L",
+            "icon_with_text_VcUzPL",
+            "icon_with_text_ellelui",
+            "icon_with_text_Bq7mMB",
+            "icon_with_text_vv4",
+            "vv_labo",
+            "vv_science"
+          ]
+        },
+        "product_form_grYQk6": {
+          "type": "_product-form",
+          "name": "Formulaire de produit",
+          "settings": {},
+          "blocks": {
+            "product_variant_picker_xWC3wF": {
+              "type": "_product-variant-picker",
+              "name": "Sélecteur de variantes",
+              "settings": {
+                "show_option_name": true,
+                "show_selected_value": true,
+                "variant_picker_type": "buttons",
+                "show_swatches": true,
+                "swatches_size": "normal",
+                "swatches_rounded": true,
+                "margin_top": 0,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {
+                "product-variant-popup": {
+                  "type": "_product-variant-popup",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "show_on_option_name": "Taille",
+                    "popup_opener_type": "button",
+                    "button_style": "tertiary",
+                    "button_label": "Guide des tailles",
+                    "icon": "straighten",
+                    "icon_custom": "",
+                    "icon_position": "end",
+                    "color_scheme": "scheme-1",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_LfyX9A": {
+                      "type": "text",
+                      "name": "Titre",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<h1>Guide des tailles</h1>",
+                        "text_style": "h3",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 200,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 10,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    },
+                    "text_99rHbT": {
+                      "type": "text",
+                      "name": "Texte",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 200,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_LfyX9A",
+                    "text_99rHbT"
+                  ]
+                }
+              },
+              "block_order": []
+            },
+            "vv_stock": {
+              "type": "text",
+              "name": "En stock",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p><strong>En stock</strong> – Prêt pour une <u>expédition le jour même</u></p>",
+                "text_style": "paragraph",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "center",
+                "alignment_mobile": "center",
+                "show_read_more": false,
+                "read_more_length": 80,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 4,
+                "margin_bottom": 8,
+                "additional_class": "vv-stock"
+              },
+              "blocks": {}
+            },
+            "product-add-to-cart-button": {
+              "type": "_product-add-to-cart-button",
+              "static": true,
+              "settings": {
+                "enable_sticky_add_to_cart": true,
+                "button_style": "primary",
+                "show_price": true,
+                "icon": "none",
+                "icon_custom": "",
+                "icon_position": "end",
+                "enable_preorder": false,
+                "enable_preorder_on_empty_stock_only": true,
+                "preorder_cart_message": "Livraison à partir du JJ/MM",
+                "additional_class": "vv-atc"
+              },
+              "blocks": {
+                "product-quantity-selector": {
+                  "type": "_product-quantity-selector",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                },
+                "add-to-wishlist-button": {
+                  "type": "_add-to-wishlist-button",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "accelerated-checkout": {
+              "type": "_accelerated-checkout",
+              "disabled": true,
+              "static": true,
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "full_width": true,
+                "button_style": "primary",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_variant_picker_xWC3wF",
+            "vv_stock"
+          ]
+        },
+        "vv_garantie_ligne": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<p class=\"vv-guarantee-line\"><span aria-hidden=\"true\">🛡</span> Satisfait ou remboursé 120 jours</p>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "payment_methods_khjTAV": {
+          "type": "payment-methods",
+          "name": "Icônes de paiement",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "alignment_desktop": "center",
+            "alignment_mobile": "center",
+            "icon_size": 30,
+            "margin_top": 0,
+            "margin_bottom": 6,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "accordions_KKUaHK": {
+          "type": "accordions",
+          "name": "Accordéons",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "icon": "add",
+            "accordion_padding": "medium",
+            "dividers": true,
+            "additional_class": "vv-acc"
+          },
+          "blocks": {
+            "accordion_tJcRGm": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Ce que c'est",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": true,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "text_NJUacQ": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Une gélule au piment de Cayenne, à prendre chaque jour, qui aide à garder des vaisseaux en bonne santé et un sang qui circule bien.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_NJUacQ"
+              ]
+            },
+            "accordion_pourqui": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "C'est pour qui ?",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "text_pourqui": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Pour les femmes et les hommes qui veulent prendre soin de leur circulation, de leur cœur et de leur énergie, surtout à partir de 40 ans.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_pourqui"
+              ]
+            },
+            "accordion_GqDgL3": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Ce qu'il y a dedans",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "text_FxNmVn": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p><strong>0,25 mg de capsaïcine par portion</strong> (issue du piment de Cayenne), plus curcuma, aubépine, betterave, cannelle, berbérine, ginseng, poivre noir et vitamines D3, K2 et E.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_FxNmVn"
+              ]
+            },
+            "accordion_gU7QYn": {
+              "type": "_accordion",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Comment le prendre",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "text_zgU7ap": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>1 gélule matin et soir, pendant le repas, avec un verre d'eau.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 200,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_zgU7ap"
+              ]
+            },
+            "accordion_quand": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Quand vais-je sentir une différence ?",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "text_quand": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Une douce chaleur peut se sentir dès les premiers jours. Pour le reste, comptez au moins 10 semaines de prise quotidienne : c'est la régularité qui compte.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_quand"
+              ]
+            },
+            "accordion_vv4": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Livraison et retours",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "text_vv4": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Expédié sous 24 h. Livraison en France en 4 à 7 jours, avec suivi.</p><p>Satisfait ou remboursé pendant 120 jours.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_vv4"
+              ]
+            },
+            "accordion_surete": {
+              "type": "_accordion",
+              "name": "Accordéon",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "heading": "Est-ce sans danger ?",
+                "heading_tag": "p",
+                "heading_style": "paragraph",
+                "open_by_default": false,
+                "icon": "none",
+                "icon_custom": "",
+                "additional_class": ""
+              },
+              "blocks": {
+                "text_surete": {
+                  "type": "text",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>La formule contient de la berbérine : elle est déconseillée aux femmes enceintes ou allaitantes et aux moins de 18 ans. Si vous êtes diabétique, si vous avez un problème de foie ou de cœur, ou si vous prenez un médicament, parlez-en d'abord à votre médecin ou à votre pharmacien.</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_surete"
+              ]
+            }
+          },
+          "block_order": [
+            "accordion_tJcRGm",
+            "accordion_pourqui",
+            "accordion_GqDgL3",
+            "accordion_gU7QYn",
+            "accordion_quand",
+            "accordion_vv4",
+            "accordion_surete"
+          ]
+        },
+        "vv_garantie_bloc": {
+          "type": "custom-code",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "custom_liquid": "<div class=\"vv-guarantee\"><p class=\"vv-guarantee__title\">Garantie 120 jours</p><p class=\"vv-guarantee__lead\">Prenez quatre mois pour décider. C'est pour nous.</p><p>Soutenir sa circulation demande un peu de temps, alors on vous en laisse largement. Prenez Vievita pendant 120 jours : si vous n'êtes pas satisfait(e), on vous rembourse.</p><div class=\"vv-guarantee__seal\">{% render 'vv-badge-garantie' %}</div></div>",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "rating_stars_Krck47": {
+          "type": "rating-stars",
+          "name": "Étoiles d'avis",
+          "disabled": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "product": "{{ closest.product }}",
+            "hide_rating_when_no_reviews": true,
+            "rating": 4.5,
+            "display_mode": "default",
+            "show_note": true,
+            "show_review_count": true,
+            "review_count": 123,
+            "link": "#reviews",
+            "margin_top": 10,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "price_yEeMeb": {
+          "type": "product-price",
+          "name": "Prix",
+          "disabled": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "product": "{{ closest.product }}",
+            "sales_badge": "percentage",
+            "show_sales_badge_text": false,
+            "show_unit_price": false,
+            "text_style": "paragraph",
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "cross_sells_aTCLUA": {
+          "type": "cross-sells",
+          "name": "t:cross_sells",
+          "disabled": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "products": "{{ closest.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value }}",
+            "max_products": 3,
+            "layout_type": "stacked",
+            "per_page_desktop": 1,
+            "per_page_mobile": "1",
+            "gap": 15,
+            "show_arrows": false,
+            "arrows_button_style": "secondary",
+            "show_pagination": true,
+            "rewind": true,
+            "autoplay": false,
+            "autoplay_speed": 4,
+            "display_mode": "row",
+            "color_scheme": "",
+            "show_card_border": true,
+            "show_image": true,
+            "image_width": 75,
+            "image_ratio": "adapt",
+            "show_product_label": false,
+            "show_options_label": false,
+            "price_position": "next_to_title",
+            "button_position": "next_to_variant_select",
+            "button_content_type": "text",
+            "button_content_icon": "add",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "product_media_gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "hide_variants": false,
+            "media_display": "carrousel",
+            "media_ratio": "1 / 1",
+            "media_rounded": true,
+            "enable_zoom": true,
+            "grid_columns": "2",
+            "grid_gap": 10,
+            "main_image_full_width": true,
+            "show_a_bit_of_next_image_on_mobile": false,
+            "show_arrows": true,
+            "arrows_button_style": "secondary",
+            "show_pagination": true,
+            "show_thumbnails": true,
+            "show_thumbnails_on_display": "desktop_only",
+            "thumbnails_position": "left",
+            "thumbnails_column_width": 80,
+            "thumbnails_show_arrows": true,
+            "thumbnails_arrows_button_style": "tertiary",
+            "video_loop": true,
+            "enable_video_controls": false,
+            "show_badges": true,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "vv_stockbar": {
+          "type": "vv-stock-bar",
+          "name": "Barre de stock vendu",
+          "settings": {
+            "lot": 500,
+            "min_pct": 50,
+            "label": "vendu",
+            "margin_top": 4,
+            "margin_bottom": 4
+          }
+        }
+      },
+      "block_order": [
+        "vv_note",
+        "text_zLqMQw",
+        "text_yQdqF8",
+        "group_QH4Wig",
+        "vv_stockbar",
+        "product_form_grYQk6",
+        "vv_garantie_ligne",
+        "payment_methods_khjTAV",
+        "accordions_KKUaHK",
+        "vv_garantie_bloc",
+        "rating_stars_Krck47",
+        "price_yEeMeb",
+        "cross_sells_aTCLUA"
+      ],
+      "settings": {
+        "color_scheme": "scheme-vv-cayenne",
+        "show_product_info_card": false,
+        "color_scheme_product_info": "",
+        "image_position": "row",
+        "product_info_width": 50,
+        "gap": 50,
+        "carrousel_sticky": true,
+        "product_info_sticky": true,
+        "carrousel_full_width": true,
+        "padding_top": 30,
+        "padding_bottom": 50,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "anchor_id": ""
+      }
+    },
+    "vv_bandeau": {
+      "type": "vv-bandeau",
+      "blocks": {
+        "texte_1": {
+          "type": "item",
+          "settings": {
+            "text": "Ingrédients étudiés scientifiquement"
+          }
+        },
+        "texte_2": {
+          "type": "item",
+          "settings": {
+            "text": "Bien-être sur le long terme"
+          }
+        },
+        "texte_3": {
+          "type": "item",
+          "settings": {
+            "text": "Formule propre et de qualité"
+          }
+        },
+        "texte_4": {
+          "type": "item",
+          "settings": {
+            "text": "Essayez sans risque dès aujourd'hui"
+          }
+        },
+        "texte_5": {
+          "type": "item",
+          "settings": {
+            "text": "Satisfait ou remboursé 120 jours"
+          }
+        }
+      },
+      "block_order": [
+        "texte_1",
+        "texte_2",
+        "texte_3",
+        "texte_4",
+        "texte_5"
+      ],
+      "settings": {
+        "speed": 28
+      }
+    },
+    "vv_elle_lui": {
+      "type": "vv-elle-lui",
+      "blocks": {
+        "elle": {
+          "type": "carte",
+          "settings": {
+            "label": "Pour elle",
+            "image_asset": "vv-elle.jpg",
+            "title": "Tout s'accélère à la ménopause",
+            "text": "<p>Chez la femme, les vaisseaux restent souples plus longtemps. Puis la baisse s'accélère après la ménopause.</p>",
+            "items": "Mains et pieds souvent froids\nJambes lourdes en fin de journée\nÉnergie en dents de scie"
+          }
+        },
+        "lui": {
+          "type": "carte",
+          "settings": {
+            "label": "Pour lui",
+            "image_asset": "vv-lui.jpg",
+            "title": "Ça commence dès 40 ans",
+            "text": "<p>Chez l'homme, la baisse démarre environ dix ans plus tôt. Elle avance doucement, sans prévenir.</p>",
+            "items": "Coup de barre en plein après-midi\nRécupération plus lente après l'effort\nMoins d'entrain qu'avant"
+          }
+        }
+      },
+      "block_order": [
+        "elle",
+        "lui"
+      ],
+      "settings": {
+        "eyebrow": "ELLE ET LUI",
+        "title": "La circulation change avec l'âge. Pas au même moment pour elle et pour lui.",
+        "text": "<p>Vos vaisseaux fabriquent de l'oxyde nitrique, le signal qui leur dit de s'ouvrir. Avec les années, ils en fabriquent moins.</p>",
+        "footer": "<p>Le besoin est le même : des vaisseaux en forme. Vievita les soutient chaque jour, chez l'un comme chez l'autre.</p>",
+        "source": "Source : Moreau KL, Hildreth KL. Advances in Vascular Medicine, 2014. Ces signes peuvent avoir d'autres causes : s'ils durent, parlez-en à votre médecin.",
+        "sombre": false,
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "disabled": true
+    },
+    "vv_probleme": {
+      "type": "vv-probleme",
+      "blocks": {
+        "onglet_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Inflammation",
+            "image": "shopify://shop_images/vv-probleme-genou.jpg",
+            "dot": true,
+            "dot_x": 43,
+            "dot_y": 54,
+            "text": "<p>C'est l'étincelle. Une inflammation de bas niveau abîme l'intérieur de vos artères bien avant que quoi que ce soit ne se voie. Près de la moitié des personnes hospitalisées pour une maladie des artères du cœur avaient pourtant un « mauvais » cholestérol bas (moins de 1 g/L).</p>",
+            "source": "Ridker PM et al. NEJM, 1997 ; Sachdeva A et al. American Heart Journal, 2009."
+          }
+        },
+        "onglet_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Paroi des vaisseaux fragilisée",
+            "image": "shopify://shop_images/vv-probleme-tasse.jpg",
+            "dot": true,
+            "dot_x": 49,
+            "dot_y": 60,
+            "text": "<p>La paroi intérieure de vos vaisseaux produit peu à peu moins d'oxyde nitrique, la molécule qui leur dit de se détendre et de s'ouvrir. C'est l'un des tout premiers signes que les médecins peuvent mesurer.</p>",
+            "source": "Bonetti PO, Lerman LO, Lerman A. ATVB, 2003."
+          }
+        },
+        "onglet_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Tension élevée",
+            "image": "shopify://shop_images/vv-probleme-tension-v2.jpg",
+            "dot": true,
+            "dot_x": 48,
+            "dot_y": 55,
+            "text": "<p>Environ 6 personnes sur 10 qui arrêtent leur traitement contre la tension repassent au-dessus du seuil en 6 mois. La tension reflète souvent un problème plus profond : une paroi de vaisseaux qui se détend moins bien. C'est cette paroi qu'il faut soutenir chaque jour. Vous prenez un traitement ? Ne l'arrêtez pas, et demandez l'avis de votre médecin avant d'ajouter un complément.</p>",
+            "source": "van der Wardt V et al. Journal of Hypertension, 2017."
+          }
+        },
+        "onglet_4": {
+          "type": "tab",
+          "settings": {
+            "label": "Cholestérol élevé",
+            "image": "shopify://shop_images/vv-probleme-frites.jpg",
+            "dot": false,
+            "dot_x": 50,
+            "dot_y": 50,
+            "text": "<p>Quand une prise de sang montre un cholestérol élevé, la plaque s'accumule souvent depuis des années. Faire baisser ce chiffre est important. Mais tout commence plus tôt, dans la paroi de vos vaisseaux.</p>",
+            "source": "Libby P et al. Nature Reviews Disease Primers, 2019."
+          }
+        }
+      },
+      "block_order": [
+        "onglet_1",
+        "onglet_2",
+        "onglet_3",
+        "onglet_4"
+      ],
+      "settings": {
+        "eyebrow": "LE PROBLÈME",
+        "title": "Les premiers signes des maladies cardiovasculaires",
+        "text": "<p>Le stress et l'alimentation moderne entretiennent une légère inflammation permanente dans le corps. Plus on avance en âge, plus ça compte. Regardez quelles étapes arrivent en premier : ce ne sont pas celles qu'on croit.</p>",
+        "text_after": "",
+        "padding_top": 0,
+        "padding_bottom": 80
+      },
+      "disabled": true
+    },
+    "vv_solution": {
+      "type": "vv-solution",
+      "blocks": {
+        "pastille_1": {
+          "type": "item",
+          "settings": {
+            "label": "Soutient l'oxyde nitrique toute la journée",
+            "icon": "flamme"
+          }
+        },
+        "pastille_2": {
+          "type": "item",
+          "settings": {
+            "label": "Soutient une réponse inflammatoire saine",
+            "icon": "feuille"
+          }
+        },
+        "pastille_3": {
+          "type": "item",
+          "settings": {
+            "label": "Utilise vos propres mécanismes",
+            "icon": "soleil"
+          }
+        },
+        "pastille_4": {
+          "type": "item",
+          "settings": {
+            "label": "Petite dose, bien absorbée",
+            "icon": "gelule"
+          }
+        }
+      },
+      "block_order": [
+        "pastille_1",
+        "pastille_2",
+        "pastille_3",
+        "pastille_4"
+      ],
+      "settings": {
+        "image_label": "",
+        "video_asset": "vv-trpv1.mp4",
+        "video_poster": "vv-trpv1.jpg",
+        "eyebrow": "LA SOLUTION",
+        "title": "Comment ça marche",
+        "text": "<p>Vievita travaille avec les mécanismes de votre propre corps. La capsaïcine activerait les récepteurs TRPV1 de la paroi des vaisseaux, une voie que la recherche relie à la production naturelle d'oxyde nitrique, qui soutient une bonne circulation.</p><p>Pas de coup de fouet emprunté. Juste votre corps qui refait son travail.</p>",
+        "padding_top": 0,
+        "padding_bottom": 80
+      },
+      "disabled": true
+    },
+    "vv_nobel": {
+      "type": "vv-texte",
+      "settings": {
+        "eyebrow": "LA SCIENCE",
+        "title": "Le piment qui a mené à un prix Nobel",
+        "title_2": "",
+        "text": "<p>Pourquoi un piment donne-t-il une sensation de chaleur ? En cherchant la réponse, des chercheurs ont découvert le récepteur <strong>TRPV1</strong>. Cette découverte a valu à David Julius le <strong>prix Nobel de médecine 2021</strong>, partagé avec Ardem Patapoutian.</p><p>Ce récepteur se trouve aussi dans la paroi de vos vaisseaux. C'est lui que vise la capsaïcine du Cayenne, l'ingrédient central de Vievita.</p><p><em>Le prix récompense la découverte du récepteur, pas un complément alimentaire.</em></p>",
+        "signature": "",
+        "align": "left",
+        "image": "shopify://shop_images/vv-moment.jpg",
+        "image_label": "vaisseau sanguin",
+        "image_position": "top",
+        "fond": "blanc",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "disabled": true
+    },
+    "vv_composition": {
+      "type": "vv-composition",
+      "blocks": {
+        "ing_1": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Piment de Cayenne",
+            "image": "shopify://shop_images/vv-onglet-cayenne.jpg",
+            "tint": "#0B5141",
+            "text": "<p>La vedette de la formule. Le Cayenne doit sa chaleur naturelle à la capsaïcine, un composé qui aide vos vaisseaux à s'ouvrir pour que le sang circule librement. Chaque portion apporte 0,25 mg de capsaïcine pour soutenir une bonne circulation, de la tête aux pieds.</p>"
+          }
+        },
+        "ing_2": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Betterave",
+            "image": "shopify://shop_images/vv-onglet-betterave.jpg",
+            "tint": "#7a1f3d",
+            "text": "<p>L'une des sources naturelles les plus riches en nitrates. Votre corps les transforme en oxyde nitrique, la molécule qui dit à vos vaisseaux de se détendre et de s'élargir. Résultat : un soutien pour une bonne circulation sanguine.</p>"
+          }
+        },
+        "ing_3": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Aubépine",
+            "image": "shopify://shop_images/vv-onglet-aubepine.jpg",
+            "tint": "#9c4a5a",
+            "text": "<p>Un arbuste en fleurs utilisé depuis des siècles dans l'herboristerie européenne comme tonique du cœur. Ses baies sont riches en flavonoïdes, qui soutiennent le bon fonctionnement du cœur et aident le sang à bien circuler jusqu'à lui.</p>"
+          }
+        },
+        "ing_4": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Curcuma",
+            "image": "shopify://shop_images/vv-onglet-curcuma.jpg",
+            "tint": "#d99a1e",
+            "text": "<p>Sa curcumine aide à garder sous contrôle l'inflammation de bas niveau, celle qui use lentement les vaisseaux au fil des années. Elle est associée au poivre noir dans cette formule pour que votre corps puisse vraiment l'utiliser.</p>"
+          }
+        },
+        "ing_5": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Poivre noir",
+            "image": "shopify://shop_images/vv-onglet-poivre.jpg",
+            "tint": "#3b2a22",
+            "text": "<p>Le poivre noir contient de la pipérine, un composé naturel qui aide votre corps à absorber davantage les autres ingrédients, surtout la curcumine. Sans lui, une grande partie de la curcumine ne ferait que passer. Il fait travailler toute la formule plus fort.</p>"
+          }
+        },
+        "ing_6": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Cannelle",
+            "image": "shopify://shop_images/vv-onglet-cannelle.jpg",
+            "tint": "#8a4b2a",
+            "text": "<p>Bien plus qu'une épice de cuisine. La cannelle aide votre corps à gérer le sucre de vos repas. Une glycémie stable ménage vos vaisseaux, ce qui en fait un vrai allié de la santé du cœur.</p>"
+          }
+        },
+        "ing_7": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Ginseng",
+            "image": "shopify://shop_images/vv-onglet-ginseng.jpg",
+            "tint": "#a9805a",
+            "text": "<p>Utilisé depuis des siècles dans le bien-être traditionnel asiatique. Le ginseng soutient une énergie stable, l'endurance et la concentration, et aide votre corps à s'adapter au stress du quotidien pour que vous restiez vous-même toute la journée.</p>"
+          }
+        },
+        "ing_8": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine D3",
+            "image": "shopify://shop_images/vv-onglet-vitamines.jpg",
+            "tint": "#b8a9c9",
+            "text": "<p>La plupart des adultes ne voient pas assez le soleil pour fabriquer toute la vitamine D dont ils ont besoin. La D3 aide à absorber le calcium des aliments et contribue au bon fonctionnement des muscles. Elle marche mieux avec la K2 : c'est pour ça que les deux sont là.</p>"
+          }
+        },
+        "ing_9": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine K2",
+            "image": "shopify://shop_images/vv-onglet-vitamines.jpg",
+            "tint": "#828282",
+            "text": "<p>Une fois que la D3 a aidé à absorber le calcium, la K2 lui dit où aller : vers les os et les dents, plutôt que dans les tissus mous comme la paroi des artères, où il les rigidifie avec l'âge.</p>"
+          }
+        },
+        "ing_10": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine E",
+            "image": "shopify://shop_images/vv-onglet-vitamines.jpg",
+            "tint": "#c7a23a",
+            "text": "<p>Un puissant antioxydant qui aide à protéger vos cellules de l'usure du quotidien. La vitamine E soutient la fine paroi à l'intérieur de vos vaisseaux, pour qu'elle reste lisse et en bonne santé.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ing_1",
+        "ing_2",
+        "ing_3",
+        "ing_4",
+        "ing_5",
+        "ing_6",
+        "ing_7",
+        "ing_8",
+        "ing_9",
+        "ing_10"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "title": "Qu'y a-t-il dedans ?",
+        "image": "shopify://shop_images/vv-composition-cercle.jpg",
+        "hint": "Tous les ingrédients ci-dessous",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "disabled": true
+    },
+    "vv_calendrier": {
+      "type": "vv-calendrier",
+      "blocks": {
+        "semaine_1": {
+          "type": "week",
+          "settings": {
+            "tab": "Semaine 1",
+            "image": "shopify://shop_images/vv-calendrier-s1.jpg",
+            "image_asset": "vv-calendrier-g1.jpg",
+            "title": "Votre corps découvre la capsaïcine",
+            "text": "<p>Une douce chaleur se fait sentir à l'intérieur : vos récepteurs TRPV1 commencent à répondre. C'est le premier signe que la formule atteint votre organisme.</p>",
+            "badge": "Premier",
+            "badge_sub": "contact"
+          }
+        },
+        "semaine_2": {
+          "type": "week",
+          "settings": {
+            "tab": "Semaine 2",
+            "image": "shopify://shop_images/vv-calendrier-s2.jpg",
+            "image_asset": "vv-calendrier-g2.jpg",
+            "title": "L'équilibre s'installe",
+            "text": "<p>La capsaïcine ne fait pas tout en un jour. Jour après jour, elle agit un peu plus sur vos vaisseaux pendant qu'elle est dans votre corps.</p>",
+            "badge": "Routine",
+            "badge_sub": "installée"
+          }
+        },
+        "semaine_3": {
+          "type": "week",
+          "settings": {
+            "tab": "Semaine 6",
+            "image": "shopify://shop_images/vv-calendrier-s6.jpg",
+            "image_asset": "vv-calendrier-g6.jpg",
+            "title": "Les effets s'additionnent",
+            "text": "<p>Ce travail progressif devient plus facile à remarquer. Beaucoup ressentent déjà les signes d'une prise régulière. C'est là que la plupart ne lâchent plus leur routine.</p>",
+            "badge": "Réflexe",
+            "badge_sub": "quotidien"
+          }
+        },
+        "semaine_4": {
+          "type": "week",
+          "settings": {
+            "tab": "Semaine 10+",
+            "image": "shopify://shop_images/vv-calendrier-s10.jpg",
+            "image_asset": "vv-calendrier-g10.jpg",
+            "title": "Plus de chaleur, plus d'énergie",
+            "text": "<p>Beaucoup remarquent des mains et des pieds plus chauds, plus d'énergie dans la journée et une circulation plus fluide.</p>",
+            "badge": "Bilan",
+            "badge_sub": "120 jours"
+          }
+        }
+      },
+      "block_order": [
+        "semaine_1",
+        "semaine_2",
+        "semaine_3",
+        "semaine_4"
+      ],
+      "settings": {
+        "eyebrow": "CALENDRIER",
+        "title": "À quoi s'attendre",
+        "subtitle": "Le soutien que vous cherchez vient de la prise quotidienne, pas d'une seule gélule. Voici le calendrier estimé.",
+        "y_label": "Régularité",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "vv_avis_4ma4ar": {
+      "type": "vv-avis",
+      "blocks": {
+        "review_qJCJEg": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 4,6 / 5",
+            "title": "Une circulation que vous pouvez sentir",
+            "text": "<p>« J’avais toujours les mains gelées, même à l’intérieur. C’est nettement mieux maintenant. C’est un petit détail, mais c’est le premier complément alimentaire dont je constate une réelle différence. »*</p>",
+            "author": "Thomas F.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "12.07.2026"
+          }
+        },
+        "review_acndhT": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 4,8 / 5",
+            "title": "J'avais meilleure mine lors de ma visite médicale.",
+            "text": "<p>« Je prends ce complément depuis environ 4 mois et mon médecin a remarqué que mon taux de cholestérol était légèrement meilleur que la dernière fois. Je ne peux pas affirmer avec certitude que ce soit uniquement grâce à lui, mais je n'ai rien changé d'autre à mes habitudes. »*</p>",
+            "author": "Victor K.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "19.07.2026"
+          }
+        },
+        "review_DLCTVV": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 5 / 5",
+            "title": "Doux pour mon estomac",
+            "text": "<p>« Je prends ce complément depuis environ 4 mois et mon médecin a remarqué que mon taux de cholestérol était légèrement meilleur que la dernière fois. Je ne peux pas affirmer avec certitude que ce soit uniquement grâce à lui, mais je n'ai rien changé d'autre à mes habitudes. »*</p>",
+            "author": "Haykel C.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "03.08.2026"
+          }
+        },
+        "review_FfjjhB": {
+          "type": "review",
+          "settings": {
+            "rating": "Noté 4,8 / 5",
+            "title": "Une énergie plus stable",
+            "text": "<p>« Honnêtement, je n'attendais pas grand-chose, mais au bout de deux semaines environ, j'ai remarqué que mes mains et mes pieds n'étaient plus froids en permanence. Je n'ai plus non plus ce coup de barre de l'après-midi comme avant. »</p>",
+            "author": "Karen L.",
+            "product_name": "Vievita Cayenne Complexe",
+            "date": "17.09.2026"
+          }
+        }
+      },
+      "block_order": [
+        "review_qJCJEg",
+        "review_acndhT",
+        "review_DLCTVV",
+        "review_FfjjhB"
+      ],
+      "settings": {
+        "eyebrow": "Plus de 20 000 clients satisfaits²",
+        "title": "Ce que nos clients remarquent en premier",
+        "subtitle": "Des clients vérifiés parlent de la chaleur, de l'énergie, et de matins qui ne ressemblent plus aux autres.",
+        "anchor": "avis",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    },
+    "vv_etapes": {
+      "type": "vv-etapes",
+      "blocks": {
+        "etape_1": {
+          "type": "step",
+          "settings": {
+            "step": "ÉTAPE 1",
+            "image": "shopify://shop_images/vv-etape-matin.jpg",
+            "title": "Une au petit-déjeuner",
+            "text": "<p>Prenez votre première gélule le matin, pendant le repas. Commencer tôt garde vos niveaux stables dès le début de la journée.</p>"
+          }
+        },
+        "etape_2": {
+          "type": "step",
+          "settings": {
+            "step": "ÉTAPE 2",
+            "image": "shopify://shop_images/vv-etape-soir-femme.jpg",
+            "title": "Une au dîner",
+            "text": "<p>Prenez la deuxième le soir, pendant le repas. Deux prises espacées, c'est un soutien régulier sur toute la journée.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "etape_1",
+        "etape_2"
+      ],
+      "settings": {
+        "eyebrow": "COMMENT LE PRENDRE",
+        "title": "Difficile de faire plus simple",
+        "subtitle": "Une gélule, deux fois par jour",
+        "footer": "<p>Le plus important, c'est la régularité. Prenez vos deux gélules chaque jour, pendant les repas, pour garder un soutien constant du matin au soir.</p>",
+        "padding_top": 72,
+        "padding_bottom": 80
+      },
+      "disabled": true
+    },
+    "vv_chiffres": {
+      "type": "vv-chiffres",
+      "blocks": {
+        "chiffre_1": {
+          "type": "stat",
+          "settings": {
+            "source": "SANTÉ PUBLIQUE FRANCE",
+            "big": "Près de 1 sur 3",
+            "text": "adulte en France vit avec une tension trop élevée",
+            "image": "shopify://shop_images/vv-chiffres-1.jpg"
+          }
+        },
+        "chiffre_2": {
+          "type": "stat",
+          "settings": {
+            "source": "SANTÉ PUBLIQUE FRANCE",
+            "big": "1 sur 2",
+            "text": "parmi les personnes concernées, ne le sait pas",
+            "image": "shopify://shop_images/vv-chiffres-2.jpg"
+          }
+        },
+        "chiffre_3": {
+          "type": "stat",
+          "settings": {
+            "source": "LIBBY ET AL., 2019",
+            "big": "Des années",
+            "text": "c'est le temps que met la plaque à s'accumuler en silence avant les premiers signes",
+            "image": "shopify://shop_images/vv-chiffres-3.jpg"
+          }
+        },
+        "chiffre_4": {
+          "type": "stat",
+          "settings": {
+            "source": "SACHDEVA ET AL., 2009",
+            "big": "Près de 50 %",
+            "text": "des personnes hospitalisées pour une maladie des artères du cœur avaient un « mauvais » cholestérol bas",
+            "image": "shopify://shop_images/vv-chiffres-4.jpg"
+          }
+        },
+        "chiffre_5": {
+          "type": "stat",
+          "settings": {
+            "source": "",
+            "big": "11 actifs",
+            "text": "réunis dans chaque gélule, le Cayenne en tête",
+            "image": "shopify://shop_images/vv-chiffres-5.jpg"
+          }
+        },
+        "chiffre_6": {
+          "type": "stat",
+          "settings": {
+            "source": "",
+            "big": "120 jours",
+            "text": "pour essayer : satisfait ou remboursé",
+            "image": "shopify://shop_images/vv-chiffres-6.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "chiffre_1",
+        "chiffre_2",
+        "chiffre_3",
+        "chiffre_4",
+        "chiffre_5",
+        "chiffre_6"
+      ],
+      "settings": {
+        "eyebrow": "LES CHIFFRES",
+        "title": "À savoir avant d'attendre plus longtemps",
+        "padding_top": 40,
+        "padding_bottom": 80
+      },
+      "disabled": true
+    },
+    "vv_citation": {
+      "type": "vv-texte",
+      "settings": {
+        "eyebrow": "",
+        "title": "",
+        "title_2": "",
+        "text": "<p><em>La tension et le cholestérol attirent toute l'attention. Mais ils reflètent souvent quelque chose qui commence plus tôt : une paroi de vaisseaux qui ne fabrique plus autant d'oxyde nitrique qu'avant. Vievita soutient cette paroi, pour une meilleure circulation jour après jour. C'est simple, c'est naturel, et ça agit au point de départ, chaque jour.¹</em></p>",
+        "signature": "L'équipe de formulation Vievita",
+        "align": "left",
+        "image": "shopify://shop_images/vv-formulation.jpg",
+        "image_label": "gélule rouge qui tombe dans un liquide doré",
+        "image_position": "top",
+        "fond": "blanc",
+        "padding_top": 44,
+        "padding_bottom": 44
+      },
+      "disabled": true
+    },
+    "vv_comparatif": {
+      "type": "vv-comparatif",
+      "blocks": {
+        "ligne_1": {
+          "type": "row",
+          "settings": {
+            "label": "Oxyde nitrique",
+            "brand": "Soutient une production continue via TRPV1",
+            "other": "Pic temporaire de 2 à 6 h seulement"
+          }
+        },
+        "ligne_2": {
+          "type": "row",
+          "settings": {
+            "label": "Mécanisme",
+            "brand": "Active les mécanismes de votre propre corps",
+            "other": "Dépend de la conversion de nitrates extérieurs"
+          }
+        },
+        "ligne_3": {
+          "type": "row",
+          "settings": {
+            "label": "Couverture",
+            "brand": "24 h et plus avec une prise quotidienne",
+            "other": "Des trous entre deux prises"
+          }
+        },
+        "ligne_4": {
+          "type": "row",
+          "settings": {
+            "label": "Cible",
+            "brand": "Soutient la paroi des vaisseaux au niveau cellulaire",
+            "other": "Ne cible pas directement la paroi"
+          }
+        },
+        "ligne_5": {
+          "type": "row",
+          "settings": {
+            "label": "Dose",
+            "brand": "Agit à petite dose, bien absorbée",
+            "other": "Il faut de grosses portions pour que ça compte"
+          }
+        },
+        "ligne_6": {
+          "type": "row",
+          "settings": {
+            "label": "Inflammation",
+            "brand": "Soutient une réponse inflammatoire saine",
+            "other": "Huiles de graines pro-inflammatoires"
+          }
+        }
+      },
+      "block_order": [
+        "ligne_1",
+        "ligne_2",
+        "ligne_3",
+        "ligne_4",
+        "ligne_5",
+        "ligne_6"
+      ],
+      "settings": {
+        "no_labels": false,
+        "eyebrow": "VIEVITA VS. LES AUTRES MARQUES",
+        "title": "Pourquoi Vievita, et pas n'importe quel sachet",
+        "subtitle": "Les détails que les autres marques oublient.",
+        "product_image": "shopify://shop_images/vv-sachet-detoure.png",
+        "other_title": "Autres marques",
+        "padding_top": 44,
+        "padding_bottom": 72
+      }
+    },
+    "vv_garantie_section": {
+      "type": "vv-garantie",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "text": "11 actifs réunis dans une seule gélule"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "text": "Garantie satisfait ou remboursé de 120 jours : quatre mois entiers pour décider"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "text": "Livraison avec suivi : 4 à 7 jours en France"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "title": "Garantie 120 jours",
+        "lead": "Prenez quatre mois pour décider. C'est pour nous.",
+        "style": "gauche",
+        "button_label": "",
+        "button_link": "",
+        "padding_top": 24,
+        "padding_bottom": 40
+      },
+      "disabled": true
+    },
+    "vv_faq": {
+      "type": "vv-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Qu'y a-t-il dans la formule, et qu'est-ce que ça va me faire ?",
+            "answer": "<p>Les ingrédients clés sont la capsaïcine et l'extrait de poivre noir, pour une meilleure absorption.</p><p>La capsaïcine est le composé naturel qui donne au piment sa chaleur : elle soutient le métabolisme et une bonne circulation. L'extrait de poivre noir aide simplement votre corps à mieux l'absorber.</p><p>La plupart des gens ressentent une légère chaleur peu après la prise : c'est normal, ce n'est pas un effet indésirable.</p><p>Demandez l'avis de votre médecin si vous êtes enceinte, si vous avez des reflux ou un ulcère, ou si vous prenez un anticoagulant.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Quand vais-je voir des résultats ?",
+            "answer": "<p>Chacun est différent. Certains remarquent des changements dès les premières semaines, d'autres ont besoin de plus de temps. Comme les bienfaits de la capsaïcine s'additionnent, nous recommandons au moins 10 semaines de prise quotidienne régulière.</p>"
+          }
+        },
+        "question_hf": {
+          "type": "question",
+          "settings": {
+            "question": "C'est pour les hommes ou pour les femmes ?",
+            "answer": "<p>Pour les deux. La circulation, le cœur et l'énergie concernent tout le monde, surtout après 45 ans. Si vous êtes enceinte, allaitez ou suivez un traitement, demandez d'abord l'avis de votre médecin.</p>"
+          }
+        },
+        "q_deux": {
+          "type": "question",
+          "settings": {
+            "question": "On peut le prendre à deux ?",
+            "answer": "<p>Oui, la formule est la même pour elle et pour lui. Un sachet couvre 30 jours pour une personne : à deux, comptez deux sachets par mois.</p>"
+          }
+        },
+        "q_menopause": {
+          "type": "question",
+          "settings": {
+            "question": "Et à la ménopause ?",
+            "answer": "<p>La formule ne contient pas d'hormones. Si vous suivez un traitement hormonal, ou si vous avez eu un cancer du sein, demandez d'abord l'avis de votre médecin.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Quels sont les délais de livraison ?",
+            "answer": "<p>Les commandes sont expédiées sous 24 h, avec suivi. La livraison en France prend 4 à 7 jours.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Est-ce que la formule est sûre ?",
+            "answer": "<p>Vievita est fabriqué avec des ingrédients de qualité.</p><p>Comme pour tout complément, demandez l'avis de votre médecin avant de commencer, surtout si vous êtes enceinte ou allaitez, si vous prenez un traitement ou si vous avez un problème de santé. La formule contient de la berbérine : elle est déconseillée aux femmes enceintes ou allaitantes et aux moins de 18 ans. Si vous êtes diabétique, si vous avez un problème de foie ou de cœur, ou si vous prenez un médicament, parlez-en d'abord à votre médecin ou à votre pharmacien.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Est-ce que ça donne des ulcères ou des brûlures d'estomac ?",
+            "answer": "<p>La capsaïcine est généralement bien tolérée aux doses indiquées. Contrairement à une idée reçue, la recherche suggère que les plats épicés ne provoquent pas d'ulcère.</p><p>Certaines personnes peuvent ressentir un léger inconfort digestif au début. Si vous avez déjà eu des reflux, un ulcère ou des remontées acides, demandez l'avis de votre médecin avant de commencer.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Est-ce que ça brûle la bouche ?",
+            "answer": "<p>La gélule est conçue pour rester fermée dans la bouche et la gorge, et ne s'ouvrir que plus loin, là où elle agit. La plupart des gens ne ressentent ni piquant ni brûlure.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_hf",
+        "q_deux",
+        "q_menopause",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/vv-faq-sachet.jpg",
+        "eyebrow": "FAQ",
+        "title": "Questions fréquentes",
+        "button_label": "",
+        "button_link": "",
+        "guarantee": "",
+        "open_first": true,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "vv_ingredients": {
+      "type": "vv-ingredients",
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Piment de Cayenne",
+            "tint": "#0B5141",
+            "text": "<p>La vedette de la formule. Le Cayenne doit sa chaleur naturelle à la capsaïcine, un composé qui aide vos vaisseaux à s'ouvrir pour que le sang circule librement. Chaque portion apporte 0,25 mg de capsaïcine pour soutenir une bonne circulation, de la tête aux pieds.</p>"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Curcuma",
+            "tint": "#d99a1e",
+            "text": "<p>Sa curcumine aide à garder sous contrôle l'inflammation de bas niveau, celle qui use lentement les vaisseaux au fil des années. Elle est associée au poivre noir dans cette formule pour que votre corps puisse vraiment l'utiliser.</p>"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Poivre noir",
+            "tint": "#3b2a22",
+            "text": "<p>Le poivre noir contient de la pipérine, un composé naturel qui aide votre corps à absorber davantage les autres ingrédients, surtout la curcumine. Sans lui, une grande partie de la curcumine ne ferait que passer. Il fait travailler toute la formule plus fort.</p>"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Aubépine",
+            "tint": "#9c4a5a",
+            "text": "<p>Un arbuste en fleurs utilisé depuis des siècles dans l'herboristerie européenne comme tonique du cœur. Ses baies sont riches en flavonoïdes, qui soutiennent le bon fonctionnement du cœur et aident le sang à bien circuler jusqu'à lui.</p>"
+          }
+        },
+        "ingredient_5": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Cannelle",
+            "tint": "#8a4b2a",
+            "text": "<p>Bien plus qu'une épice de cuisine. La cannelle aide votre corps à gérer le sucre de vos repas. Une glycémie stable ménage vos vaisseaux, ce qui en fait un vrai allié de la santé du cœur.</p>"
+          }
+        },
+        "ingredient_6": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Ginseng",
+            "tint": "#a9805a",
+            "text": "<p>Utilisé depuis des siècles dans le bien-être traditionnel asiatique. Le ginseng soutient une énergie stable, l'endurance et la concentration, et aide votre corps à s'adapter au stress du quotidien pour que vous restiez vous-même toute la journée.</p>"
+          }
+        },
+        "ingredient_7": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Betterave",
+            "tint": "#7a1f3d",
+            "text": "<p>L'une des sources naturelles les plus riches en nitrates. Votre corps les transforme en oxyde nitrique, la molécule qui dit à vos vaisseaux de se détendre et de s'élargir. Résultat : un soutien pour une bonne circulation sanguine.</p>"
+          }
+        },
+        "ingredient_8": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine D3",
+            "tint": "#b8a9c9",
+            "text": "<p>La plupart des adultes ne voient pas assez le soleil pour fabriquer toute la vitamine D dont ils ont besoin. La D3 aide à absorber le calcium des aliments et contribue au bon fonctionnement des muscles. Elle marche mieux avec la K2 : c'est pour ça que les deux sont là.</p>"
+          }
+        },
+        "ingredient_9": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine K2",
+            "tint": "#828282",
+            "text": "<p>Une fois que la D3 a aidé à absorber le calcium, la K2 lui dit où aller : vers les os et les dents, plutôt que dans les tissus mous comme la paroi des artères, où il les rigidifie avec l'âge.</p>"
+          }
+        },
+        "ingredient_10": {
+          "type": "ingredient",
+          "settings": {
+            "title": "Vitamine E",
+            "tint": "#c7a23a",
+            "text": "<p>Un puissant antioxydant qui aide à protéger vos cellules de l'usure du quotidien. La vitamine E soutient la fine paroi à l'intérieur de vos vaisseaux, pour qu'elle reste lisse et en bonne santé.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4",
+        "ingredient_5",
+        "ingredient_6",
+        "ingredient_7",
+        "ingredient_8",
+        "ingredient_9",
+        "ingredient_10"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "UNE FORMULE PROPRE ET SIMPLE",
+        "title": "Rien de caché.\nRien en trop.",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "custom_section_zWdchn": {
+      "type": "custom-section",
+      "blocks": {
+        "text_EACba4": {
+          "type": "text",
+          "name": "Titre",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<h2>Comment ça marche ?</h2>",
+            "text_style": "h3",
+            "paragraph_font_size": "normal",
+            "font_weight": 400,
+            "alignment": "left",
+            "alignment_mobile": "center",
+            "show_read_more": false,
+            "read_more_length": 50,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 20,
+            "additional_class": ""
+          },
+          "blocks": {}
+        },
+        "group_qiFNU3": {
+          "type": "group",
+          "name": "Groupe",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": false,
+            "card_link": "",
+            "color_scheme": "",
+            "show_card_border": false,
+            "layout_type": "flex",
+            "width_desktop": 100,
+            "layout_direction_desktop": "row",
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 50,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "center",
+            "layout_align_items_desktop": "center",
+            "same_as_desktop": false,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 1,
+            "layout_gap_mobile": 20,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": true,
+            "padding_horizontal": 30,
+            "padding_vertical": 30,
+            "padding_horizontal_mobile": 30,
+            "padding_vertical_mobile": 30,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {
+            "video_fzJ4yt": {
+              "type": "video",
+              "name": "Vidéo",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "source": "uploaded",
+                "video_url": "",
+                "video_autoplay": false,
+                "enable_video_controls": true,
+                "video_loop": true,
+                "alt": "",
+                "custom_width": 100,
+                "custom_width_mobile": 100,
+                "aspect_ratio": "16/9",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "group_rGEU84": {
+              "type": "group",
+              "name": "Colonnes",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "wrap_in_card": false,
+                "card_link": "",
+                "color_scheme": "",
+                "show_card_border": false,
+                "layout_type": "flex",
+                "width_desktop": 100,
+                "layout_direction_desktop": "column",
+                "layout_grid_columns_desktop": 3,
+                "layout_gap_desktop": 10,
+                "layout_wrap_desktop": "nowrap",
+                "layout_justify_desktop": "flex-start",
+                "layout_align_items_desktop": "flex-start",
+                "same_as_desktop": false,
+                "width_mobile": 100,
+                "layout_direction_mobile": "column",
+                "layout_grid_columns_mobile": 1,
+                "layout_gap_mobile": 10,
+                "layout_wrap_mobile": "nowrap",
+                "layout_justify_mobile": "flex-start",
+                "layout_align_items_mobile": "flex-start",
+                "use_global_container_padding": true,
+                "padding_horizontal": 30,
+                "padding_vertical": 30,
+                "padding_horizontal_mobile": 30,
+                "padding_vertical_mobile": 30,
+                "margin_top": 10,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {
+                "timeline_eqCFaT": {
+                  "type": "timeline",
+                  "name": "t:timeline_vertical_preset",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "layout_desktop": "vertical",
+                    "layout_mobile": "vertical",
+                    "step_marker_style": "number",
+                    "marker_size": 42,
+                    "step_alignment": "left",
+                    "connector_style": "solid",
+                    "connector_thickness": 1,
+                    "connector_color": "#0000000f",
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "timeline_step_DTtnLh": {
+                      "type": "_timeline-step",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "icon": "none",
+                        "icon_custom": "",
+                        "layout_gap_desktop": 5,
+                        "layout_justify_desktop": "flex-start",
+                        "layout_align_items_desktop": "flex-start",
+                        "same_as_desktop": true,
+                        "layout_gap_mobile": 5,
+                        "layout_justify_mobile": "flex-start",
+                        "layout_align_items_mobile": "flex-start",
+                        "additional_class": ""
+                      },
+                      "blocks": {
+                        "text_3qYezT": {
+                          "type": "text",
+                          "settings": {
+                            "show_on_display": "desktop_and_mobile",
+                            "text": "<h3>Étape 1</h3>",
+                            "text_style": "h5",
+                            "paragraph_font_size": "normal",
+                            "font_weight": 400,
+                            "alignment": "left",
+                            "alignment_mobile": "left",
+                            "show_read_more": false,
+                            "read_more_length": 50,
+                            "read_more_text": "Voir plus",
+                            "read_less_text": "Voir moins",
+                            "truncate": false,
+                            "truncate_length": 2,
+                            "margin_top": 0,
+                            "margin_bottom": 5,
+                            "additional_class": ""
+                          },
+                          "blocks": {}
+                        },
+                        "text_mAVg8T": {
+                          "type": "text",
+                          "settings": {
+                            "show_on_display": "desktop_and_mobile",
+                            "text": "<p>Parcourez la sélection et trouvez le produit adapté à vos besoins.</p>",
+                            "text_style": "paragraph",
+                            "paragraph_font_size": "normal",
+                            "font_weight": 400,
+                            "alignment": "left",
+                            "alignment_mobile": "left",
+                            "show_read_more": false,
+                            "read_more_length": 50,
+                            "read_more_text": "Voir plus",
+                            "read_less_text": "Voir moins",
+                            "truncate": false,
+                            "truncate_length": 2,
+                            "margin_top": 0,
+                            "margin_bottom": 0,
+                            "additional_class": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_3qYezT",
+                        "text_mAVg8T"
+                      ]
+                    },
+                    "timeline_step_bBQ4pV": {
+                      "type": "_timeline-step",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "icon": "none",
+                        "icon_custom": "",
+                        "layout_gap_desktop": 5,
+                        "layout_justify_desktop": "flex-start",
+                        "layout_align_items_desktop": "flex-start",
+                        "same_as_desktop": true,
+                        "layout_gap_mobile": 5,
+                        "layout_justify_mobile": "flex-start",
+                        "layout_align_items_mobile": "flex-start",
+                        "additional_class": ""
+                      },
+                      "blocks": {
+                        "text_yVc96d": {
+                          "type": "text",
+                          "settings": {
+                            "show_on_display": "desktop_and_mobile",
+                            "text": "<h3>Étape 2</h3>",
+                            "text_style": "h5",
+                            "paragraph_font_size": "normal",
+                            "font_weight": 400,
+                            "alignment": "left",
+                            "alignment_mobile": "left",
+                            "show_read_more": false,
+                            "read_more_length": 50,
+                            "read_more_text": "Voir plus",
+                            "read_less_text": "Voir moins",
+                            "truncate": false,
+                            "truncate_length": 2,
+                            "margin_top": 0,
+                            "margin_bottom": 5,
+                            "additional_class": ""
+                          },
+                          "blocks": {}
+                        },
+                        "text_kRff4J": {
+                          "type": "text",
+                          "settings": {
+                            "show_on_display": "desktop_and_mobile",
+                            "text": "<p>Ajoutez le produit au panier et finalisez la commande en quelques clics.</p>",
+                            "text_style": "paragraph",
+                            "paragraph_font_size": "normal",
+                            "font_weight": 400,
+                            "alignment": "left",
+                            "alignment_mobile": "left",
+                            "show_read_more": false,
+                            "read_more_length": 50,
+                            "read_more_text": "Voir plus",
+                            "read_less_text": "Voir moins",
+                            "truncate": false,
+                            "truncate_length": 2,
+                            "margin_top": 0,
+                            "margin_bottom": 0,
+                            "additional_class": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_yVc96d",
+                        "text_kRff4J"
+                      ]
+                    },
+                    "timeline_step_pm44FV": {
+                      "type": "_timeline-step",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "icon": "none",
+                        "icon_custom": "",
+                        "layout_gap_desktop": 5,
+                        "layout_justify_desktop": "flex-start",
+                        "layout_align_items_desktop": "flex-start",
+                        "same_as_desktop": true,
+                        "layout_gap_mobile": 5,
+                        "layout_justify_mobile": "flex-start",
+                        "layout_align_items_mobile": "flex-start",
+                        "additional_class": ""
+                      },
+                      "blocks": {
+                        "text_Lp8FCB": {
+                          "type": "text",
+                          "settings": {
+                            "show_on_display": "desktop_and_mobile",
+                            "text": "<h3>Étape 3</h3>",
+                            "text_style": "h5",
+                            "paragraph_font_size": "normal",
+                            "font_weight": 400,
+                            "alignment": "left",
+                            "alignment_mobile": "left",
+                            "show_read_more": false,
+                            "read_more_length": 50,
+                            "read_more_text": "Voir plus",
+                            "read_less_text": "Voir moins",
+                            "truncate": false,
+                            "truncate_length": 2,
+                            "margin_top": 0,
+                            "margin_bottom": 5,
+                            "additional_class": ""
+                          },
+                          "blocks": {}
+                        },
+                        "text_CxQjYH": {
+                          "type": "text",
+                          "settings": {
+                            "show_on_display": "desktop_and_mobile",
+                            "text": "<p>La commande est préparée avec soin et expédiée dans les meilleurs délais.</p>",
+                            "text_style": "paragraph",
+                            "paragraph_font_size": "normal",
+                            "font_weight": 400,
+                            "alignment": "left",
+                            "alignment_mobile": "left",
+                            "show_read_more": false,
+                            "read_more_length": 50,
+                            "read_more_text": "Voir plus",
+                            "read_less_text": "Voir moins",
+                            "truncate": false,
+                            "truncate_length": 2,
+                            "margin_top": 0,
+                            "margin_bottom": 0,
+                            "additional_class": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "text_Lp8FCB",
+                        "text_CxQjYH"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "timeline_step_DTtnLh",
+                    "timeline_step_bBQ4pV",
+                    "timeline_step_pm44FV"
+                  ]
+                }
+              },
+              "block_order": [
+                "timeline_eqCFaT"
+              ]
+            }
+          },
+          "block_order": [
+            "video_fzJ4yt",
+            "group_rGEU84"
+          ]
+        }
+      },
+      "block_order": [
+        "text_EACba4",
+        "group_qiFNU3"
+      ],
+      "disabled": true,
+      "name": "Comment ça marche ?",
+      "settings": {
+        "show_on_display": "desktop_and_mobile",
+        "color_scheme": "",
+        "wrap_in_card": false,
+        "color_scheme_card": "",
+        "section_width": "normal",
+        "layout_type": "flex",
+        "layout_flex_direction_desktop": "column",
+        "layout_grid_columns_desktop": 3,
+        "layout_gap_desktop": 10,
+        "layout_wrap_desktop": "nowrap",
+        "layout_flex_justify_desktop": "flex-start",
+        "layout_flex_align_items_desktop": "flex-start",
+        "same_as_desktop": true,
+        "layout_flex_direction_mobile": "row",
+        "layout_gap_mobile": 20,
+        "layout_wrap_mobile": "nowrap",
+        "layout_flex_justify_mobile": "flex-start",
+        "layout_flex_align_items_mobile": "flex-start",
+        "layout_grid_columns_mobile": 1,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "anchor_id": "",
+        "additional_class": ""
+      }
+    },
+    "comparison_table_CpEdti": {
+      "type": "comparison-table",
+      "blocks": {
+        "comparison_table_row_iCaNqd": {
+          "type": "_comparison-table-row",
+          "name": "Ligne",
+          "settings": {},
+          "blocks": {
+            "comparison_table_data_MWj7eb": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {}
+            },
+            "comparison_table_data_yzPzXk": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "logo_eWtHCw": {
+                  "type": "logo",
+                  "name": "Logo",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "logo_height": 25,
+                    "inverse": false,
+                    "activate_link": true,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "logo_eWtHCw"
+              ]
+            },
+            "comparison_table_data_kMtJmF": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "text_AdaMbJ": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Produit proposé</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_AdaMbJ"
+              ]
+            }
+          },
+          "block_order": [
+            "comparison_table_data_MWj7eb",
+            "comparison_table_data_yzPzXk",
+            "comparison_table_data_kMtJmF"
+          ]
+        },
+        "comparison_table_row_k93w4y": {
+          "type": "_comparison-table-row",
+          "name": "Ligne",
+          "settings": {},
+          "blocks": {
+            "comparison_table_data_prkC7Y": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "text_mgg4Ky": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Qualité premium</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_mgg4Ky"
+              ]
+            },
+            "comparison_table_data_aFetXj": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "rating_stars_GTzUfa": {
+                  "type": "rating-stars",
+                  "name": "Étoiles d'avis",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "product": "",
+                    "hide_rating_when_no_reviews": true,
+                    "rating": 5,
+                    "display_mode": "default",
+                    "show_note": true,
+                    "show_review_count": true,
+                    "review_count": 100,
+                    "link": "",
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "rating_stars_GTzUfa"
+              ]
+            },
+            "comparison_table_data_HjkkhM": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "rating_stars_CcF3Uk": {
+                  "type": "rating-stars",
+                  "name": "Étoiles d'avis",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "product": "",
+                    "hide_rating_when_no_reviews": true,
+                    "rating": 3,
+                    "display_mode": "default",
+                    "show_note": true,
+                    "show_review_count": true,
+                    "review_count": 40,
+                    "link": "",
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "rating_stars_CcF3Uk"
+              ]
+            }
+          },
+          "block_order": [
+            "comparison_table_data_prkC7Y",
+            "comparison_table_data_aFetXj",
+            "comparison_table_data_HjkkhM"
+          ]
+        },
+        "comparison_table_row_VifM8W": {
+          "type": "_comparison-table-row",
+          "name": "Ligne",
+          "settings": {},
+          "blocks": {
+            "comparison_table_data_Dc7tDM": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "text_3Gynhm": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Service client réactif</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_3Gynhm"
+              ]
+            },
+            "comparison_table_data_Xc4C9A": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "icon_DAX7Ar": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "check",
+                    "icon_custom": "",
+                    "icon_size": 32,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_DAX7Ar"
+              ]
+            },
+            "comparison_table_data_ihMFhD": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "icon_rDAcxt": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "close",
+                    "icon_custom": "",
+                    "icon_size": 32,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_rDAcxt"
+              ]
+            }
+          },
+          "block_order": [
+            "comparison_table_data_Dc7tDM",
+            "comparison_table_data_Xc4C9A",
+            "comparison_table_data_ihMFhD"
+          ]
+        },
+        "comparison_table_row_qf7NzX": {
+          "type": "_comparison-table-row",
+          "name": "Ligne",
+          "settings": {},
+          "blocks": {
+            "comparison_table_data_jqmfhx": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "text_zQ6Wik": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Livraison rapide</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_zQ6Wik"
+              ]
+            },
+            "comparison_table_data_Ayhf9V": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "icon_x4bdQx": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "check",
+                    "icon_custom": "",
+                    "icon_size": 32,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_x4bdQx"
+              ]
+            },
+            "comparison_table_data_aJXeJN": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "icon_NJDKyy": {
+                  "type": "icon",
+                  "name": "Icône",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "icon_type": "icon",
+                    "icon": "close",
+                    "icon_custom": "",
+                    "icon_size": 32,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon_NJDKyy"
+              ]
+            }
+          },
+          "block_order": [
+            "comparison_table_data_jqmfhx",
+            "comparison_table_data_Ayhf9V",
+            "comparison_table_data_aJXeJN"
+          ]
+        },
+        "comparison_table_row_ENMptQ": {
+          "type": "_comparison-table-row",
+          "name": "Ligne",
+          "settings": {},
+          "blocks": {
+            "comparison_table_data_MjVCYc": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "text_UwMPgt": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Satisfaction garantie</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "left",
+                    "alignment_mobile": "left",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_UwMPgt"
+              ]
+            },
+            "comparison_table_data_eqja7q": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "text_Hiyxnx": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Oui</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_Hiyxnx"
+              ]
+            },
+            "comparison_table_data_hLY7p9": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "text_4JwMEj": {
+                  "type": "text",
+                  "name": "Texte",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "text": "<p>Non</p>",
+                    "text_style": "paragraph",
+                    "paragraph_font_size": "normal",
+                    "font_weight": 400,
+                    "alignment": "center",
+                    "alignment_mobile": "center",
+                    "show_read_more": false,
+                    "read_more_length": 50,
+                    "read_more_text": "Voir plus",
+                    "read_less_text": "Voir moins",
+                    "truncate": false,
+                    "truncate_length": 2,
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_4JwMEj"
+              ]
+            }
+          },
+          "block_order": [
+            "comparison_table_data_MjVCYc",
+            "comparison_table_data_eqja7q",
+            "comparison_table_data_hLY7p9"
+          ]
+        },
+        "comparison_table_row_CU4KeK": {
+          "type": "_comparison-table-row",
+          "name": "Ligne",
+          "settings": {},
+          "blocks": {
+            "comparison_table_data_XpQtmp": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {}
+            },
+            "comparison_table_data_HxtUQP": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {
+                "button_XR6bcC": {
+                  "type": "button",
+                  "name": "Bouton",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "link": "https://www.themefullstack.com/",
+                    "open_in_new_tab": true,
+                    "label": "Commander maintenant",
+                    "button_style": "primary",
+                    "button_shape": "full-width",
+                    "icon": "none",
+                    "icon_custom": "",
+                    "icon_position": "end",
+                    "margin_top": 0,
+                    "margin_bottom": 0,
+                    "additional_class": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "button_XR6bcC"
+              ]
+            },
+            "comparison_table_data_4DwADg": {
+              "type": "_comparison-table-data",
+              "name": "Cellule",
+              "settings": {},
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "comparison_table_data_XpQtmp",
+            "comparison_table_data_HxtUQP",
+            "comparison_table_data_4DwADg"
+          ]
+        },
+        "title": {
+          "type": "text",
+          "static": true,
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "text": "<h2>Pourquoi choisir cette marque ?</h2>",
+            "text_style": "h3",
+            "paragraph_font_size": "normal",
+            "font_weight": 400,
+            "alignment": "center",
+            "alignment_mobile": "center",
+            "show_read_more": false,
+            "read_more_length": 50,
+            "read_more_text": "Voir plus",
+            "read_less_text": "Voir moins",
+            "truncate": false,
+            "truncate_length": 2,
+            "margin_top": 0,
+            "margin_bottom": 40,
+            "additional_class": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "comparison_table_row_iCaNqd",
+        "comparison_table_row_k93w4y",
+        "comparison_table_row_VifM8W",
+        "comparison_table_row_qf7NzX",
+        "comparison_table_row_ENMptQ",
+        "comparison_table_row_CU4KeK"
+      ],
+      "disabled": true,
+      "name": "Tableau de comparaison",
+      "settings": {
+        "show_on_display": "desktop_and_mobile",
+        "section_width": "narrow",
+        "color_scheme": "scheme-1",
+        "color_scheme_table": "scheme-2",
+        "cell_min_width_mobile": 120,
+        "highlighted_column": 2,
+        "color_highlighted_column": "#000000",
+        "color_highlighted_background_column": "#f8f8f8",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "anchor_id": "",
+        "additional_class": ""
+      }
+    },
+    "custom_section_66fFMT": {
+      "type": "custom-section",
+      "blocks": {
+        "group_wenzXa": {
+          "type": "group",
+          "name": "Groupe",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": true,
+            "card_link": "",
+            "color_scheme": "scheme-1",
+            "show_card_border": false,
+            "layout_type": "flex",
+            "width_desktop": 55,
+            "layout_direction_desktop": "column",
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 10,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "center",
+            "layout_align_items_desktop": "center",
+            "same_as_desktop": false,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 1,
+            "layout_gap_mobile": 10,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": false,
+            "padding_horizontal": 20,
+            "padding_vertical": 30,
+            "padding_horizontal_mobile": 20,
+            "padding_vertical_mobile": 30,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {
+            "text_bafzJW": {
+              "type": "text",
+              "name": "Titre",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<h3>Besoin d'aide ?</h3>",
+                "text_style": "h5",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "center",
+                "alignment_mobile": "left",
+                "show_read_more": false,
+                "read_more_length": 50,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "text_9fTwYa": {
+              "type": "text",
+              "name": "Texte",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<p>Équipe disponible pour répondre du Lundi au Vendredi de 8h30 à 19h. Samedi de 10h à 17h.</p>",
+                "text_style": "paragraph",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "center",
+                "alignment_mobile": "left",
+                "show_read_more": false,
+                "read_more_length": 50,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 20,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "button_GCjfN9": {
+              "type": "button",
+              "name": "Bouton",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "link": "",
+                "open_in_new_tab": false,
+                "label": "Contacter le support",
+                "button_style": "primary",
+                "button_shape": "full-width",
+                "icon": "none",
+                "icon_custom": "",
+                "icon_position": "end",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "button_8NJenN": {
+              "type": "button",
+              "name": "Bouton",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "link": "",
+                "open_in_new_tab": false,
+                "label": "Consulter l'aide",
+                "button_style": "secondary",
+                "button_shape": "full-width",
+                "icon": "none",
+                "icon_custom": "",
+                "icon_position": "end",
+                "margin_top": 0,
+                "margin_bottom": 0,
+                "additional_class": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_bafzJW",
+            "text_9fTwYa",
+            "button_GCjfN9",
+            "button_8NJenN"
+          ]
+        },
+        "group_G4PUgg": {
+          "type": "group",
+          "name": "Groupe",
+          "settings": {
+            "show_on_display": "desktop_and_mobile",
+            "wrap_in_card": false,
+            "card_link": "",
+            "color_scheme": "",
+            "show_card_border": false,
+            "layout_type": "flex",
+            "width_desktop": 100,
+            "layout_direction_desktop": "column",
+            "layout_grid_columns_desktop": 3,
+            "layout_gap_desktop": 10,
+            "layout_wrap_desktop": "nowrap",
+            "layout_justify_desktop": "flex-start",
+            "layout_align_items_desktop": "flex-start",
+            "same_as_desktop": true,
+            "width_mobile": 100,
+            "layout_direction_mobile": "column",
+            "layout_grid_columns_mobile": 1,
+            "layout_gap_mobile": 10,
+            "layout_wrap_mobile": "nowrap",
+            "layout_justify_mobile": "flex-start",
+            "layout_align_items_mobile": "flex-start",
+            "use_global_container_padding": true,
+            "padding_horizontal": 30,
+            "padding_vertical": 30,
+            "padding_horizontal_mobile": 30,
+            "padding_vertical_mobile": 30,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "additional_class": ""
+          },
+          "blocks": {
+            "text_ahfQKN": {
+              "type": "text",
+              "name": "Titre",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "text": "<h2>Questions fréquentes</h2>",
+                "text_style": "h3",
+                "paragraph_font_size": "normal",
+                "font_weight": 400,
+                "alignment": "left",
+                "alignment_mobile": "left",
+                "show_read_more": false,
+                "read_more_length": 50,
+                "read_more_text": "Voir plus",
+                "read_less_text": "Voir moins",
+                "truncate": false,
+                "truncate_length": 2,
+                "margin_top": 0,
+                "margin_bottom": 10,
+                "additional_class": ""
+              },
+              "blocks": {}
+            },
+            "accordions_hpBMaf": {
+              "type": "accordions",
+              "name": "Accordéons",
+              "settings": {
+                "show_on_display": "desktop_and_mobile",
+                "icon": "caret",
+                "accordion_padding": "small",
+                "dividers": true,
+                "additional_class": ""
+              },
+              "blocks": {
+                "accordion_i9wTxK": {
+                  "type": "_accordion",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "heading": "Comment choisir le produit adapté ?",
+                    "heading_tag": "p",
+                    "heading_style": "paragraph",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "icon_custom": "",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_jEAw6C": {
+                      "type": "text",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>Quelques critères simples à vérifier : utilisation régulière, fréquence d'usage, profil et besoins spécifiques. En cas de doute, notre service client répond sous 24h.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 50,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_jEAw6C"
+                  ]
+                },
+                "accordion_aRaMeN": {
+                  "type": "_accordion",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "heading": "Sous combien de temps les premiers résultats sont visibles ?",
+                    "heading_tag": "p",
+                    "heading_style": "paragraph",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "icon_custom": "",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_aEcrWw": {
+                      "type": "text",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>La plupart des clients observent des résultats visibles après 2 à 4 semaines d'utilisation régulière.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 50,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_aEcrWw"
+                  ]
+                },
+                "accordion_D4AEtR": {
+                  "type": "_accordion",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "heading": "Quels sont les délais de livraison ?",
+                    "heading_tag": "p",
+                    "heading_style": "paragraph",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "icon_custom": "",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_pVkE6f": {
+                      "type": "text",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>Expédition sous 24h ouvrées. Livraison à domicile ou point relais en 3 à 5 jours en France métropolitaine.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 50,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_pVkE6f"
+                  ]
+                },
+                "accordion_Gbfx8g": {
+                  "type": "_accordion",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "heading": "Est-il possible de retourner un produit ?",
+                    "heading_tag": "p",
+                    "heading_style": "paragraph",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "icon_custom": "",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_CcXD8p": {
+                      "type": "text",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>Retour accepté sous 30 jours, produit non ouvert. Remboursement sous 7 jours après réception.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 50,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_CcXD8p"
+                  ]
+                },
+                "accordion_Gxiemr": {
+                  "type": "_accordion",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "heading": "Les produits sont-ils certifiés Bio ?",
+                    "heading_tag": "p",
+                    "heading_style": "paragraph",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "icon_custom": "",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_wxeCBt": {
+                      "type": "text",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>Oui : certification écologique, formule hypoallergénique. Détails sur la page produit de chaque référence.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 50,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_wxeCBt"
+                  ]
+                },
+                "accordion_LEB76Q": {
+                  "type": "_accordion",
+                  "settings": {
+                    "show_on_display": "desktop_and_mobile",
+                    "heading": "Comment contacter le service client ?",
+                    "heading_tag": "p",
+                    "heading_style": "paragraph",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "icon_custom": "",
+                    "additional_class": ""
+                  },
+                  "blocks": {
+                    "text_EnkpQm": {
+                      "type": "text",
+                      "settings": {
+                        "show_on_display": "desktop_and_mobile",
+                        "text": "<p>Par email à <a href=\"mailto:contact@example.com\">contact@example.com</a> ou via le formulaire de contact. Réponse sous 24h ouvrées.</p>",
+                        "text_style": "paragraph",
+                        "paragraph_font_size": "normal",
+                        "font_weight": 400,
+                        "alignment": "left",
+                        "alignment_mobile": "left",
+                        "show_read_more": false,
+                        "read_more_length": 50,
+                        "read_more_text": "Voir plus",
+                        "read_less_text": "Voir moins",
+                        "truncate": false,
+                        "truncate_length": 2,
+                        "margin_top": 0,
+                        "margin_bottom": 0,
+                        "additional_class": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_EnkpQm"
+                  ]
+                }
+              },
+              "block_order": [
+                "accordion_i9wTxK",
+                "accordion_aRaMeN",
+                "accordion_D4AEtR",
+                "accordion_Gbfx8g",
+                "accordion_Gxiemr",
+                "accordion_LEB76Q"
+              ]
+            }
+          },
+          "block_order": [
+            "text_ahfQKN",
+            "accordions_hpBMaf"
+          ]
+        }
+      },
+      "block_order": [
+        "group_wenzXa",
+        "group_G4PUgg"
+      ],
+      "disabled": true,
+      "name": "FAQ avec encart d'aide",
+      "settings": {
+        "show_on_display": "desktop_and_mobile",
+        "color_scheme": "scheme-2",
+        "wrap_in_card": false,
+        "color_scheme_card": "",
+        "section_width": "normal",
+        "layout_type": "flex",
+        "layout_flex_direction_desktop": "row",
+        "layout_grid_columns_desktop": 3,
+        "layout_gap_desktop": 50,
+        "layout_wrap_desktop": "nowrap",
+        "layout_flex_justify_desktop": "flex-start",
+        "layout_flex_align_items_desktop": "flex-start",
+        "same_as_desktop": false,
+        "layout_flex_direction_mobile": "column-reverse",
+        "layout_gap_mobile": 20,
+        "layout_wrap_mobile": "nowrap",
+        "layout_flex_justify_mobile": "flex-start",
+        "layout_flex_align_items_mobile": "flex-start",
+        "layout_grid_columns_mobile": 1,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "anchor_id": "",
+        "additional_class": ""
+      }
+    },
+    "vv_avis_fort": {
+      "type": "vv-avis-fort",
+      "settings": {
+        "title": "Une énergie plus stable",
+        "quote": "<p>« Honnêtement, je n'attendais pas grand-chose, mais au bout de deux semaines environ, j'ai remarqué que mes mains et mes pieds n'étaient plus froids en permanence. Je n'ai plus non plus ce coup de barre de l'après-midi comme avant. »</p>",
+        "author": "Karen L.",
+        "verified": true
+      }
+    },
+    "vv_r_probleme": {
+      "type": "vv-r-bloc",
+      "blocks": {
+        "p0": {
+          "type": "point",
+          "settings": {
+            "label": "Inflammation :",
+            "text": "une inflammation de bas niveau abîme l'intérieur des artères bien avant que quoi que ce soit ne se voie."
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "label": "Paroi des vaisseaux fragilisée :",
+            "text": "elle produit peu à peu moins d'oxyde nitrique, la molécule qui leur dit de se détendre et de s'ouvrir."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "label": "Tension élevée :",
+            "text": "elle reflète souvent une paroi de vaisseaux qui se détend moins bien."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "label": "Cholestérol élevé :",
+            "text": "quand il apparaît sur une prise de sang, la plaque s'accumule souvent depuis des années."
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "bg": "blanc",
+        "side": "droite",
+        "title": "Prendre soin de son cœur après 45 ans",
+        "text": "<p>Le stress et l'alimentation moderne entretiennent une légère inflammation permanente dans le corps. Plus on avance en âge, plus ça compte.</p><p>Et les premiers signes ne sont pas ceux qu'on croit :</p>",
+        "list_title": "",
+        "text_after": "<p>C'est pour ça que Vievita réunit 11 actifs dans une seule gélule : pour soutenir la paroi de vos vaisseaux, chaque jour.</p>",
+        "visual": "carte",
+        "card_title": "Une bonne circulation, chaque jour.",
+        "card_sub": "Ce que Vievita soutient, de la tête aux pieds.",
+        "card_1": "Santé du cœur",
+        "card_2": "Circulation",
+        "card_3": "Énergie"
+      }
+    },
+    "vv_r_solution": {
+      "type": "vv-r-bloc",
+      "blocks": {
+        "p0": {
+          "type": "point",
+          "settings": {
+            "label": "",
+            "text": "Soutient l'oxyde nitrique toute la journée"
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "label": "",
+            "text": "Soutient une réponse inflammatoire saine"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "label": "",
+            "text": "Utilise vos propres mécanismes"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "label": "",
+            "text": "Petite dose, bien absorbée"
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "bg": "creme",
+        "side": "gauche",
+        "title": "Comment ça marche",
+        "text": "<p>Vievita travaille avec les mécanismes de votre propre corps. La capsaïcine activerait les récepteurs TRPV1 de la paroi des vaisseaux, une voie que la recherche relie à la production naturelle d'oxyde nitrique, qui soutient une bonne circulation.</p><p>Pas de coup de fouet emprunté. Juste votre corps qui refait son travail.</p>",
+        "list_title": "Vievita est conçu pour :",
+        "text_after": "",
+        "visual": "video",
+        "video_asset": "vv-trpv1.mp4",
+        "video_poster": "vv-trpv1.jpg"
+      }
+    },
+    "vv_r_composition": {
+      "type": "vv-r-bloc",
+      "blocks": {
+        "p0": {
+          "type": "point",
+          "settings": {
+            "label": "Piment de Cayenne (0,25 mg de capsaïcine) :",
+            "text": "la vedette. Il aide vos vaisseaux à s'ouvrir pour que le sang circule librement."
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "label": "Betterave :",
+            "text": "riche en nitrates, que votre corps transforme en oxyde nitrique."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "label": "Aubépine :",
+            "text": "tonique du cœur utilisé depuis des siècles en Europe, riche en flavonoïdes."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "label": "Curcuma + poivre noir :",
+            "text": "la curcumine calme l'inflammation de bas niveau ; la pipérine aide à l'absorber."
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "label": "Vitamines D3 + K2 :",
+            "text": "la D3 aide à absorber le calcium, la K2 l'envoie vers les os plutôt que dans les artères."
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "bg": "blanc",
+        "side": "droite",
+        "title": "11 actifs. Une seule gélule.",
+        "text": "<p>Pas de liste à rallonge sans raison : chaque actif de Vievita a un rôle précis pour la circulation et le cœur.</p>",
+        "list_title": "Les actifs clés :",
+        "text_after": "<p>Et aussi : cannelle, ginseng, berbérine et vitamine E.</p>",
+        "visual": "cercle",
+        "image": "shopify://shop_images/vv-composition-cercle.jpg"
+      }
+    },
+    "vv_r_promesse": {
+      "type": "vv-r-promesse",
+      "blocks": {
+        "a": {
+          "type": "item",
+          "settings": {
+            "icon": "labo",
+            "label": "Ingrédients étudiés scientifiquement"
+          }
+        },
+        "b": {
+          "type": "item",
+          "settings": {
+            "icon": "feuille",
+            "label": "Formule propre et de qualité"
+          }
+        },
+        "c": {
+          "type": "item",
+          "settings": {
+            "icon": "bouclier",
+            "label": "Satisfait ou remboursé 120 jours"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "settings": {
+        "title": "La promesse Vievita",
+        "cta_text": "Un complément marche mieux pris chaque jour. Les résultats varient d'une personne à l'autre.",
+        "button": "J'en profite maintenant"
+      }
+    },
+    "vv_r_offre": {
+      "type": "vv-r-offre",
+      "blocks": {
+        "a": {
+          "type": "point",
+          "settings": {
+            "text": "Vievita Cayenne Complexe : 11 actifs dans une seule gélule"
+          }
+        },
+        "b": {
+          "type": "point",
+          "settings": {
+            "text": "Jusqu'à -50 % sur les packs"
+          }
+        },
+        "c": {
+          "type": "point",
+          "settings": {
+            "text": "Livraison avec suivi : 4 à 7 jours en France"
+          }
+        },
+        "d": {
+          "type": "point",
+          "settings": {
+            "text": "Satisfait ou remboursé 120 jours"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "settings": {
+        "image_asset": "vv-elle.jpg",
+        "quote": "Je n'ai plus ce coup de barre de l'après-midi comme avant.",
+        "author": "Karen L.",
+        "title": "Offre spéciale en ce moment",
+        "sub": "Essayez Vievita avec notre offre de Noël.",
+        "list_title": "Ce que vous recevez :",
+        "highlight": "Offre de Noël : jusqu'à -50 %",
+        "button": "J'en profite",
+        "secure": "Paiement sécurisé et chiffré"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "vv_bandeau",
+    "vv_avis_fort",
+    "vv_r_probleme",
+    "vv_r_solution",
+    "vv_r_composition",
+    "vv_r_promesse",
+    "vv_comparatif",
+    "vv_calendrier",
+    "vv_avis_4ma4ar",
+    "vv_r_offre",
+    "vv_faq",
+    "vv_probleme",
+    "vv_solution",
+    "vv_composition",
+    "vv_garantie_section",
+    "vv_elle_lui",
+    "vv_nobel",
+    "vv_etapes",
+    "vv_chiffres",
+    "vv_citation",
+    "vv_ingredients",
+    "custom_section_zWdchn",
+    "comparison_table_CpEdti",
+    "custom_section_66fFMT"
+  ]
+}

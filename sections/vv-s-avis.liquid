@@ -1,0 +1,27 @@
+{% comment %}Vievita (aperçu 19/12, gabarit Seedroot) : avis — en cartes (3 colonnes) ou en liste pleine largeur. Les avis sont remplis par Murat.{% endcomment %}
+<section class="vvs-av vvs-av--{{ section.settings.layout }}{% if section.settings.bg == 'sauge' %} vvs-av--sauge{% endif %}" id="avis">
+  <p class="vvs-av__stars">★★★★★ {% if section.settings.rating != blank %}<span>{{ section.settings.rating }}</span>{% endif %}</p>
+  <h2 class="vvs-title">{{ section.settings.title }} <span class="vvs-hl">{{ section.settings.title_hl }}</span></h2>
+  {%- if section.settings.sub != blank -%}<p class="vvs-sub">{{ section.settings.sub }}</p>{%- endif -%}
+  <div class="vvs-av__list">
+    {%- for block in section.blocks -%}
+      <article class="vvs-av__card" {{ block.shopify_attributes }}>
+        <p class="vvs-av__s">★★★★★ <span>{{ block.settings.note }}</span></p>
+        <h3>{{ block.settings.title }}</h3>
+        <p class="vvs-av__txt">{{ block.settings.text }}</p>
+        <div class="vvs-av__foot">
+          {%- if block.settings.author != blank -%}<span class="vvs-av__au">{{ block.settings.author }}</span><span class="vvs-av__ok">{% render 'vv-s-icone-bouclier' %} Acheteur vérifié</span>{%- endif -%}
+        </div>
+        {%- if block.settings.tags != blank -%}<p class="vvs-av__tags">{%- assign tg = block.settings.tags | split: ',' -%}{%- for x in tg -%}<span>{{ x | strip }}</span>{%- endfor -%}</p>{%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{"name":"VV S : avis","tag":"div","class":"vvs-section","settings":[
+{"type":"select","id":"layout","label":"Disposition","default":"cartes","options":[{"value":"cartes","label":"3 cartes"},{"value":"liste","label":"Liste pleine largeur"}]},
+{"type":"select","id":"bg","label":"Fond","default":"blanc","options":[{"value":"blanc","label":"Blanc"},{"value":"sauge","label":"Sauge"}]},
+{"type":"text","id":"rating","label":"Note affichée"},{"type":"text","id":"title","label":"Titre","default":"De vrais clients,"},{"type":"text","id":"title_hl","label":"Titre (partie verte)","default":"de vrais résultats"},{"type":"text","id":"sub","label":"Sous-titre"}],
+"blocks":[{"type":"avis","name":"Avis","settings":[{"type":"text","id":"note","label":"Note","default":"5,0"},{"type":"text","id":"title","label":"Titre"},{"type":"textarea","id":"text","label":"Avis"},{"type":"text","id":"author","label":"Prénom + initiale"},{"type":"text","id":"tags","label":"Étiquettes (séparées par des virgules)"}]}],
+"presets":[{"name":"VV S : avis"}]}
+{% endschema %}

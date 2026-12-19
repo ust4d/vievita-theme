@@ -1,0 +1,81 @@
+{% comment %}Vievita (aperçu 19/12) : bloc « texte + visuel » construit comme Resilia (image_with_rich_text) — titre, texte, liste à puces d'un côté, un seul visuel de l'autre.{% endcomment %}
+{%- assign sachet = 'vv-sachet-blanc.png' | asset_url -%}
+<section class="vv-rb vv-rb--{{ section.settings.bg }}{% if section.settings.side == 'gauche' %} vv-rb--rev{% endif %}">
+  <div class="vv-rb__inner">
+    <div class="vv-rb__text">
+      <h2 class="vv-rb__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<div class="vv-rb__rte">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- if section.settings.list_title != blank -%}<p class="vv-rb__ltitle">{{ section.settings.list_title }}</p>{%- endif -%}
+        <ul class="vv-rb__list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{%- if block.settings.label != blank -%}<strong>{{ block.settings.label }}</strong> {% endif -%}{{ block.settings.text }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.text_after != blank -%}<div class="vv-rb__rte vv-rb__rte--after">{{ section.settings.text_after }}</div>{%- endif -%}
+    </div>
+    <div class="vv-rb__visual">
+      {%- case section.settings.visual -%}
+        {%- when 'carte' -%}
+          <div class="vv-rb__card">
+            <p class="vv-rb__card-title">{{ section.settings.card_title }}</p>
+            {%- if section.settings.card_sub != blank -%}<p class="vv-rb__card-sub">{{ section.settings.card_sub }}</p>{%- endif -%}
+            <div class="vv-rb__card-icons">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{{ section.settings.card_1 }}</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.card_2 }}</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{{ section.settings.card_3 }}</span>
+            </div>
+            <img class="vv-rb__card-pack" src="{{ sachet }}" alt="Vievita Cayenne Complexe" loading="lazy" width="754" height="984">
+          </div>
+        {%- when 'video' -%}
+          <div class="vv-rb__frame">
+            <video autoplay muted loop playsinline preload="metadata" {% if section.settings.video_poster != blank %}poster="{{ section.settings.video_poster | asset_url }}"{% endif %}>
+              <source src="{{ section.settings.video_asset | asset_url }}" type="video/mp4">
+            </video>
+          </div>
+        {%- else -%}
+          <div class="vv-rb__frame vv-rb__frame--{{ section.settings.visual }}">
+            {%- if section.settings.image != blank -%}
+              {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 480px, 92vw', widths: '600, 900, 1200', alt: section.settings.title }}
+            {%- elsif section.settings.image_asset != blank -%}
+              <img src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.title | escape }}" loading="lazy">
+            {%- endif -%}
+          </div>
+      {%- endcase -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VV R : texte + visuel",
+  "tag": "div",
+  "class": "vv-rb-section",
+  "settings": [
+    { "type": "select", "id": "bg", "label": "Fond", "default": "blanc", "options": [{ "value": "blanc", "label": "Blanc" }, { "value": "creme", "label": "Crème" }] },
+    { "type": "select", "id": "side", "label": "Visuel", "default": "droite", "options": [{ "value": "droite", "label": "À droite" }, { "value": "gauche", "label": "À gauche" }] },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Titre" },
+    { "type": "richtext", "id": "text", "label": "Texte" },
+    { "type": "text", "id": "list_title", "label": "Titre de la liste" },
+    { "type": "richtext", "id": "text_after", "label": "Texte après la liste" },
+    { "type": "select", "id": "visual", "label": "Type de visuel", "default": "image", "options": [{ "value": "image", "label": "Photo" }, { "value": "cercle", "label": "Photo sur fond crème" }, { "value": "carte", "label": "Carte verte avec sachet" }, { "value": "video", "label": "Vidéo du thème" }] },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "image_asset", "label": "Ou : fichier image du thème" },
+    { "type": "text", "id": "video_asset", "label": "Vidéo du thème (ex. vv-trpv1.mp4)" },
+    { "type": "text", "id": "video_poster", "label": "Image d'attente de la vidéo" },
+    { "type": "text", "id": "card_title", "label": "Carte : titre", "default": "Une bonne circulation, chaque jour." },
+    { "type": "text", "id": "card_sub", "label": "Carte : sous-titre" },
+    { "type": "text", "id": "card_1", "label": "Carte : icône cœur", "default": "Santé du cœur" },
+    { "type": "text", "id": "card_2", "label": "Carte : icône pouls", "default": "Circulation" },
+    { "type": "text", "id": "card_3", "label": "Carte : icône énergie", "default": "Énergie" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point de liste", "settings": [
+      { "type": "text", "id": "label", "label": "Début en gras" },
+      { "type": "textarea", "id": "text", "label": "Texte" }
+    ] }
+  ],
+  "presets": [{ "name": "VV R : texte + visuel" }]
+}
+{% endschema %}

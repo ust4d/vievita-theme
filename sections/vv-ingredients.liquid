@@ -1,0 +1,99 @@
+{% comment %}Vievita : ingrédients façon aurivita.co — carrousel de grandes cartes photo{% endcomment %}
+<section class="vv-in" style="--vv-in-pt: {{ section.settings.padding_top }}px; --vv-in-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="vv-in__head">
+    <div class="vv-in__head-text">
+      <div class="vv-in__head-copy">
+        {%- if section.settings.eyebrow != blank -%}<p class="vv-in__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="vv-in__heading">{{ section.settings.title | newline_to_br }}</h2>
+      </div>
+      {%- if section.settings.art_image != blank -%}
+        <div class="vv-in__art">{{ section.settings.art_image | image_url: width: 320 | image_tag: loading: 'lazy', alt: '' }}</div>
+      {%- endif -%}
+    </div>
+    <div class="vv-in__arrows">
+      <button type="button" class="vv-in__arrow" data-dir="-1" aria-label="Ingrédient précédent"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <button type="button" class="vv-in__arrow" data-dir="1" aria-label="Ingrédient suivant"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+  </div>
+
+  <div class="vv-in__stage"><div class="vv-in__track">
+    {%- assign total = section.blocks.size -%}
+    {%- for block in section.blocks -%}
+      <article class="vv-in__card{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+        <div class="vv-in__media" style="--vv-in-tint: {{ block.settings.tint }};">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 403px, 80vw', widths: '400, 600, 900', alt: block.settings.title }}
+          {%- else -%}
+            <span class="vv-in__placeholder">[Photo : {{ block.settings.title }}]</span>
+          {%- endif -%}
+        </div>
+        <div class="vv-in__shade"></div>
+        <div class="vv-in__content">
+          <h3 class="vv-in__title">{{ block.settings.title }}</h3>
+          <div class="vv-in__body">{{ block.settings.text }}</div>
+          <div class="vv-in__foot"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} / {% if total < 10 %}0{% endif %}{{ total }}</span></div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div></div>
+  <div class="vv-in__nav">
+    <button type="button" class="vv-in__arrow" data-dir="-1" aria-label="Ingrédient précédent"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="vv-in__dots" aria-hidden="true">
+      {%- for block in section.blocks -%}<span{% if forloop.first %} class="is-active"{% endif %}></span>{%- endfor -%}
+    </div>
+    <button type="button" class="vv-in__arrow" data-dir="1" aria-label="Ingrédient suivant"><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const track = root.querySelector('.vv-in__track');
+    const cards = [...track.children];
+    const dots = [...root.querySelectorAll('.vv-in__dots span')];
+    const arrows = root.querySelectorAll('.vv-in__arrow');
+    const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const current = () => Math.min(cards.length - 1, Math.round(track.scrollLeft / step()));
+    const update = () => {
+      const i = current();
+      cards.forEach((c, k) => c.classList.toggle('is-active', k === i));
+      dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+      arrows.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? track.scrollLeft < 5 : track.scrollLeft > track.scrollWidth - track.clientWidth - 5; });
+    };
+    arrows.forEach((b) => b.addEventListener('click', () => track.scrollTo({ left: (current() + +b.dataset.dir) * step(), behavior: 'smooth' })));
+    dots.forEach((d, k) => d.addEventListener('click', () => track.scrollTo({ left: k * step(), behavior: 'smooth' })));
+    cards.forEach((c, k) => c.addEventListener('click', () => { if (!c.classList.contains('is-active')) track.scrollTo({ left: k * step(), behavior: 'smooth' }); }));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "VV · Ingrédients",
+  "tag": "div",
+  "class": "vv-in-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Petit titre", "default": "UNE FORMULE SIMPLE ET CLAIRE" },
+    { "type": "textarea", "id": "title", "label": "Titre (retour à la ligne possible)", "default": "Rien de caché.\nRien en trop." },
+    { "type": "image_picker", "id": "art_image", "label": "Image à côté du titre (ex. 2 gélules détourées, PNG)" },
+    { "type": "range", "id": "padding_top", "label": "Marge haut", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingrédient",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nom", "default": "Ingrédient" },
+        { "type": "image_picker", "id": "image", "label": "Photo (format portrait)" },
+        { "type": "color", "id": "tint", "label": "Couleur de fond sans photo", "default": "#2D2D2D" },
+        { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Description de l'ingrédient.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 14,
+  "presets": [{ "name": "VV · Ingrédients", "blocks": [{ "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }] }]
+}
+{% endschema %}

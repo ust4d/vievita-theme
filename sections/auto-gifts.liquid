@@ -1,0 +1,40 @@
+<div class="auto-gifts">
+  <script type="application/json" data-ref="cart-item-collections">
+    {
+      {%- for item in cart.items -%}
+        {%- comment -%} append '' force une clé string : un id numérique produirait du JSON invalide {%- endcomment -%}
+        {%- assign item_product_id = item.product_id | append: '' -%}
+        {{ item_product_id | json }}: [
+          {%- for collection in item.product.collections -%}
+            {{ collection.handle | json }}{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    }
+  </script>
+
+  {% content_for 'blocks' %}
+</div>
+
+{% stylesheet %}
+  .auto-gifts {
+    display: contents;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:auto_gifts",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:auto_gift_info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_auto-gift"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+{% comment %}Vievita (aperçu 19/12) : « Offre spéciale » construite comme Resilia — photo + citation client à gauche, offre + bouton + moyens de paiement à droite.{% endcomment %}
+<section class="vv-ro">
+  <div class="vv-ro__inner">
+    <div class="vv-ro__visual">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'vv-ro__photo', sizes: '(min-width: 990px) 520px, 92vw', widths: '600, 900, 1200', alt: '' }}
+      {%- elsif section.settings.image_asset != blank -%}
+        <img class="vv-ro__photo" src="{{ section.settings.image_asset | asset_url }}" alt="" loading="lazy">
+      {%- endif -%}
+      {%- if section.settings.quote != blank -%}
+        <div class="vv-ro__quote">
+          <p>« {{ section.settings.quote }} »</p>
+          {%- if section.settings.author != blank -%}<span>— {{ section.settings.author }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <img class="vv-ro__pack" src="{{ 'vv-sachet-blanc.png' | asset_url }}" alt="Vievita Cayenne Complexe" loading="lazy">
+    </div>
+    <div class="vv-ro__text">
+      <h2 class="vv-ro__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.sub != blank -%}<p class="vv-ro__sub">{{ section.settings.sub }}</p>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <p class="vv-ro__ltitle">{{ section.settings.list_title }}</p>
+        <ul class="vv-ro__list">
+          {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.highlight != blank -%}<p class="vv-ro__highlight">{{ section.settings.highlight }}</p>{%- endif -%}
+      <a class="vv-r-btn vv-r-btn--full" href="#MainContent" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">{{ section.settings.button }}</a>
+      <div class="vv-ro__pay">
+        {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'vv-ro__payicon' }}{%- endfor -%}
+      </div>
+      <p class="vv-ro__secure"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2"/></svg> {{ section.settings.secure }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VV R : offre spéciale",
+  "tag": "div",
+  "class": "vv-ro-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "image_asset", "label": "Ou : fichier image du thème" },
+    { "type": "textarea", "id": "quote", "label": "Citation client" },
+    { "type": "text", "id": "author", "label": "Auteur de la citation" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Offre spéciale en ce moment" },
+    { "type": "text", "id": "sub", "label": "Sous-titre" },
+    { "type": "text", "id": "list_title", "label": "Titre de la liste", "default": "Ce que vous recevez :" },
+    { "type": "text", "id": "highlight", "label": "Phrase en gros" },
+    { "type": "text", "id": "button", "label": "Bouton", "default": "J'en profite" },
+    { "type": "text", "id": "secure", "label": "Ligne sous les paiements", "default": "Paiement sécurisé et chiffré" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [{ "type": "text", "id": "text", "label": "Texte" }] }
+  ],
+  "presets": [{ "name": "VV R : offre spéciale" }]
+}
+{% endschema %}
